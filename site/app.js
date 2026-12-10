@@ -3,42 +3,69 @@
 
   // Optional leadership photos map: { "person-id": { "url": "...", "credit": "..." } }
   const PHOTOS = {
-  "elon-musk": {"url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Elon_Musk_Royal_Society_crop.jpg", "credit": "Debbie Rowe, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Elon_Musk_Royal_Society_crop.jpg"},
-  "gwynne-shotwell": {"url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Gwynne_Shotwell_at_pre-launch_briefing_for_CRS-2_mission_%28KSC-2013-1704%29.jpg", "credit": "NASA/Kim Shiflett, public domain, https://commons.wikimedia.org/wiki/File:Gwynne_Shotwell_at_pre-launch_briefing_for_CRS-2_mission_(KSC-2013-1704).jpg"},
-  "steve-jurvetson": {"url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Steve_Jurvetson_2025.jpg", "credit": "Steve Jurvetson, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Steve_Jurvetson_2025.jpg"},
-  "roelof-botha": {"url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Roelof_Botha.jpg", "credit": "Dave Getzschman, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Roelof_Botha.jpg"}
-};
+    "elon-musk": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Elon_Musk_Royal_Society_crop.jpg",
+      "credit": "Debbie Rowe, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Elon_Musk_Royal_Society_crop.jpg"
+    },
+    "gwynne-shotwell": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Gwynne_Shotwell_at_pre-launch_briefing_for_CRS-2_mission_%28KSC-2013-1704%29.jpg",
+      "credit": "NASA/Kim Shiflett, public domain, https://commons.wikimedia.org/wiki/File:Gwynne_Shotwell_at_pre-launch_briefing_for_CRS-2_mission_(KSC-2013-1704).jpg"
+    },
+    "steve-jurvetson": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Steve_Jurvetson_2025.jpg",
+      "credit": "Steve Jurvetson, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Steve_Jurvetson_2025.jpg"
+    },
+    "roelof-botha": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Roelof_Botha.jpg",
+      "credit": "Dave Getzschman, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Roelof_Botha.jpg"
+    }
+  };
 
   const DATA = window.SPACEX_DATA || {};
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-  const first = (...values) => values.find(v => v !== undefined && v !== null && v !== "");
+  const isPresent = v => v !== undefined && v !== null && String(v).trim() !== "";
+  const first = (...values) => values.find(isPresent);
   const arr = value => Array.isArray(value) ? value : [];
-  const val = value => {
-    if (value === null || value === undefined || value === "") return "Not available";
-    if (typeof value === "object") return first(value.value, value.name, value.label, value.title, "Not available");
-    return value;
+
+  const cleanText = value => {
+    if (!isPresent(value)) return null;
+    if (typeof value === "object") {
+      const inner = first(value.value, value.name, value.label, value.title);
+      return isPresent(inner) ? String(inner).trim() : null;
+    }
+    const str = String(value).trim();
+    if (!str || /^(not available|dates not available|n\/a|null|undefined)$/i.test(str)) return null;
+    return str;
   };
-  const nameOf = x => String(first(x?.full_name, x?.name, x?.label, x?.person_name, x?.entity_name, x?.title, "Not available"));
+
+  const nameOf = x => cleanText(first(x?.full_name, x?.name, x?.label, x?.person_name, x?.entity_name, x?.title)) || "Entity";
   const dateOf = x => first(x?.filing_date, x?.date, x?.filed_at, x?.start_date, x?.from, x?.year);
-  const fmtNum = n => Number.isFinite(Number(n)) ? Number(n).toLocaleString() : "Not available";
+  const fmtNum = n => Number.isFinite(Number(n)) ? Number(n).toLocaleString() : null;
+
   const fmtCurrency = n => {
     const num = Number(n);
-    if (!Number.isFinite(num)) return "Not available";
+    if (!Number.isFinite(num)) return null;
     const abs = Math.abs(num);
     if (abs >= 1e9) return `${num < 0 ? "-" : ""}$${(abs / 1e9).toFixed(2)}B`;
     if (abs >= 1e6) return `${num < 0 ? "-" : ""}$${(abs / 1e6).toFixed(1)}M`;
     return `${num < 0 ? "-" : ""}$${abs.toLocaleString()}`;
   };
 
-  // Formats values stored in USD millions into $X.XB or $X.XM (e.g., 18700 -> "$18.7B")
   const fmtMillionsUsd = n => {
-    if (n === null || n === undefined || n === "") return null;
+    if (!isPresent(n)) return null;
     const num = Number(n);
     if (!Number.isFinite(num)) return null;
     const abs = Math.abs(num);
-    if (abs >= 1000) return `$${(abs / 1000).toFixed(1)}B`;
-    return `$${abs.toFixed(1)}M`;
+    const sign = num < 0 ? "-" : "";
+    if (abs >= 1000) return `${sign}$${(abs / 1000).toFixed(1)}B`;
+    return `${sign}$${abs.toFixed(1)}M`;
+  };
+
+  const isSafeUrl = url => {
+    const s = cleanText(url);
+    if (!s) return false;
+    return /^https?:\/\//i.test(s) || s.startsWith("/");
   };
 
   const prefersReducedMotion = () =>
@@ -48,9 +75,10 @@
   const analytics = DATA.analytics || {};
   const kpis = analytics.kpis || {};
   const labelMap = analytics.labels || {};
+
   const prettyLabel = key => {
-    const raw = String(key ?? "");
-    if (!raw) return "Not available";
+    const raw = cleanText(key);
+    if (!raw) return null;
     if (labelMap[raw]) return labelMap[raw];
     return raw.replace(/_/g, " ");
   };
@@ -87,10 +115,9 @@
       : ((DATA.profile && typeof DATA.profile === "object") ? DATA.profile : {}));
 
   const charts = {};
-  let mapInstance = null, mapCluster = null, mapInitialized = false, locationsVisible = false;
-  let networkSim = null, networkVisible = false, networkInitialized = false;
-  let analyticsVisible = false, analyticsRendered = false;
-  let extraChartsVisible = false, extraChartsRendered = false;
+  let mapInstance = null, mapLayer = null, mapInitialized = false;
+  let networkSim = null, networkVisible = true, networkInitialized = false;
+  let chartLoadRetryDone = false;
   let commandItems = [], selectedCommand = 0;
   let filteredFilings = filings.slice(), filteredFacilities = facilities.slice();
   const activeCountTimers = new Set();
@@ -113,20 +140,38 @@
 
   function showToast(message) {
     const el = $("#toast");
-    if (!el) return;
+    if (!el || !cleanText(message)) return;
     el.textContent = message;
     el.classList.add("show");
     clearTimeout(showToast.timer);
     showToast.timer = setTimeout(() => el.classList.remove("show"), 2400);
   }
 
-  function setText(id, value) {
-    const el = $(id);
-    if (el) el.textContent = val(value);
+  function setOptionalText(selector, value) {
+    const el = $(selector);
+    if (!el) return;
+    const text = cleanText(value);
+    const container = el.closest(".fact, .drawer-section, .mission-row") || el;
+    if (!text) {
+      el.textContent = "";
+      container.style.display = "none";
+      return;
+    }
+    container.style.display = "";
+    el.textContent = text;
   }
 
-  function fieldValue(key) {
-    return val(first(profile?.[key], DATA[key]));
+  function setOptionalHtml(selector, html) {
+    const el = $(selector);
+    if (!el) return;
+    const container = el.closest(".fact, .drawer-section, .mission-row") || el;
+    if (!html) {
+      el.innerHTML = "";
+      container.style.display = "none";
+      return;
+    }
+    container.style.display = "";
+    el.innerHTML = html;
   }
 
   function uniquePeople(list) {
@@ -142,20 +187,22 @@
   const uniqueLeaders = uniquePeople(people);
   const confidenceOf = item => String(first(item?.confidence, item?.source?.confidence, item?.provenance?.confidence, "unverified")).toLowerCase();
   const needsReview = item => item?.needs_review === true || item?.review_required === true || ["low", "unverified", "unknown"].includes(confidenceOf(item)) || item?.status === "needs_review";
+
   const hasCoordinates = f => {
     const lat = first(f?.latitude, f?.lat, f?.coordinates?.lat);
     const lng = first(f?.longitude, f?.lng, f?.lon, f?.coordinates?.lng);
-    return lat !== null && lat !== undefined && lat !== "" && lng !== null && lng !== undefined && lng !== "" && Number.isFinite(Number(lat)) && Number.isFinite(Number(lng));
+    return isPresent(lat) && isPresent(lng) && Number.isFinite(Number(lat)) && Number.isFinite(Number(lng));
   };
-  const siteType = f => String(first(f?.type, f?.site_type, f?.category, "Not available"));
-  const stateOf = f => String(first(f?.state, f?.region, f?.province, "Not available"));
+
+  const siteType = f => cleanText(first(f?.type, f?.site_type, f?.category));
+  const stateOf = f => cleanText(first(f?.state, f?.region, f?.province));
 
   function esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
   function initials(p) {
-    return nameOf(p).split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase() || "—";
+    return nameOf(p).split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase() || "SX";
   }
 
   function photoEntryFor(p) {
@@ -166,14 +213,14 @@
       p?.slug,
       nameOf(p),
       nameOf(p).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
-    ].filter(Boolean);
+    ].filter(isPresent);
     for (const key of candidates) {
       const entry = PHOTOS[key] || PHOTOS[String(key).toLowerCase()];
-      if (entry && typeof entry === "object" && entry.url) {
-        return { url: String(entry.url), credit: entry.credit ? String(entry.credit) : "" };
+      if (entry && typeof entry === "object" && isSafeUrl(entry.url)) {
+        return { url: String(entry.url).trim(), credit: cleanText(entry.credit) || "" };
       }
-      if (typeof entry === "string" && entry) {
-        return { url: entry, credit: "" };
+      if (typeof entry === "string" && isSafeUrl(entry)) {
+        return { url: entry.trim(), credit: "" };
       }
     }
     return null;
@@ -189,12 +236,93 @@
   }
 
   function personRole(p) {
-    return first(p?.title, p?.role, p?.position, p?.function, "Not available");
+    return cleanText(first(p?.title, p?.role, p?.position, p?.function));
   }
 
-  function buildSecSourceLink(sourceUrl) {
-    if (!sourceUrl || typeof sourceUrl !== "string") return "";
-    return ` <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="sec-source-link" style="font:10px var(--mono, monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--silver, #c0c4cc);opacity:.78;text-decoration:underline;text-underline-offset:2px;margin-left:6px;white-space:nowrap;">SEC filing ↗</a>`;
+  function buildProfileSourceLink(sourceUrl) {
+    if (!isSafeUrl(sourceUrl)) return "";
+    return ` <a href="${esc(String(sourceUrl).trim())}" target="_blank" rel="noopener noreferrer" class="sec-source-link">Source ↗</a>`;
+  }
+
+  function parseYearValue(raw) {
+    if (!isPresent(raw)) return null;
+    if (typeof raw === "number") {
+      return Number.isFinite(raw) && raw >= 1800 && raw <= 2200 ? Math.trunc(raw) : null;
+    }
+    const str = String(raw).trim();
+    if (/^present$/i.test(str)) return "PRESENT";
+    const yearMatch = str.match(/\b(1[89]\d{2}|20\d{2}|21\d{2})\b/);
+    if (yearMatch) return Number(yearMatch[1]);
+    const parsed = Date.parse(str);
+    if (Number.isFinite(parsed)) {
+      const y = new Date(parsed).getUTCFullYear();
+      if (y >= 1800 && y <= 2200) return y;
+    }
+    return null;
+  }
+
+  function formatCareerRoleYears(role) {
+    const approx = Boolean(role?.approx);
+    const prefix = approx ? "c. " : "";
+    const fromRaw = first(role?.from_year, role?.from, role?.start_year, role?.start_date);
+    const toRaw = first(role?.to_year, role?.to, role?.end_year, role?.end_date);
+
+    const fromParsed = parseYearValue(fromRaw);
+    const toParsed = parseYearValue(toRaw);
+
+    const hasFrom = typeof fromParsed === "number";
+    const isPresentEnd = toParsed === "PRESENT" || (!isPresent(toRaw) && hasFrom && Boolean(role?.current || role?.is_current));
+    const hasTo = typeof toParsed === "number";
+
+    if (!hasFrom && !hasTo && !isPresentEnd) {
+      return { text: null, startYear: null, endYear: null, hasYears: false };
+    }
+
+    if (hasFrom && isPresentEnd) {
+      return {
+        text: `${prefix}${fromParsed} – Present`,
+        startYear: fromParsed,
+        endYear: new Date().getUTCFullYear(),
+        hasYears: true
+      };
+    }
+
+    if (hasFrom && hasTo) {
+      if (fromParsed === toParsed) {
+        return {
+          text: `${prefix}${fromParsed}`,
+          startYear: fromParsed,
+          endYear: toParsed,
+          hasYears: true
+        };
+      }
+      return {
+        text: `${prefix}${fromParsed} – ${prefix}${toParsed}`,
+        startYear: Math.min(fromParsed, toParsed),
+        endYear: Math.max(fromParsed, toParsed),
+        hasYears: true
+      };
+    }
+
+    if (hasFrom) {
+      return {
+        text: `${prefix}${fromParsed}`,
+        startYear: fromParsed,
+        endYear: fromParsed,
+        hasYears: true
+      };
+    }
+
+    if (hasTo) {
+      return {
+        text: `${prefix}${toParsed}`,
+        startYear: toParsed,
+        endYear: toParsed,
+        hasYears: true
+      };
+    }
+
+    return { text: null, startYear: null, endYear: null, hasYears: false };
   }
 
   function renderOverview() {
@@ -213,150 +341,112 @@
     });
 
     const company = (DATA.company && typeof DATA.company === "object") ? DATA.company : profile;
-    const finCompany = DATA.financials?.company;
-    const sourceUrl = first(company?.source_url, DATA.source_url, DATA.metadata?.source_url, DATA.financials?.source_url, null);
-    const sourceLinkHtml = buildSecSourceLink(sourceUrl);
+    const finCompany = cleanText(DATA.financials?.company);
+    const sourceUrl = first(company?.source_url, DATA.source_url, DATA.metadata?.source_url, DATA.financials?.source_url);
+    const sourceLinkHtml = buildProfileSourceLink(sourceUrl);
 
-    // Company & Legal Name
-    const commonName = first(company?.common_name, DATA.common_name, company?.name, DATA.name, finCompany ? "SpaceX" : null);
-    const legalName = first(company?.name, company?.legal_name, DATA.legal_name, finCompany);
-    setText("#fact-name", commonName);
-    setText("#fact-legal", legalName);
-    setText("#fact-founded", fieldValue("founded"));
-    setText("#fact-founder", fieldValue("founder"));
-    setText("#fact-tagline", fieldValue("tagline"));
-    setText("#fact-mission", fieldValue("mission"));
+    const commonName = cleanText(first(company?.common_name, DATA.common_name, company?.name, DATA.name, finCompany ? "SpaceX" : null));
+    const legalName = cleanText(first(company?.name, company?.legal_name, DATA.legal_name, finCompany));
+    setOptionalText("#fact-name", commonName);
+    setOptionalText("#fact-legal", legalName);
+    setOptionalText("#fact-founded", first(company?.founded, DATA.founded));
+    setOptionalText("#fact-founder", first(company?.founder, DATA.founder));
+    setOptionalText("#fact-tagline", first(company?.tagline, DATA.tagline));
+    setOptionalText("#fact-mission", first(company?.mission, DATA.mission));
 
-    // Headquarters
-    const hqVal = first(company?.headquarters, DATA.headquarters, null);
-    const hqEl = $("#fact-hq");
-    if (hqEl) {
-      hqEl.innerHTML = hqVal
-        ? `${esc(hqVal)}${sourceLinkHtml}`
-        : `Not available${sourceLinkHtml}`;
-    }
+    const hqVal = cleanText(first(company?.headquarters, DATA.headquarters));
+    setOptionalHtml("#fact-hq", hqVal ? `${esc(hqVal)}${sourceLinkHtml}` : "");
 
-    // Ticker / Exchange
-    const ticker = first(company?.ticker, null);
-    const exchange = first(company?.exchange, null);
-    let tickerDisplay = "Not available";
-    if (ticker && exchange) {
-      tickerDisplay = `${ticker} · ${exchange}`;
-    } else if (ticker) {
-      tickerDisplay = String(ticker);
-    } else if (exchange) {
-      tickerDisplay = String(exchange);
-    }
+    const ticker = cleanText(company?.ticker);
+    const exchange = cleanText(company?.exchange);
+    const tickerDisplay = (ticker && exchange) ? `${ticker} · ${exchange}` : (ticker || exchange || null);
+    setOptionalHtml("#fact-ticker", tickerDisplay ? `${esc(tickerDisplay)}${sourceLinkHtml}` : "");
 
-    // Total Employees (employees_label + "as of" date, fallback to formatted employees number)
-    const empLabelRaw = first(
+    const empLabelRaw = cleanText(first(
       company?.employees_label,
       Number.isFinite(Number(company?.employees)) ? Number(company.employees).toLocaleString() : null
+    ));
+    const empAsOf = cleanText(company?.employees_as_of);
+    const employeesMain = empLabelRaw || (empAsOf ? `As of ${empAsOf}` : null);
+    const employeesSub = (empLabelRaw && empAsOf) ? `as of ${empAsOf}` : null;
+    setOptionalHtml(
+      "#fact-employees",
+      employeesMain ? `${esc(empLabelRaw && empAsOf ? `${empLabelRaw} (as of ${empAsOf})` : employeesMain)}${sourceLinkHtml}` : ""
     );
-    const empAsOf = first(company?.employees_as_of, null);
-    const employeesMain = empLabelRaw ? String(empLabelRaw) : "Not available";
-    const employeesSub = empLabelRaw
-      ? (empAsOf ? `as of ${empAsOf}` : "Headcount disclosed")
-      : (empAsOf ? `as of ${empAsOf}` : "Headcount not disclosed");
 
-    // FY2025 Revenue ($18.7B) & FY2025 Net Loss ($4.9B net loss)
     const revFmt = fmtMillionsUsd(company?.fy2025_revenue_usd_millions);
-    const revDisplay = revFmt ? revFmt : "Not available";
+    setOptionalHtml("#fact-fy2025-revenue", revFmt ? `${esc(revFmt)}${sourceLinkHtml}` : "");
 
     const netLossFmt = fmtMillionsUsd(company?.fy2025_net_loss_usd_millions);
-    const netLossDisplay = netLossFmt ? `${netLossFmt} net loss` : "Not available";
+    const netLossText = netLossFmt ? `${netLossFmt} net loss` : null;
+    setOptionalHtml("#fact-fy2025-net-loss", netLossText ? `${esc(netLossText)}${sourceLinkHtml}` : "");
 
-    // Update optional profile fact elements if present in index.html
-    const setFactHtml = (selector, textVal) => {
-      const el = $(selector);
-      if (el) el.innerHTML = `${esc(textVal)}${sourceLinkHtml}`;
-    };
-    setFactHtml("#fact-ticker", tickerDisplay);
-    setFactHtml("#fact-employees", empLabelRaw && empAsOf ? `${employeesMain} (as of ${empAsOf})` : employeesMain);
-    setFactHtml("#fact-fy2025-revenue", revDisplay);
-    setFactHtml("#fact-fy2025-net-loss", netLossDisplay);
-    setFactHtml("#fact-cik", first(company?.cik, "Not available"));
+    setOptionalText("#fact-cik", company?.cik);
 
-    // Render / Update the Overview glass tiles ("Total employees", "Ticker / Exchange", "Headquarters", "FY2025 Financials")
-    const primaryStatGrid = $("#overview-stat-grid") || $(".stat-grid");
-    let metricsGrid = $("#company-metrics-grid");
-    if (!metricsGrid && primaryStatGrid && primaryStatGrid.parentNode) {
-      metricsGrid = document.createElement("section");
-      metricsGrid.className = "stat-grid";
-      metricsGrid.id = "company-metrics-grid";
-      metricsGrid.setAttribute("aria-label", "Company SEC profile metrics");
-      metricsGrid.style.marginTop = "16px";
-      primaryStatGrid.parentNode.insertBefore(metricsGrid, primaryStatGrid.nextSibling);
-    }
-
+    const metricsGrid = $("#company-metrics-grid");
     if (metricsGrid) {
       const tiles = [
-        {
+        employeesMain ? {
           kicker: "TOTAL EMPLOYEES",
           index: "05",
           value: employeesMain,
           sub: employeesSub,
           foot: "WORKFORCE / SEC"
-        },
-        {
+        } : null,
+        tickerDisplay ? {
           kicker: "TICKER / EXCHANGE",
           index: "06",
           value: tickerDisplay,
-          sub: company?.cik ? `CIK ${company.cik}` : "Listing & exchange status",
+          sub: cleanText(company?.cik) ? `CIK ${cleanText(company.cik)}` : null,
           foot: "EQUITY / LISTING"
-        },
-        {
+        } : null,
+        hqVal ? {
           kicker: "HEADQUARTERS",
           index: "07",
-          value: hqVal ? String(hqVal) : "Not available",
-          sub: commonName ? String(commonName) : "Principal executive office",
+          value: hqVal,
+          sub: commonName,
           foot: "CORPORATE / HQ"
-        },
-        {
-          kicker: "FY2025 REVENUE & NET LOSS",
+        } : null,
+        (revFmt || netLossText) ? {
+          kicker: "FY2025 FINANCIALS",
           index: "08",
-          value: revDisplay,
-          sub: netLossDisplay,
+          value: revFmt || netLossText,
+          sub: revFmt && netLossText ? netLossText : null,
           foot: "FY2025 / FINANCIALS"
-        }
-      ];
+        } : null
+      ].filter(Boolean);
 
-      metricsGrid.innerHTML = tiles.map(t => `
-        <article class="stat-card glass count-card">
-          <div class="stat-top"><span>${esc(t.kicker)}</span><span class="stat-index">${esc(t.index)}</span></div>
-          <strong class="count-value" style="font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.2;word-break:break-word;">${esc(t.value)}</strong>
-          <p>${esc(t.sub)}</p>
-          <span class="stat-foot" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span>${esc(t.foot)}</span>
-            ${sourceLinkHtml}
-          </span>
-        </article>
-      `).join("");
+      if (tiles.length) {
+        metricsGrid.style.display = "";
+        metricsGrid.innerHTML = tiles.map(t => `
+          <article class="stat-card glass count-card">
+            <div class="stat-top"><span>${esc(t.kicker)}</span><span class="stat-index">${esc(t.index)}</span></div>
+            <strong class="count-value metric-tile-value">${esc(t.value)}</strong>
+            ${t.sub ? `<p>${esc(t.sub)}</p>` : ""}
+            <span class="stat-foot">
+              <span>${esc(t.foot)}</span>
+              ${sourceLinkHtml}
+            </span>
+          </article>
+        `).join("");
+      } else {
+        metricsGrid.innerHTML = "";
+        metricsGrid.style.display = "none";
+      }
     }
 
-    // Ensure facts-grid also displays Ticker/Exchange, Total Employees, FY2025 Revenue, FY2025 Net Loss if using original index.html
-    const factsGrid = $(".facts-grid");
-    if (factsGrid && !$("#fact-ticker", factsGrid)) {
-      const extraFacts = [
-        { id: "fact-ticker", label: "TICKER / EXCHANGE", text: tickerDisplay },
-        { id: "fact-employees", label: "TOTAL EMPLOYEES", text: empLabelRaw && empAsOf ? `${employeesMain} (as of ${empAsOf})` : employeesMain },
-        { id: "fact-fy2025-revenue", label: "FY2025 REVENUE", text: revDisplay },
-        { id: "fact-fy2025-net-loss", label: "FY2025 NET LOSS", text: netLossDisplay }
-      ];
-      extraFacts.forEach(item => {
-        const div = document.createElement("div");
-        div.className = "fact";
-        div.innerHTML = `<label>${esc(item.label)}</label><strong id="${esc(item.id)}">${esc(item.text)}${sourceLinkHtml}</strong>`;
-        factsGrid.appendChild(div);
-      });
-    }
-
-    const segs = arr(first(DATA.business_segments, company?.business_segments, profile?.business_segments));
+    const segs = arr(first(DATA.business_segments, company?.business_segments, profile?.business_segments))
+      .map(cleanText)
+      .filter(Boolean);
     const segList = $("#segments-list");
+    const segPanel = segList?.closest(".segment-panel");
     if (segList) {
-      segList.innerHTML = segs.length
-        ? segs.map(s => `<div class="segment-item"><span>${esc(val(s))}</span><span>SEGMENT</span></div>`).join("")
-        : '<div class="empty-state">No segment records in data.js.</div>';
+      if (segs.length) {
+        if (segPanel) segPanel.style.display = "";
+        segList.innerHTML = segs.map(s => `<div class="segment-item"><span>${esc(s)}</span><span>SEGMENT</span></div>`).join("");
+      } else if (segPanel) {
+        segPanel.style.display = "none";
+      }
     }
 
     const dates = [
@@ -366,17 +456,32 @@
       DATA.financials?.retrieved_at,
       DATA.retrieved_at,
       DATA.updated_at
-    ].filter(Boolean).sort();
-    const stamp = first(DATA.retrieved_at, DATA.updated_at, DATA.metadata?.retrieved_at, DATA.metadata?.updated_at, dates[dates.length - 1]);
-    setText("#data-updated", stamp ? `Dataset date · ${stamp}` : "Dataset date · Not available");
-    setText("#footer-source", stamp ? `Data source: data.js · ${stamp}` : "Data source: data.js · Not available");
+    ].map(cleanText).filter(Boolean).sort();
+    const stamp = cleanText(first(DATA.retrieved_at, DATA.updated_at, DATA.metadata?.retrieved_at, DATA.metadata?.updated_at, dates[dates.length - 1]));
+
+    const updatedEl = $("#data-updated");
+    if (updatedEl) {
+      updatedEl.textContent = stamp ? `Dataset date · ${stamp}` : "";
+      updatedEl.style.display = stamp ? "" : "none";
+    }
+
+    const footerSourceEl = $("#footer-source");
+    if (footerSourceEl) {
+      footerSourceEl.textContent = stamp ? `Data source: data.js · ${stamp}` : "";
+      footerSourceEl.style.display = stamp ? "" : "none";
+    }
 
     const provEl = $("#profile-source");
     if (provEl) {
-      const confBadge = company?.confidence ? ` · CONFIDENCE: ${String(company.confidence).toUpperCase()}` : "";
-      provEl.innerHTML = sourceUrl
-        ? `PROFILE SOURCE · <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">SEC filing ↗</a>${esc(confBadge)}`
-        : "Values are rendered from data.js. Missing values remain explicitly unavailable.";
+      if (isSafeUrl(sourceUrl)) {
+        const conf = cleanText(company?.confidence);
+        const confPart = conf ? ` · CONFIDENCE: ${esc(conf.toUpperCase())}` : "";
+        provEl.innerHTML = `PROFILE SOURCE · <a href="${esc(String(sourceUrl).trim())}" target="_blank" rel="noopener noreferrer" class="sec-source-link">Source ↗</a>${confPart}`;
+        provEl.style.display = "";
+      } else {
+        provEl.innerHTML = "";
+        provEl.style.display = "none";
+      }
     }
     observeCounts();
   }
@@ -439,15 +544,16 @@
   function openPerson(p) {
     const name = nameOf(p);
     const role = personRole(p);
-    const company = first(p?.company, p?.organization, DATA.company?.common_name, DATA.company?.name, DATA.financials?.company, "SpaceX");
-    const about = first(p?.bio_short, p?.bio, p?.description, p?.summary, "Not available");
-    const roleCat = first(p?.role_category, p?.department, p?.team, p?.category, "Not available");
-    const tierText = p?.tier !== undefined && p?.tier !== null ? `Tier ${p.tier}` : null;
+    const company = cleanText(first(p?.company, p?.organization, DATA.company?.common_name, DATA.company?.name, DATA.financials?.company));
+    const about = cleanText(first(p?.bio_short, p?.bio, p?.description, p?.summary));
+    const roleCat = cleanText(first(p?.role_category, p?.department, p?.team, p?.category));
+    const tierText = isPresent(p?.tier) ? `Tier ${cleanText(p.tier)}` : null;
     const govBadges = [
       p?.is_board ? "Board Director" : null,
       p?.is_executive ? "Executive Officer" : null,
-      tierText
-    ].filter(Boolean).join(" · ") || roleCat;
+      tierText,
+      roleCat
+    ].filter(Boolean).join(" · ");
 
     const photo = photoEntryFor(p);
     const avatarHtml = renderAvatarHtml(p, "drawer-avatar-wrap", "drawer-avatar-img");
@@ -455,29 +561,35 @@
       ? `<div class="drawer-photo-credit">PHOTO CREDIT · ${esc(photo.credit)}</div>`
       : "";
 
-    const eduList = arr(p?.education);
+    const eduList = arr(p?.education).map(cleanText).filter(Boolean);
     const careerList = arr(first(p?.career, p?.career_history, p?.roles));
-    const directUrl = first(p?.linkedin_profile_url, p?.linkedin_url, p?.linkedin, "");
-    const searchUrl = first(p?.linkedin_search_url, "");
-    const query = encodeURIComponent(`${name} SpaceX LinkedIn`);
-    const finalHref = directUrl || searchUrl || `https://www.linkedin.com/search/results/people/?keywords=${query}`;
+    const directUrl = cleanText(first(p?.linkedin_profile_url, p?.linkedin_url, p?.linkedin));
+    const searchUrl = cleanText(first(p?.linkedin_search_url));
+    const finalHref = isSafeUrl(directUrl) ? directUrl : (isSafeUrl(searchUrl) ? searchUrl : null);
+    const sourceUrl = cleanText(first(p?.source_url, p?.url));
+
+    const careerHtml = careerList.length ? careerList.map(r => {
+      const org = cleanText(first(r?.org, r?.company));
+      const rTitle = cleanText(first(r?.title, r?.role, r?.position));
+      const yr = formatCareerRoleYears(r);
+      const labelMain = [org ? `<strong>${esc(org)}</strong>` : null, rTitle ? esc(rTitle) : null].filter(Boolean).join(" — ");
+      if (!labelMain && !yr.text) return null;
+      return `<div class="drawer-career-item">${labelMain}${yr.text ? ` <small class="drawer-meta-inline">(${esc(yr.text)})</small>` : ""}</div>`;
+    }).filter(Boolean).join("") : "";
 
     $("#drawer-content").innerHTML = `
       ${avatarHtml}
       ${creditHtml}
-      <h3 class="drawer-name">${esc(name)}</h3><div class="drawer-role">${esc(role)}</div>
-      <div class="drawer-section"><label>ORGANIZATION</label><p>${esc(company)}</p></div>
-      <div class="drawer-section"><label>GOVERNANCE / TIER</label><p>${esc(govBadges)}</p></div>
-      <div class="drawer-section"><label>PROFILE / BIO</label><p>${esc(about)}</p></div>
-      ${eduList.length ? `<div class="drawer-section"><label>EDUCATION</label><p>${eduList.map(e => esc(val(e))).join("<br>")}</p></div>` : ""}
-      ${careerList.length ? `<div class="drawer-section"><label>CAREER ROLES</label><p>${careerList.map(r => {
-        const org = esc(first(r?.org, r?.company, "Organization not available"));
-        const rTitle = esc(first(r?.title, r?.role, r?.position, "Role"));
-        const hasDates = r?.from !== null && r?.from !== undefined || r?.to !== null && r?.to !== undefined;
-        const dText = hasDates ? `${esc(first(r?.from, "?"))} – ${esc(first(r?.to, "Present"))}` : "Dates not available";
-        return `<strong>${org}</strong> — ${rTitle} <small style="opacity:.7">(${dText})</small>`;
-      }).join("<br>")}</p></div>` : ""}
-      <a class="drawer-link" target="_blank" rel="noopener noreferrer" href="${esc(finalHref)}">${directUrl ? "OPEN LINKEDIN PROFILE ↗" : "SEARCH LINKEDIN ↗"}</a>`;
+      <h3 class="drawer-name">${esc(name)}</h3>
+      ${role ? `<div class="drawer-role">${esc(role)}</div>` : ""}
+      ${company ? `<div class="drawer-section"><label>ORGANIZATION</label><p>${esc(company)}</p></div>` : ""}
+      ${govBadges ? `<div class="drawer-section"><label>GOVERNANCE / TIER</label><p>${esc(govBadges)}</p></div>` : ""}
+      ${about ? `<div class="drawer-section"><label>PROFILE / BIO</label><p>${esc(about)}</p></div>` : ""}
+      ${eduList.length ? `<div class="drawer-section"><label>EDUCATION</label><p>${eduList.map(e => esc(e)).join("<br>")}</p></div>` : ""}
+      ${careerHtml ? `<div class="drawer-section"><label>CAREER ROLES</label><div class="drawer-career-list">${careerHtml}</div></div>` : ""}
+      ${isSafeUrl(sourceUrl) ? `<div class="drawer-section"><label>SOURCE</label><p><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="drawer-inline-link">Source ↗</a></p></div>` : ""}
+      ${finalHref ? `<a class="drawer-link" target="_blank" rel="noopener noreferrer" href="${esc(finalHref)}">${isSafeUrl(directUrl) ? "OPEN LINKEDIN PROFILE ↗" : "SEARCH LINKEDIN ↗"}</a>` : ""}`;
+
     document.body.classList.add("drawer-open");
     $("#profile-drawer").setAttribute("aria-hidden", "false");
   }
@@ -489,28 +601,32 @@
 
   function renderLeadership() {
     const leaderCount = first(kpis.leaders, uniqueLeaders.length);
-    $("#leader-count-label").textContent = `${leaderCount} RECORDS`;
+    if ($("#leader-count-label")) $("#leader-count-label").textContent = `${leaderCount} RECORDS`;
     const dir = $("#people-directory");
     const drawDirectory = filter => {
-      const q = filter.toLowerCase();
+      const q = String(filter || "").toLowerCase();
       const list = uniqueLeaders.filter(p =>
-        `${nameOf(p)} ${personRole(p)} ${p?.role_category || ""} ${p?.department || ""} ${p?.bio_short || ""}`
+        `${nameOf(p)} ${personRole(p) || ""} ${p?.role_category || ""} ${p?.department || ""} ${p?.bio_short || ""}`
           .toLowerCase()
           .includes(q)
       );
+      if (!dir) return;
       dir.innerHTML = list.length
-        ? list.map(p => `<div class="person-row" data-person="${esc(first(p?.id, p?.person_id, nameOf(p)))}">${renderAvatarHtml(p, "avatar", "leader-photo-img")}<div class="person-meta"><strong>${esc(nameOf(p))}</strong><small>${esc(personRole(p))}</small></div><span class="row-arrow">↗</span></div>`).join("")
+        ? list.map(p => {
+            const r = personRole(p);
+            return `<div class="person-row" data-person="${esc(first(p?.id, p?.person_id, nameOf(p)))}">${renderAvatarHtml(p, "avatar", "leader-photo-img")}<div class="person-meta"><strong>${esc(nameOf(p))}</strong>${r ? `<small>${esc(r)}</small>` : ""}</div><span class="row-arrow">↗</span></div>`;
+          }).join("")
         : '<div class="empty-state">No matching people.</div>';
       $$(".person-row", dir).forEach((row, i) => row.addEventListener("click", () => openPerson(list[i])));
     };
     drawDirectory("");
-    $("#people-filter").addEventListener("input", debounce(e => drawDirectory(e.target.value), 80));
+    $("#people-filter")?.addEventListener("input", debounce(e => drawDirectory(e.target.value), 80));
 
     const container = $("#org-chart");
-    if (!uniqueLeaders.length) return;
+    if (!container || !uniqueLeaders.length) return;
     const width = Math.max(container.clientWidth, 500), height = 280, centerX = width / 2, centerY = height / 2;
     const sorted = uniqueLeaders.slice(0, 32);
-    const root = sorted.find(p => p?.is_ceo || String(p?.role_category).toUpperCase() === "CEO" || /chief executive|ceo/i.test(personRole(p))) || sorted[0];
+    const root = sorted.find(p => p?.is_ceo || String(p?.role_category).toUpperCase() === "CEO" || /chief executive|ceo/i.test(personRole(p) || "")) || sorted[0];
     const rest = sorted.filter(p => p !== root);
     const pos = [{ p: root, x: centerX, y: height / 2 }];
     rest.forEach((p, i) => {
@@ -531,7 +647,7 @@
       const inner = photo && photo.url
         ? `<circle r="${r}" fill="rgba(205,212,224,.13)" stroke="rgba(226,232,242,.8)" stroke-width="1.5"/>
            <image href="${esc(photo.url)}" x="${-r + 1}" y="${-r + 1}" width="${(r - 1) * 2}" height="${(r - 1) * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#org-clip-${i})" onerror="this.remove()"/>`
-        : `<circle r="${r}"/><text y="3" style="font:9px var(--mono);fill:var(--silver)">${ini}</text>`;
+        : `<circle r="${r}"/><text y="3" class="org-ini-text">${ini}</text>`;
       return `<g class="org-node" data-index="${i}" transform="translate(${n.x},${n.y})">${inner}<text y="${r + 14}">${esc(nameOf(n.p).split(" ")[0])}</text></g>`;
     }).join("");
     container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Leadership constellation">${defsClip ? `<defs>${defsClip}</defs>` : ""}${lines}${dots}</svg>`;
@@ -548,83 +664,84 @@
     const hasLeaderRoles = groupedByLeader.some(g => g.roles.length > 0);
     const host = $("#career-timelines");
     const axis = $("#career-axis");
+    if (!host) return;
 
     if (!hasLeaderRoles && !flatCareers.length) {
-      if (axis) axis.innerHTML = '<span>No career role history available.</span>';
+      if (axis) axis.innerHTML = "";
       host.innerHTML = '<div class="empty-state">No career records in data.js.</div>';
       return;
     }
 
-    const allRoles = hasLeaderRoles
-      ? groupedByLeader.flatMap(g => g.roles)
-      : flatCareers;
-    const dates = allRoles
-      .flatMap(r => [r?.start_date, r?.end_date, r?.from, r?.to, r?.date])
-      .filter(v => v !== null && v !== undefined && v !== "")
-      .map(x => new Date(x).getTime())
-      .filter(Number.isFinite);
-
-    if (!dates.length) {
-      if (axis) {
-        axis.innerHTML = '<span>CHRONOLOGICAL ROLE LIST · DATES NOT AVAILABLE</span>';
-      }
-      if (hasLeaderRoles) {
-        host.innerHTML = groupedByLeader.map(g => {
-          const rolesHtml = g.roles.length
-            ? g.roles.map(r => {
-                const org = esc(first(r?.org, r?.company, "Organization not available"));
-                const roleTitle = esc(first(r?.title, r?.role, r?.position, "Role"));
-                return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:6px;">
-                  <span><strong>${org}</strong> — ${roleTitle}</span>
-                  <small style="opacity:.65;white-space:nowrap;">Dates not available</small>
-                </div>`;
-              }).join("")
-            : '<div style="padding:6px 10px;opacity:.6;font-size:.82rem;">No career roles disclosed · Dates not available</div>';
-          return `<div class="career-row" style="align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);">
-            <div class="career-person" style="padding-top:6px;">${esc(g.name)}</div>
-            <div style="flex:1;min-width:0;">${rolesHtml}</div>
-          </div>`;
-        }).join("");
-      } else {
-        host.innerHTML = flatCareers.map(r => {
-          const person = esc(first(r?.person_name, r?.person, nameOf(r), "Not available"));
-          const org = esc(first(r?.org, r?.company, ""));
-          const roleTitle = esc(first(r?.title, r?.role, r?.position, "Role"));
-          return `<div class="career-row" style="align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);">
-            <div class="career-person">${person}</div>
-            <div style="flex:1;display:flex;justify-content:space-between;gap:12px;">
-              <span>${org ? `<strong>${org}</strong> — ` : ""}${roleTitle}</span>
-              <small style="opacity:.65;">Dates not available</small>
-            </div>
-          </div>`;
-        }).join("");
-      }
-      return;
-    }
-
-    let min = Math.min(...dates), max = Math.max(...dates);
-    if (min === max) max = min + 86400000 * 365;
-    const start = new Date(min), end = new Date(max);
-    if (axis) {
-      axis.innerHTML = `<span>${start.getUTCFullYear()}</span><span>${new Date((min + max) / 2).getUTCFullYear()}</span><span>${end.getUTCFullYear()}</span>`;
-    }
-    const rows = hasLeaderRoles
+    const rawEntries = hasLeaderRoles
       ? groupedByLeader.flatMap(g => g.roles.map(r => ({ ...r, person_name: g.name })))
-      : flatCareers;
-    host.innerHTML = rows.map(r => {
-      const rawStart = first(r?.start_date, r?.from, r?.date);
-      const rawEnd = first(r?.end_date, r?.to, r?.start_date, r?.from, r?.date);
-      const s = rawStart ? new Date(rawStart).getTime() : NaN;
-      const e = rawEnd ? new Date(rawEnd).getTime() : NaN;
-      const person = esc(first(r?.person_name, r?.person, nameOf(r), "Not available"));
-      const roleTitle = esc(first(r?.title, r?.role, r?.position, "Role"));
-      if (!Number.isFinite(s)) {
-        return `<div class="career-row"><div class="career-person">${person}</div><div style="flex:1;opacity:.7;font-size:.82rem;">${roleTitle} · Dates not available</div></div>`;
+      : flatCareers.map(r => ({ ...r, person_name: cleanText(first(r?.person_name, r?.person, r?.name)) || "Leader" }));
+
+    const enriched = rawEntries.map(r => {
+      const org = cleanText(first(r?.org, r?.company));
+      const roleTitle = cleanText(first(r?.title, r?.role, r?.position));
+      const yr = formatCareerRoleYears(r);
+      const label = [org, roleTitle].filter(Boolean).join(" — ") || "Role";
+      return {
+        person: cleanText(r?.person_name) || "Leader",
+        org,
+        roleTitle,
+        label,
+        yearText: yr.text,
+        startYear: yr.startYear,
+        endYear: yr.endYear,
+        hasYears: yr.hasYears
+      };
+    });
+
+    const dated = enriched.filter(e => e.hasYears && typeof e.startYear === "number" && typeof e.endYear === "number");
+    const undated = enriched.filter(e => !e.hasYears);
+
+    let minYear = null;
+    let maxYear = null;
+    if (dated.length) {
+      minYear = Math.min(...dated.map(e => e.startYear));
+      maxYear = Math.max(...dated.map(e => e.endYear));
+      if (minYear === maxYear) {
+        maxYear = minYear + 1;
       }
-      const left = Math.max(0, (s - min) / (max - min) * 100);
-      const width = Math.max(1.2, (Math.max(s, e) - s) / (max - min) * 100);
-      return `<div class="career-row"><div class="career-person">${person}</div><div class="career-track"><div class="career-bar" style="left:${left}%;width:${Math.min(width, 100 - left)}%"><span>${roleTitle}</span></div></div></div>`;
-    }).join("") || '<div class="empty-state">No dated career records.</div>';
+      if (axis) {
+        const midYear = Math.round((minYear + maxYear) / 2);
+        axis.innerHTML = `<span>${minYear}</span><span>${midYear}</span><span>${maxYear}</span>`;
+      }
+    } else if (axis) {
+      axis.innerHTML = "";
+    }
+
+    const datedHtml = dated.map(e => {
+      const span = Math.max(1, maxYear - minYear);
+      const leftPct = Math.max(0, Math.min(98, ((e.startYear - minYear) / span) * 100));
+      const widthPct = Math.max(2.5, Math.min(100 - leftPct, ((Math.max(e.startYear + 0.5, e.endYear) - e.startYear) / span) * 100));
+      const badgeText = e.yearText ? `${e.label} (${e.yearText})` : e.label;
+      return `
+        <div class="career-row">
+          <div class="career-person" title="${esc(e.person)}">${esc(e.person)}</div>
+          <div class="career-track">
+            <div class="career-bar" style="left:${leftPct}%;width:${widthPct}%" title="${esc(badgeText)}">
+              <span>${esc(badgeText)}</span>
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+
+    const undatedHtml = undated.length
+      ? `<div class="career-undated-group">
+          ${undated.map(e => `
+            <div class="career-row career-row-undated">
+              <div class="career-person" title="${esc(e.person)}">${esc(e.person)}</div>
+              <div class="career-undated-item">
+                <span>${e.org ? `<strong>${esc(e.org)}</strong>` : ""}${e.org && e.roleTitle ? " — " : ""}${e.roleTitle ? esc(e.roleTitle) : ""}</span>
+                ${e.yearText ? `<small class="career-year-tag">${esc(e.yearText)}</small>` : ""}
+              </div>
+            </div>`).join("")}
+        </div>`
+      : "";
+
+    host.innerHTML = (datedHtml + undatedHtml) || '<div class="empty-state">No career records in data.js.</div>';
   }
 
   function destroyChart(id) {
@@ -685,10 +802,9 @@
       showEmptyState(empty, "No data");
       return;
     }
-    if (!window.Chart) {
+    if (typeof Chart !== "function") {
       destroyChart(id);
       showEmptyState(empty, "Chart library unavailable");
-      console.error("Chart.js is not loaded for chart:", id);
       return;
     }
     const canvasEl = $(canvas);
@@ -735,18 +851,14 @@
 
   function onFilterChange() {
     updateFilteredState();
-    if (analyticsVisible || analyticsRendered) {
-      renderAnalyticsCharts();
-    }
-    if (extraChartsVisible || extraChartsRendered) {
-      renderExtraCharts();
-    }
+    renderAnalyticsCharts();
+    renderExtraCharts();
   }
 
   function setupFilters() {
-    const forms = [...new Set(filings.map(f => String(first(f?.form, f?.form_type, f?.type, "Not available"))))].sort();
+    const forms = [...new Set(filings.map(f => cleanText(first(f?.form, f?.form_type, f?.type))).filter(Boolean))].sort();
     forms.forEach(f => $("#form-filter")?.insertAdjacentHTML("beforeend", `<option value="${esc(f)}">${esc(f)}</option>`));
-    const types = [...new Set(facilities.map(siteType))].sort();
+    const types = [...new Set(facilities.map(siteType).filter(Boolean))].sort();
     types.forEach(t => $("#site-filter")?.insertAdjacentHTML("beforeend", `<option value="${esc(t)}">${esc(t)}</option>`));
     ["date-filter", "form-filter", "site-filter"].forEach(id => $("#" + id)?.addEventListener("change", onFilterChange));
     $("#reset-filters")?.addEventListener("click", () => {
@@ -812,17 +924,16 @@
     const siteMode = $("#site-filter")?.value || "all";
     const filtered = isFiltered();
 
-    filteredFilings = applyDateFilter(filings).filter(f => formMode === "all" || String(first(f?.form, f?.form_type, f?.type, "Not available")) === formMode);
+    filteredFilings = applyDateFilter(filings).filter(f => formMode === "all" || cleanText(first(f?.form, f?.form_type, f?.type)) === formMode);
     filteredFacilities = facilities.filter(f => siteMode === "all" || siteType(f) === siteMode);
 
-    if ($("#kpi-filings")) $("#kpi-filings").textContent = fmtNum(!filtered && kpis.filings !== undefined ? kpis.filings : filteredFilings.length);
-    if ($("#kpi-leaders")) $("#kpi-leaders").textContent = fmtNum(first(kpis.leaders, uniqueLeaders.length));
-    if ($("#kpi-sites")) $("#kpi-sites").textContent = fmtNum(siteMode === "all" && kpis.sites !== undefined ? kpis.sites : filteredFacilities.length);
-    if ($("#kpi-links")) $("#kpi-links").textContent = fmtNum(first(kpis.network_links, links.length));
+    if ($("#kpi-filings")) $("#kpi-filings").textContent = fmtNum(!filtered && kpis.filings !== undefined ? kpis.filings : filteredFilings.length) || "0";
+    if ($("#kpi-leaders")) $("#kpi-leaders").textContent = fmtNum(first(kpis.leaders, uniqueLeaders.length)) || "0";
+    if ($("#kpi-sites")) $("#kpi-sites").textContent = fmtNum(siteMode === "all" && kpis.sites !== undefined ? kpis.sites : filteredFacilities.length) || "0";
+    if ($("#kpi-links")) $("#kpi-links").textContent = fmtNum(first(kpis.network_links, links.length)) || "0";
   }
 
   function renderAnalyticsCharts() {
-    analyticsRendered = true;
     ensureExtraAnalyticsCards();
 
     const dateMode = $("#date-filter")?.value || "all";
@@ -852,7 +963,7 @@
         const d = asDate(dateOf(f));
         if (!d) return;
         const m = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-        const form = String(first(f?.form, f?.form_type, f?.type, "Other"));
+        const form = cleanText(first(f?.form, f?.form_type, f?.type)) || "Other";
         const k = `${m}__${form}`;
         tmp[k] = (tmp[k] || 0) + 1;
       });
@@ -865,7 +976,7 @@
     const formSet = new Set();
     monthRows.forEach(r => {
       if (!r?.month) return;
-      const form = String(first(r.form, "Other"));
+      const form = cleanText(r.form) || "Other";
       formSet.add(form);
       (byMonth[r.month] ||= {})[form] = ((byMonth[r.month] || {})[form] || 0) + (Number(r.count) || 0);
     });
@@ -894,7 +1005,7 @@
     if (!mixObj) {
       mixObj = {};
       filteredFilings.forEach(f => {
-        const k = String(first(f?.form, f?.form_type, f?.type, "Other"));
+        const k = cleanText(first(f?.form, f?.form_type, f?.type)) || "Other";
         mixObj[k] = (mixObj[k] || 0) + 1;
       });
     }
@@ -937,14 +1048,14 @@
       });
       finSeries = Object.values(periodMap).sort((a, b) => String(a.period).localeCompare(String(b.period)));
     }
-    const finLabels = finSeries.map(x => String(first(x?.period, x?.year, x?.fiscal_year, "Not available")));
+    const finLabels = finSeries.map(x => cleanText(first(x?.period, x?.year, x?.fiscal_year)) || "");
     const revValues = finSeries.map(x => {
-      const v = first(x?.revenue, x?.total_revenue, null);
-      return v !== null && v !== undefined ? Number(v) : null;
+      const v = first(x?.revenue, x?.total_revenue);
+      return isPresent(v) ? Number(v) : null;
     });
     const niValues = finSeries.map(x => {
-      const v = first(x?.net_income, x?.net_loss, x?.netLoss, null);
-      return v !== null && v !== undefined ? Number(v) : null;
+      const v = first(x?.net_income, x?.net_loss, x?.netLoss);
+      return isPresent(v) ? Number(v) : null;
     });
     makeChart(
       "financial-chart",
@@ -977,7 +1088,7 @@
             ticks: {
               color: "#8a8d94",
               font: { size: 9 },
-              callback: v => fmtCurrency(v)
+              callback: v => fmtCurrency(v) || ""
             }
           }
         }
@@ -990,7 +1101,7 @@
     if (!roleObj) {
       roleObj = {};
       uniqueLeaders.forEach(p => {
-        const k = String(first(p?.role_category, p?.category, p?.level, p?.function, p?.department, "Not classified"));
+        const k = cleanText(first(p?.role_category, p?.category, p?.level, p?.function, p?.department)) || "Other";
         roleObj[k] = (roleObj[k] || 0) + 1;
       });
     }
@@ -1000,7 +1111,7 @@
       "#leadership-chart",
       "doughnut",
       {
-        labels: roleEntries.map(([k]) => prettyLabel(k)),
+        labels: roleEntries.map(([k]) => prettyLabel(k) || k),
         datasets: [{
           data: roleEntries.map(([, v]) => Number(v)),
           backgroundColor: roleEntries.map((_, i) => palette[i % palette.length]),
@@ -1027,7 +1138,7 @@
       "#board-exec-chart",
       "doughnut",
       {
-        labels: bveEntries.map(([k]) => prettyLabel(k)),
+        labels: bveEntries.map(([k]) => prettyLabel(k) || k),
         datasets: [{
           data: bveEntries.map(([, v]) => Number(v)),
           backgroundColor: ["#f2f4f7", "#d4af37", "#737b88"],
@@ -1045,7 +1156,7 @@
       siteTypeObj = {};
       filteredFacilities.forEach(f => {
         const k = siteType(f);
-        siteTypeObj[k] = (siteTypeObj[k] || 0) + 1;
+        if (k) siteTypeObj[k] = (siteTypeObj[k] || 0) + 1;
       });
     }
     const siteTypeEntries = Object.entries(siteTypeObj).filter(([, v]) => Number(v) > 0).sort((a, b) => b[1] - a[1]);
@@ -1054,7 +1165,7 @@
       "#facilities-chart",
       "bar",
       {
-        labels: siteTypeEntries.map(([k]) => prettyLabel(k)),
+        labels: siteTypeEntries.map(([k]) => prettyLabel(k) || k),
         datasets: [{
           label: "Sites",
           data: siteTypeEntries.map(([, v]) => Number(v)),
@@ -1072,7 +1183,7 @@
       siteStateObj = {};
       filteredFacilities.forEach(f => {
         const k = stateOf(f);
-        siteStateObj[k] = (siteStateObj[k] || 0) + 1;
+        if (k) siteStateObj[k] = (siteStateObj[k] || 0) + 1;
       });
     }
     const siteStateEntries = Object.entries(siteStateObj).filter(([, v]) => Number(v) > 0).sort((a, b) => b[1] - a[1]);
@@ -1081,7 +1192,7 @@
       "#facilities-state-chart",
       "bar",
       {
-        labels: siteStateEntries.map(([k]) => prettyLabel(k)),
+        labels: siteStateEntries.map(([k]) => prettyLabel(k) || k),
         datasets: [{
           label: "Sites",
           data: siteStateEntries.map(([, v]) => Number(v)),
@@ -1098,7 +1209,7 @@
     if (!linkTypeObj) {
       linkTypeObj = {};
       links.forEach(l => {
-        const k = String(first(l?.relationship_type, l?.type, l?.relationship, "Unclassified"));
+        const k = cleanText(first(l?.relationship_type, l?.type, l?.relationship)) || "Other";
         linkTypeObj[k] = (linkTypeObj[k] || 0) + 1;
       });
     }
@@ -1108,7 +1219,7 @@
       "#network-type-chart",
       "doughnut",
       {
-        labels: linkTypeEntries.map(([k]) => prettyLabel(k)),
+        labels: linkTypeEntries.map(([k]) => prettyLabel(k) || k),
         datasets: [{
           data: linkTypeEntries.map(([, v]) => Number(v)),
           backgroundColor: linkTypeEntries.map((_, i) => palette[i % palette.length]),
@@ -1140,10 +1251,10 @@
       total = all.length;
     }
 
-    $("#quality-high").textContent = fmtNum(high);
-    $("#quality-other").textContent = fmtNum(other);
-    $("#quality-review").textContent = fmtNum(review);
-    $("#quality-total").textContent = fmtNum(total);
+    if ($("#quality-high")) $("#quality-high").textContent = fmtNum(high) || "0";
+    if ($("#quality-other")) $("#quality-other").textContent = fmtNum(other) || "0";
+    if ($("#quality-review")) $("#quality-review").textContent = fmtNum(review) || "0";
+    if ($("#quality-total")) $("#quality-total").textContent = fmtNum(total) || "0";
 
     makeChart(
       "quality-chart",
@@ -1165,12 +1276,8 @@
     updateFilteredState();
     renderTopEntities();
     renderInsights();
-    if (analyticsVisible) {
-      renderAnalyticsCharts();
-    }
-    if (extraChartsVisible) {
-      renderExtraCharts();
-    }
+    renderAnalyticsCharts();
+    renderExtraCharts();
   }
 
   function endpointId(value) {
@@ -1179,13 +1286,15 @@
   }
 
   function renderTopEntities() {
+    const host = $("#top-entities");
+    if (!host) return;
     const precomputed = arr(analytics.top_connected_nodes);
     let top = [];
     if (precomputed.length) {
       top = precomputed.slice(0, 6).map(item => [
         String(first(item?.id, item?.name, "")),
         Number(item?.degree) || 0,
-        first(item?.name, item?.label, item?.id, "Not available")
+        cleanText(first(item?.name, item?.label, item?.id)) || "Entity"
       ]);
     } else {
       const degree = {};
@@ -1205,7 +1314,7 @@
         .map(([id, n]) => [id, n, label(id)]);
     }
     const max = top[0]?.[1] || 1;
-    $("#top-entities").innerHTML = top.length
+    host.innerHTML = top.length
       ? top.map(([, n, displayLabel], i) => `<div class="rank-row"><span class="rank-num">0${i + 1}</span><span class="rank-name">${esc(displayLabel)}</span><span class="rank-value">${n}</span><div class="rank-track"><i style="width:${n / max * 100}%"></i></div></div>`).join("")
       : '<div class="empty-state">No data</div>';
   }
@@ -1213,13 +1322,18 @@
   function renderInsights() {
     const host = $("#insights-panel");
     if (!host) return;
-    host.innerHTML = insights.length
-      ? insights.map(i => `<div class="insight-item"><strong>${esc(first(i?.title, i?.heading, i?.type, "Observation"))}</strong><p>${esc(first(i?.text, i?.description, i?.insight, i?.summary, "Not available"))}</p><small>${esc(first(i?.category, i?.confidence, i?.source, "AI INSIGHT"))}</small></div>`).join("")
-      : '<div class="empty-state">No insights available in dataset.</div>';
+    const valid = insights.map(i => ({
+      title: cleanText(first(i?.title, i?.heading, i?.type)) || "Observation",
+      text: cleanText(first(i?.text, i?.description, i?.insight, i?.summary)),
+      meta: cleanText(first(i?.category, i?.confidence, i?.source))
+    })).filter(i => i.text);
+
+    host.innerHTML = valid.length
+      ? valid.map(i => `<div class="insight-item"><strong>${esc(i.title)}</strong><p>${esc(i.text)}</p>${i.meta ? `<small>${esc(i.meta)}</small>` : ""}</div>`).join("")
+      : '<div class="empty-state">No AI insights supplied in data.js.</div>';
   }
 
   function renderExtraCharts() {
-    extraChartsRendered = true;
     const subJur = analytics.subsidiaries_by_jurisdiction;
     if (subJur && typeof subJur === "object" && !Array.isArray(subJur) && Object.keys(subJur).length) {
       const card = $("#program-chart")?.closest(".chart-card");
@@ -1235,7 +1349,7 @@
         "#program-chart",
         "bar",
         {
-          labels: entries.map(([k]) => prettyLabel(k)),
+          labels: entries.map(([k]) => prettyLabel(k) || k),
           datasets: [{ label: "Subsidiaries", data: entries.map(([, v]) => Number(v) || 0), backgroundColor: palette[1], borderRadius: 4 }]
         },
         { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
@@ -1243,7 +1357,7 @@
     } else {
       const groups = {};
       programs.forEach(p => {
-        const k = String(first(p?.category, p?.type, "Unclassified"));
+        const k = cleanText(first(p?.category, p?.type)) || "Other";
         groups[k] = (groups[k] || 0) + 1;
       });
       makeChart(
@@ -1297,6 +1411,15 @@
     }
   }
 
+  function retryChartsOnceOnWindowLoad() {
+    if (chartLoadRetryDone) return;
+    chartLoadRetryDone = true;
+    if (typeof Chart === "function") {
+      renderAnalyticsCharts();
+      renderExtraCharts();
+    }
+  }
+
   function syncNetworkSimulationState() {
     if (!networkSim) return;
     if (document.hidden || !networkVisible || prefersReducedMotion()) {
@@ -1309,33 +1432,38 @@
   }
 
   function initNetworkGraph() {
-    if (networkInitialized) {
-      syncNetworkSimulationState();
-      return;
-    }
     const host = $("#network-graph");
     if (!host) return;
-    if (!nodes.length || !links.length || !window.d3) {
+    if (!nodes.length || !window.d3) {
       host.innerHTML = '<div class="empty-state">No relationship records available.</div>';
-      $("#network-count").textContent = `${nodes.length} NODES / ${links.length} LINKS`;
-      networkInitialized = true;
+      if ($("#network-count")) $("#network-count").textContent = `${nodes.length} NODES / ${links.length} LINKS`;
       return;
     }
-    const width = host.clientWidth || 800, height = host.clientHeight || 490;
-    const nodeData = nodes.map(n => ({
-      ...n,
-      id: String(first(n?.id, n?.slug, n?.label, n?.name)),
-      displayLabel: String(first(n?.label, n?.name, n?.id, "Unknown"))
-    }));
+
+    const rect = host.getBoundingClientRect();
+    const width = Math.max(rect.width || host.clientWidth || 800, 320);
+    const height = Math.max(rect.height || host.clientHeight || 490, 300);
+
+    const nodeData = nodes.map((n, idx) => {
+      const angle = (Math.PI * 2 * idx) / Math.max(nodes.length, 1);
+      const radius = Math.min(width, height) * 0.28;
+      return {
+        ...n,
+        id: String(first(n?.id, n?.slug, n?.label, n?.name)),
+        displayLabel: nameOf(n),
+        x: width / 2 + Math.cos(angle) * radius,
+        y: height / 2 + Math.sin(angle) * radius
+      };
+    });
     const nodeIds = new Set(nodeData.map(n => n.id));
     const linkData = links
       .map(l => ({
         source: endpointId(first(l?.source, l?.from, l?.source_id)),
         target: endpointId(first(l?.target, l?.to, l?.target_id)),
-        label: String(first(l?.label, "Connected")),
-        start_date: l?.start_date || null,
-        source_url: l?.source_url || null,
-        confidence: l?.confidence || null
+        label: cleanText(l?.label) || "",
+        start_date: cleanText(l?.start_date),
+        source_url: cleanText(l?.source_url),
+        confidence: cleanText(l?.confidence)
       }))
       .filter(l => nodeIds.has(l.source) && nodeIds.has(l.target));
 
@@ -1349,22 +1477,18 @@
       .data(linkData)
       .join("line")
       .attr("class", "network-link");
-    link.append("title").text(d => d.label);
+    link.filter(d => Boolean(d.label)).append("title").text(d => d.label);
 
     const edgeLabels = linkGroup.selectAll("text")
-      .data(linkData)
+      .data(linkData.filter(d => Boolean(d.label)))
       .join("text")
       .attr("class", "network-edge-label")
-      .attr("fill", "rgba(192,196,204,0.58)")
-      .attr("font-size", "8px")
-      .attr("text-anchor", "middle")
-      .style("pointer-events", "none")
       .text(d => d.label.length > 26 ? `${d.label.slice(0, 24)}…` : d.label);
 
     const node = g.append("g").selectAll("g").data(nodeData).join("g").attr("class", "network-node").call(
       d3.drag()
         .on("start", (e, d) => {
-          if (!e.active && networkVisible && !document.hidden) networkSim.alphaTarget(.25).restart();
+          if (!e.active && !document.hidden) networkSim?.alphaTarget(.25).restart();
           d.fx = d.x;
           d.fy = d.y;
         })
@@ -1373,7 +1497,7 @@
           d.fy = e.y;
         })
         .on("end", (e, d) => {
-          if (!e.active) networkSim.alphaTarget(0);
+          if (!e.active) networkSim?.alphaTarget(0);
           d.fx = null;
           d.fy = null;
         })
@@ -1392,15 +1516,17 @@
 
     const renderPositions = () => {
       link
-        .attr("x1", d => d.source.x)
-        .attr("y1", d => d.source.y)
-        .attr("x2", d => d.target.x)
-        .attr("y2", d => d.target.y);
+        .attr("x1", d => d.source.x ?? width / 2)
+        .attr("y1", d => d.source.y ?? height / 2)
+        .attr("x2", d => d.target.x ?? width / 2)
+        .attr("y2", d => d.target.y ?? height / 2);
       edgeLabels
-        .attr("x", d => (d.source.x + d.target.x) / 2)
-        .attr("y", d => (d.source.y + d.target.y) / 2 - 4);
-      node.attr("transform", d => `translate(${d.x},${d.y})`);
+        .attr("x", d => ((d.source.x ?? width / 2) + (d.target.x ?? width / 2)) / 2)
+        .attr("y", d => ((d.source.y ?? height / 2) + (d.target.y ?? height / 2)) / 2 - 4);
+      node.attr("transform", d => `translate(${d.x ?? width / 2},${d.y ?? height / 2})`);
     };
+
+    if (networkSim) networkSim.stop();
 
     networkSim = d3.forceSimulation(nodeData)
       .alphaMin(0.05)
@@ -1420,89 +1546,176 @@
         renderPositions();
       });
 
+    for (let i = 0; i < 120; i++) {
+      networkSim.tick();
+    }
+    renderPositions();
+
     networkInitialized = true;
-    $("#network-count").textContent = `${nodeData.length} NODES / ${linkData.length} LINKS`;
-    if (!networkVisible || document.hidden || prefersReducedMotion()) {
+    if ($("#network-count")) $("#network-count").textContent = `${nodeData.length} NODES / ${linkData.length} LINKS`;
+    if (document.hidden || prefersReducedMotion()) {
       networkSim.stop();
     }
   }
 
+  function resolveEntityNode(entity) {
+    const id = cleanText(first(entity?.id, entity?.slug));
+    const label = nameOf(entity);
+    const matchedNode = nodes.find(n => {
+      const nid = cleanText(first(n?.id, n?.slug));
+      const nlabel = cleanText(first(n?.label, n?.name));
+      return (id && nid && nid.toLowerCase() === id.toLowerCase()) ||
+        (label && nlabel && nlabel.toLowerCase() === label.toLowerCase());
+    });
+    const matchedSub = subsidiaries.find(s => {
+      const sname = cleanText(s?.name);
+      return (label && sname && sname.toLowerCase() === label.toLowerCase()) ||
+        (matchedNode && sname && nameOf(matchedNode).toLowerCase() === sname.toLowerCase());
+    });
+    return {
+      ...(matchedSub || {}),
+      ...(matchedNode || {}),
+      ...(entity || {})
+    };
+  }
+
   function openEntity(entity, activeLinks = []) {
-    const id = String(first(entity?.id, entity?.slug, ""));
+    const merged = resolveEntityNode(entity);
+    const id = cleanText(first(merged?.id, merged?.slug));
+    const displayName = nameOf(merged);
+    const entityType = prettyLabel(first(merged?.type, merged?.category));
+    const description = cleanText(first(merged?.description, merged?.summary));
+    const year = cleanText(first(merged?.year, merged?.founded_year, merged?.established_year));
+    const jurisdiction = cleanText(merged?.jurisdiction);
+    const sourceUrl = cleanText(first(merged?.source_url, merged?.url));
+
+    const coordPart = hasCoordinates(merged)
+      ? `${Number(first(merged?.latitude, merged?.lat, merged?.coordinates?.lat)).toFixed(4)}, ${Number(first(merged?.longitude, merged?.lng, merged?.lon, merged?.coordinates?.lng)).toFixed(4)}`
+      : null;
+
     const connected = activeLinks.filter(l => {
       const s = typeof l.source === "object" ? l.source.id : l.source;
       const t = typeof l.target === "object" ? l.target.id : l.target;
-      return s === id || t === id;
+      return id && (s === id || t === id);
     });
+
     const relHtml = connected.length
       ? `<div class="drawer-section"><label>DOCUMENTED RELATIONSHIPS</label><p>${connected.map(l => {
           const s = typeof l.source === "object" ? (l.source.displayLabel || l.source.id) : l.source;
           const t = typeof l.target === "object" ? (l.target.displayLabel || l.target.id) : l.target;
-          return `${esc(s)} → ${esc(t)}: <strong>${esc(l.label)}</strong>${l.start_date ? ` (${esc(l.start_date)})` : ""}`;
+          const relLabel = cleanText(l.label);
+          return `${esc(s)} → ${esc(t)}${relLabel ? `: <strong>${esc(relLabel)}</strong>` : ""}${l.start_date ? ` (${esc(l.start_date)})` : ""}`;
         }).join("<br>")}</p></div>`
       : "";
 
     $("#drawer-content").innerHTML = `
       <div class="drawer-avatar-wrap">◇</div>
-      <h3 class="drawer-name">${esc(nameOf(entity))}</h3>
-      <div class="drawer-role">${esc(prettyLabel(first(entity?.type, entity?.category, "Entity")))}</div>
-      <div class="drawer-section"><label>DESCRIPTION</label><p>${esc(first(entity?.description, entity?.summary, "Not available"))}</p></div>
-      <div class="drawer-section"><label>IDENTIFIER</label><p>${esc(id || "Not available")}</p></div>
+      <h3 class="drawer-name">${esc(displayName)}</h3>
+      ${entityType ? `<div class="drawer-role">${esc(entityType)}</div>` : ""}
+      ${description ? `<div class="drawer-section"><label>DESCRIPTION</label><p>${esc(description)}</p></div>` : ""}
+      ${year ? `<div class="drawer-section"><label>YEAR</label><p>${esc(year)}</p></div>` : ""}
+      ${jurisdiction ? `<div class="drawer-section"><label>JURISDICTION</label><p>${esc(jurisdiction)}</p></div>` : ""}
+      ${coordPart ? `<div class="drawer-section"><label>COORDINATES</label><p>${esc(coordPart)}</p></div>` : ""}
+      ${id ? `<div class="drawer-section"><label>IDENTIFIER</label><p>${esc(id)}</p></div>` : ""}
       ${relHtml}
-      <div class="drawer-section"><label>SOURCE</label><p>${esc(first(entity?.source_url, entity?.url, "Not available"))}</p></div>`;
+      ${isSafeUrl(sourceUrl) ? `<div class="drawer-section"><label>SOURCE</label><p><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="drawer-inline-link">Source ↗</a></p></div>` : ""}`;
+
     document.body.classList.add("drawer-open");
     $("#profile-drawer").setAttribute("aria-hidden", "false");
   }
 
-  function initLeafletMap() {
-    if (mapInitialized) {
-      if (mapInstance) mapInstance.invalidateSize();
+  function initLeafletMap(listToPlot = facilities) {
+    const mapEl = $("#facility-map");
+    if (!mapEl || !window.L) return;
+
+    const validSites = arr(listToPlot).filter(hasCoordinates);
+    if (!validSites.length) {
+      if (mapInstance) {
+        mapInstance.remove();
+        mapInstance = null;
+        mapLayer = null;
+        mapInitialized = false;
+      }
+      mapEl.innerHTML = '<div class="map-fallback">No mapped coordinates available for selected sites.</div>';
       return;
     }
-    if (!window.L || !facilities.some(hasCoordinates)) return;
-    mapInitialized = true;
-    $("#facility-map").innerHTML = "";
-    mapInstance = L.map("facility-map", { scrollWheelZoom: false, zoomControl: true }).setView([30, -98], 4);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: "abcd", maxZoom: 19 }).addTo(mapInstance);
-    mapCluster = L.markerClusterGroup({ showCoverageOnHover: false, zoomToBoundsOnClick: true, spiderfyOnMaxZoom: true });
-    facilities.filter(hasCoordinates).forEach(f => {
+
+    if (!mapInitialized || !mapInstance) {
+      mapEl.innerHTML = "";
+      mapInstance = L.map("facility-map", { scrollWheelZoom: false, zoomControl: true }).setView([30, -98], 4);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+        attribution: "© OpenStreetMap contributors © CARTO",
+        subdomains: "abcd",
+        maxZoom: 19
+      }).addTo(mapInstance);
+      mapLayer = typeof L.markerClusterGroup === "function"
+        ? L.markerClusterGroup({ showCoverageOnHover: false, zoomToBoundsOnClick: true, spiderfyOnMaxZoom: true })
+        : L.layerGroup();
+      mapInstance.addLayer(mapLayer);
+      mapInitialized = true;
+    } else if (mapLayer) {
+      mapLayer.clearLayers();
+    }
+
+    const coords = [];
+    validSites.forEach(f => {
       const lat = Number(first(f?.latitude, f?.lat, f?.coordinates?.lat));
       const lng = Number(first(f?.longitude, f?.lng, f?.lon, f?.coordinates?.lng));
-      const icon = L.divIcon({ className: "", html: `<div class="silver-marker" style="width:14px;height:14px;${needsReview(f) ? "opacity:.65;" : ""}"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] });
-      const marker = L.marker([lat, lng], { icon }).bindPopup(`<strong>${esc(nameOf(f))}</strong><br>${esc(siteType(f))}${needsReview(f) ? "<br>Needs review" : ""}`);
+      coords.push([lat, lng]);
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="silver-marker" style="width:14px;height:14px;${needsReview(f) ? "opacity:.65;" : ""}"></div>`,
+        iconSize: [14, 14],
+        iconAnchor: [7, 7]
+      });
+      const st = siteType(f);
+      const popupLines = [`<strong>${esc(nameOf(f))}</strong>`];
+      if (st) popupLines.push(esc(st));
+      if (needsReview(f)) popupLines.push("Needs review");
+      const marker = L.marker([lat, lng], { icon }).bindPopup(popupLines.join("<br>"));
       marker.on("click", () => openEntity(f));
-      mapCluster.addLayer(marker);
+      mapLayer.addLayer(marker);
     });
-    mapInstance.addLayer(mapCluster);
-    setTimeout(() => mapInstance && mapInstance.invalidateSize(), 100);
+
+    if (coords.length === 1) {
+      mapInstance.setView(coords[0], 9);
+    } else if (coords.length > 1) {
+      const bounds = L.latLngBounds(coords);
+      mapInstance.fitBounds(bounds.pad(0.25), { maxZoom: 11 });
+    }
+
+    setTimeout(() => mapInstance && mapInstance.invalidateSize(), 60);
   }
 
   function renderLocations() {
     const siteCount = first(kpis.sites, facilities.length);
-    $("#facility-count").textContent = `${siteCount} SITES`;
+    if ($("#facility-count")) $("#facility-count").textContent = `${siteCount} SITES`;
     const host = $("#facility-list");
     const draw = filter => {
-      const q = filter.toLowerCase();
-      const list = facilities.filter(f => `${nameOf(f)} ${siteType(f)} ${stateOf(f)} ${first(f?.city, "")}`.toLowerCase().includes(q));
-      host.innerHTML = list.length
-        ? list.map((f, i) => `<div class="facility-row" data-facility="${i}"><div class="avatar">⌖</div><div class="facility-meta"><strong>${esc(nameOf(f))}</strong><small>${esc([siteType(f), [f?.city, stateOf(f)].filter(Boolean).join(", ") || "Not available"].join(" · "))}</small></div>${needsReview(f) ? '<span class="review-badge">REVIEW</span>' : '<span class="row-arrow">↗</span>'}</div>`).join("")
-        : '<div class="empty-state">No matching facility records.</div>';
-      $$(".facility-row", host).forEach(row => row.addEventListener("click", () => {
-        const f = list[Number(row.dataset.facility)];
-        if (hasCoordinates(f)) {
-          initLeafletMap();
-          if (mapInstance) {
-            mapInstance.setView([Number(first(f?.latitude, f?.lat, f?.coordinates?.lat)), Number(first(f?.longitude, f?.lng, f?.lon, f?.coordinates?.lng))], 12);
+      const q = String(filter || "").toLowerCase();
+      const list = facilities.filter(f => `${nameOf(f)} ${siteType(f) || ""} ${stateOf(f) || ""} ${first(f?.city, "")}`.toLowerCase().includes(q));
+      if (host) {
+        host.innerHTML = list.length
+          ? list.map((f, i) => {
+              const metaParts = [siteType(f), [cleanText(f?.city), stateOf(f)].filter(Boolean).join(", ") || null].filter(Boolean);
+              return `<div class="facility-row" data-facility="${i}"><div class="avatar">⌖</div><div class="facility-meta"><strong>${esc(nameOf(f))}</strong>${metaParts.length ? `<small>${esc(metaParts.join(" · "))}</small>` : ""}</div>${needsReview(f) ? '<span class="review-badge">REVIEW</span>' : '<span class="row-arrow">↗</span>'}</div>`;
+            }).join("")
+          : '<div class="empty-state">No matching facility records.</div>';
+        $$(".facility-row", host).forEach(row => row.addEventListener("click", () => {
+          const f = list[Number(row.dataset.facility)];
+          if (hasCoordinates(f)) {
+            initLeafletMap(facilities);
+            if (mapInstance) {
+              mapInstance.setView([Number(first(f?.latitude, f?.lat, f?.coordinates?.lat)), Number(first(f?.longitude, f?.lng, f?.lon, f?.coordinates?.lng))], 12);
+            }
           }
-        }
-        openEntity(f);
-      }));
+          openEntity(f);
+        }));
+      }
+      initLeafletMap(list.length ? list : facilities);
     };
     draw("");
-    $("#facility-filter").addEventListener("input", debounce(e => draw(e.target.value), 80));
-    if (locationsVisible) {
-      initLeafletMap();
-    }
+    $("#facility-filter")?.addEventListener("input", debounce(e => draw(e.target.value), 80));
   }
 
   function buildCommandIndex() {
@@ -1516,27 +1729,33 @@
 
   function openCommand() {
     const o = $("#command-overlay");
+    if (!o) return;
     o.classList.add("open");
     o.setAttribute("aria-hidden", "false");
-    $("#command-input").value = "";
+    const input = $("#command-input");
+    if (input) input.value = "";
     renderCommand("");
-    setTimeout(() => $("#command-input").focus(), 30);
+    setTimeout(() => $("#command-input")?.focus(), 30);
   }
 
   function closeCommand() {
-    $("#command-overlay").classList.remove("open");
-    $("#command-overlay").setAttribute("aria-hidden", "true");
+    const o = $("#command-overlay");
+    if (!o) return;
+    o.classList.remove("open");
+    o.setAttribute("aria-hidden", "true");
   }
 
   function renderCommand(q) {
-    const results = commandItems.filter(x => `${x.label} ${x.type}`.toLowerCase().includes(q.toLowerCase())).slice(0, 12);
+    const resultsEl = $("#command-results");
+    if (!resultsEl) return;
+    const results = commandItems.filter(x => `${x.label} ${x.type}`.toLowerCase().includes(String(q || "").toLowerCase())).slice(0, 12);
     selectedCommand = 0;
-    $("#command-results").innerHTML = results.length
+    resultsEl.innerHTML = results.length
       ? results.map((r, i) => `<div class="command-result ${i === 0 ? "selected" : ""}" data-index="${i}"><span>${esc(r.label)}</span><small>${r.type}</small></div>`).join("")
       : '<div class="command-hint">No matching records.</div>';
-    $$(".command-result").forEach((el, i) => el.addEventListener("click", () => runCommand(results[i])));
-    $("#command-results").dataset.count = String(results.length);
-    $("#command-results")._results = results;
+    $$(".command-result", resultsEl).forEach((el, i) => el.addEventListener("click", () => runCommand(results[i])));
+    resultsEl.dataset.count = String(results.length);
+    resultsEl._results = results;
   }
 
   function runCommand(item) {
@@ -1547,7 +1766,7 @@
   }
 
   function commandKey(e) {
-    const results = $("#command-results")._results || [];
+    const results = $("#command-results")?._results || [];
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       selectedCommand = (selectedCommand + (e.key === "ArrowDown" ? 1 : -1) + results.length) % Math.max(results.length, 1);
@@ -1568,52 +1787,43 @@
     document.addEventListener("visibilitychange", handleVisibility);
     handleVisibility();
 
-    if (!("IntersectionObserver" in window)) {
-      analyticsVisible = true;
-      extraChartsVisible = true;
-      networkVisible = true;
-      locationsVisible = true;
-      renderAnalyticsCharts();
-      renderExtraCharts();
-      initNetworkGraph();
-      initLeafletMap();
-      return;
+    window.addEventListener("load", retryChartsOnceOnWindowLoad, { once: true });
+
+    window.addEventListener("resize", debounce(() => {
+      if (mapInstance) mapInstance.invalidateSize();
+      if (networkInitialized) runSection("network-resize", initNetworkGraph);
+      if (typeof Chart === "function") {
+        runSection("analytics-resize", renderAnalyticsCharts);
+        runSection("charts-resize", renderExtraCharts);
+      }
+    }, 180));
+
+    if ("IntersectionObserver" in window) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const el = entry.target;
+          const id = el.id;
+          el.classList.toggle("offscreen", !entry.isIntersecting);
+
+          if (id === "network") {
+            networkVisible = entry.isIntersecting;
+            if (entry.isIntersecting) {
+              runSection("network-visible", initNetworkGraph);
+            } else {
+              networkSim?.stop();
+            }
+          }
+          if (id === "locations" && entry.isIntersecting) {
+            runSection("locations-visible", () => {
+              if (!mapInitialized) initLeafletMap();
+              if (mapInstance) mapInstance.invalidateSize();
+            });
+          }
+        });
+      }, { rootMargin: "160px 0px" });
+
+      $$(".section[id]").forEach(s => sectionObserver.observe(s));
     }
-
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        const el = entry.target;
-        const id = el.id;
-        el.classList.toggle("offscreen", !entry.isIntersecting);
-
-        if (id === "analytics" && entry.isIntersecting) {
-          analyticsVisible = true;
-          if (!analyticsRendered) {
-            runSection("analytics-lazy", renderAnalyticsCharts);
-          }
-        }
-        if (id === "charts" && entry.isIntersecting) {
-          extraChartsVisible = true;
-          if (!extraChartsRendered) {
-            runSection("charts-lazy", renderExtraCharts);
-          }
-        }
-        if (id === "network") {
-          networkVisible = entry.isIntersecting;
-          if (entry.isIntersecting) {
-            runSection("network-lazy", initNetworkGraph);
-          } else {
-            networkSim?.stop();
-          }
-        }
-        if (id === "locations" && entry.isIntersecting) {
-          locationsVisible = true;
-          runSection("locations-lazy", initLeafletMap);
-        }
-      });
-    }, { rootMargin: "120px 0px" });
-
-    $$(".section[id]").forEach(s => sectionObserver.observe(s));
 
     const updateActiveNav = () => {
       const scrollY = window.scrollY + 180;
@@ -1631,9 +1841,10 @@
     $("#theme-toggle")?.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
-      $("#theme-toggle .theme-label").textContent = next === "dark" ? "Pearl" : "Dark";
-      if (analyticsRendered) renderAnalyticsCharts();
-      if (extraChartsRendered) renderExtraCharts();
+      const lbl = $("#theme-toggle .theme-label");
+      if (lbl) lbl.textContent = next === "dark" ? "Pearl" : "Dark";
+      renderAnalyticsCharts();
+      renderExtraCharts();
       showToast(next === "dark" ? "Obsidian theme enabled" : "Pearl theme enabled");
     });
     $("#search-open")?.addEventListener("click", openCommand);
@@ -1642,11 +1853,11 @@
     $("#command-overlay")?.addEventListener("click", e => { if (e.target.id === "command-overlay") closeCommand(); });
     $("#drawer-close")?.addEventListener("click", closeDrawer);
     $("#scrim")?.addEventListener("click", closeDrawer);
-    $("#mobile-menu")?.addEventListener("click", () => $(".main-nav").classList.toggle("open"));
+    $("#mobile-menu")?.addEventListener("click", () => $(".main-nav")?.classList.toggle("open"));
     $$(".nav-link").forEach(a => a.addEventListener("click", () => {
       $$(".nav-link").forEach(x => x.classList.remove("active"));
       a.classList.add("active");
-      $(".main-nav").classList.remove("open");
+      $(".main-nav")?.classList.remove("open");
     }));
     document.addEventListener("keydown", e => {
       if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) {
@@ -1659,6 +1870,7 @@
       }
     });
     $("#network-reset")?.addEventListener("click", () => {
+      initNetworkGraph();
       if (networkSim && !document.hidden && !prefersReducedMotion()) {
         networkSim.alpha(0.6).restart();
         showToast("Network simulation re-centered");
@@ -1672,6 +1884,7 @@
     runSection("careers", renderCareers);
     runSection("filters", setupFilters);
     runSection("analytics", renderAnalytics);
+    runSection("network", initNetworkGraph);
     runSection("locations", renderLocations);
     runSection("commandIndex", buildCommandIndex);
     runSection("ui", setupUI);

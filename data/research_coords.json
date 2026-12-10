@@ -1,0 +1,47 @@
+{
+  "starbase-spacex-hq": {
+    "latitude": 25.985555,
+    "longitude": -97.187222,
+    "source_url": "https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&Rendition=Web&SearchID=19873446&dID=9392010&searchType=External"
+  },
+  "hawthorne-spacex-campus": {
+    "latitude": 33.921194,
+    "longitude": -118.326083,
+    "source_url": "https://docs.fcc.gov/public/attachments/DOC-414462A2.pdf"
+  },
+  "mcgregor-rocket-development-facility": {
+    "latitude": 31.411175,
+    "longitude": -97.43305,
+    "source_url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005512000-spaceexplorationtechnologiescorp-spacexrocketdevelopmentfacility-mclennan-tpdes-adminpackage.pdf"
+  },
+  "bastrop-starlink-manufacturing": {
+    "latitude": 30.15699,
+    "longitude": -97.40627,
+    "source_url": "https://mapcarta.com/W1120074883"
+  },
+  "redmond-starlink-satellite-facility": {
+    "latitude": 47.66801,
+    "longitude": -122.09538,
+    "source_url": "https://apps.ecology.wa.gov/facilitysite/FacilitySite/FacilitySiteReport/163155"
+  },
+  "lompoc-vandenberg-slc-4e": {
+    "latitude": 34.632,
+    "longitude": -120.6107,
+    "source_url": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+  },
+  "starbase-la-launch-site": {
+    "latitude": 25.99684,
+    "longitude": -97.15523,
+    "source_url": "https://netspublic.grc.nasa.gov/main/final%20ea%20_lc-48_5_30_2019.pdf"
+  },
+  "cape-canaveral-slc-40": {
+    "latitude": 28.5619,
+    "longitude": -80.5772,
+    "source_url": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_40"
+  },
+  "kennedy-lc-39a": {
+    "latitude": 28.60833,
+    "longitude": -80.60444,
+    "source_url": "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39A"
+  }
+}

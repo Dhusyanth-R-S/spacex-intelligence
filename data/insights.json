@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Surge in SEC Filings During 2026 IPO Window",
+    "insight": "Of the 94 total SEC filings recorded since August 2002, 68 filings (72.3%) occurred in 2026 alone, peaking in June 2026 with 38 filings across 12 form types around the S-1/A, EFFECT, 424B4, and initial Form 3 disclosures.",
+    "evidence": "filings: 94; 2026 monthly counts sum to 68 (2026-03: 1, 2026-04: 1, 2026-05: 7, 2026-06: 38, 2026-08: 9, 2026-09: 4, 2026-10: 4, 2026-11: 3, 2026-12: 2)",
+    "confidence": "high"
+  },
+  {
+    "title": "Two Decades of Private Exemption Filings Preceded Public Registration",
+    "insight": "Between August 2002 and August 2022, SpaceX relied exclusively on private placement exemptions, submitting 26 filings consisting strictly of REGDEX, REGDEX/A, D, and D/A forms before its first confidential DRS filing in March 2026.",
+    "evidence": "REGDEX: 4, REGDEX/A: 1, D: 15, D/A: 6 (sum = 26 filings from 2002-08 to 2022-08); DRS: 1 in 2026-03",
+    "confidence": "high"
+  },
+  {
+    "title": "High Concentration of Board-Only Leadership",
+    "insight": "Out of 9 tracked leaders, 8 hold board seats while 3 hold executive roles, meaning 6 are board-only directors, 1 is an executive-only leader, and 2 hold dual board and executive positions.",
+    "evidence": "leaders: 9; leaders_board_vs_exec: board = 8, executive = 3, both = 2; leaders_by_role: Board = 6, CEO = 1, CFO = 1, President = 1",
+    "confidence": "high"
+  },
+  {
+    "title": "Texas Anchors Physical Facilities and Subsidiary Jurisdictions",
+    "insight": "Texas hosts 3 of SpaceX's 7 tracked sites—more than any other state—and accounts for 1 of its 4 subsidiaries, while Nevada leads subsidiary incorporations with 2 entities.",
+    "evidence": "sites: 7; sites_by_state: Texas = 3, California = 2, Louisiana = 1, Washington = 1; subsidiaries: 4; subsidiaries_by_jurisdiction: Nevada = 2, Texas = 1, Wyoming = 1",
+    "confidence": "high"
+  },
+  {
+    "title": "Manufacturing Dominates Operational Site Footprint",
+    "insight": "Factories make up the largest share of SpaceX's 7 physical locations at 3 sites, followed by 2 launch sites, 1 headquarters, and 1 test site.",
+    "evidence": "sites: 7; sites_by_type: Factory = 3, Launch site = 2, HQ = 1, Test site = 1",
+    "confidence": "high"
+  },
+  {
+    "title": "Hub-and-Spoke Relationship Network Centered on SpaceX",
+    "insight": "SpaceX acts as the central hub with 9 of the 10 network links connected directly to it, driven equally by acquisitions (3) and investor relationships (3).",
+    "evidence": "network_links: 10; top_connected_nodes: SpaceX degree = 9, SpaceX Super Intelligence LLC (xAI) degree = 2; network_links_by_type: acquisition = 3, investor = 3, customer_partner = 1, founder_and_controlling_shareholder = 1, partner = 1, subsidiary = 1",
+    "confidence": "high"
+  },
+  {
+    "title": "SEC Filings Provide the Bulk of High-Confidence Data",
+    "insight": "Across 124 total source records, 106 (85.5%) originate from SEC filings and 110 (88.7%) carry high confidence ratings, with only 1 record flagged as needing review.",
+    "evidence": "source_type: sec = 106, official = 8, other = 8, wikipedia = 2 (sum = 124); confidence: high = 110, medium = 8, low = 6 (sum = 124); needs_review: 1",
+    "confidence": "high"
+  },
+  {
+    "title": "Financials Series Data Is Currently Unpopulated",
+    "insight": "While filing metadata and corporate structure metrics are populated across 94 filings and 124 source records, the time-series financial metrics array contains 0 entries.",
+    "evidence": "financials_series: [] (0 items); filings: 94",
+    "confidence": "high"
+  }
+]

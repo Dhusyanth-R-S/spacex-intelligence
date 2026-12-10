@@ -1,0 +1,37 @@
+{
+  "spacex": {
+    "description": "Space Exploration Technologies Corp. is an aerospace and space transportation company developing launch vehicles, spacecraft and related space infrastructure. Its activities also include satellite connectivity and artificial intelligence businesses.",
+    "year": 2002,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+  },
+  "starlink": {
+    "description": "Starlink is SpaceX's satellite communications system, a constellation of cross-linked satellites designed to provide broadband internet connectivity. Its development was publicly announced in 2015.",
+    "year": 2015,
+    "source_url": "https://en.wikipedia.org/wiki/Starlink"
+  },
+  "x-corp": {
+    "description": "X Corp. is the Nevada corporation into which Twitter, Inc. merged in March 2023, with X Corp. surviving the merger. It is the corporate entity associated with the X social media platform.",
+    "year": 2023,
+    "source_url": "https://ttabvue.uspto.gov/ttabvue/ttabvue-92090266-CAN-1.pdf"
+  },
+  "spacexsi": {
+    "description": "SpaceX's Super Intelligence business is built around xAI's artificial intelligence models, including Grok, and its associated compute infrastructure. The related legal subsidiary is identified in SpaceX's 2026 Form 10-Q as SpaceXAI LLC, formerly X.AI LLC.",
+    "year": 2026,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+  },
+  "starlink-satellite-services-corp": {
+    "description": null,
+    "year": null,
+    "source_url": null
+  },
+  "ctc-property-llc": {
+    "description": "CTC Property LLC is a SpaceX subsidiary involved in the company's Super Intelligence infrastructure assets and related financing arrangements. SpaceX's filings identify it as a subsidiary and describe its participation in infrastructure sale-leaseback transactions.",
+    "year": null,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+  },
+  "spacex-services-inc": {
+    "description": "SpaceX Services Inc. is a wholly owned, direct subsidiary of SpaceX incorporated in Texas. FCC records identify it as an operator seeking authorization for satellite communications gateway facilities.",
+    "year": null,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/exhibit211-sx1.htm"
+  }
+}

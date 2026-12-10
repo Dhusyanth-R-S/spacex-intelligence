@@ -1,0 +1,74 @@
+{
+  "elon-musk": [
+    {"org":"Zip2 Corporation","title":"Co-founder","from_year":1995,"to_year":1999,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Elon_Musk"},
+    {"org":"X.com","title":"Co-founder and CEO","from_year":1999,"to_year":2000,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Elon_Musk"},
+    {"org":"PayPal","title":"Co-founder","from_year":2000,"to_year":2002,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Elon_Musk"},
+    {"org":"SpaceX","title":"Chief Executive Officer, Chief Technical Officer and Chairman","from_year":2002,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Tesla","title":"Chief Executive Officer","from_year":2008,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"xAI","title":"Chief Executive Officer; subsequently President, Treasurer and Chief Executive Officer","from_year":2023,"to_year":2026,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"}
+  ],
+  "gwynne-shotwell": [
+    {"org":"Chrysler Corporation","title":"Management trainee","from_year":null,"to_year":null,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Gwynne_Shotwell"},
+    {"org":"The Aerospace Corporation","title":"Senior project engineer; space systems engineering and project management","from_year":1988,"to_year":1998,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Microcosm Inc.","title":"Director, Space Systems Division","from_year":1998,"to_year":2002,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Gwynne_Shotwell"},
+    {"org":"SpaceX","title":"Vice President, Business Development","from_year":2002,"to_year":2008,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"SpaceX","title":"President and Chief Operating Officer","from_year":2008,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"SpaceX","title":"Board director","from_year":2009,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"}
+  ],
+  "bret-johnsen": [
+    {"org":"Coopers & Lybrand","title":"Junior finance roles","from_year":null,"to_year":null,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Bret_Johnsen"},
+    {"org":"Qualcomm","title":"Junior finance roles","from_year":null,"to_year":null,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Bret_Johnsen"},
+    {"org":"Classified Ventures","title":"Corporate Controller","from_year":null,"to_year":null,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Bret_Johnsen"},
+    {"org":"Broadcom","title":"Vice President and Corporate Controller; other finance roles","from_year":1999,"to_year":2008,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Mindspeed Technologies","title":"Chief Financial Officer","from_year":2008,"to_year":2011,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"SpaceX","title":"Chief Financial Officer","from_year":2011,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"}
+  ],
+  "ira-ehrenpreis": [
+    {"org":"Venture capital industry","title":"Venture capitalist","from_year":1996,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Technology Partners","title":"Partner; led Energy Innovation practice","from_year":null,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"DBL Partners","title":"Founder and Managing Partner","from_year":2015,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Tesla","title":"Independent Director","from_year":null,"to_year":null,"approx":false,"source_url":"https://ir.tesla.com/corporate/ira-ehrenpreis"},
+    {"org":"VCNetwork","title":"Chairman","from_year":null,"to_year":null,"approx":false,"source_url":"https://ir.tesla.com/corporate/ira-ehrenpreis"},
+    {"org":"SpaceX","title":"Board director","from_year":2026,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"}
+  ],
+  "randy-glein": [
+    {"org":"Hughes Space & Communications","title":"Systems Engineer","from_year":null,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"DIRECTV","title":"Business Development Executive","from_year":null,"to_year":null,"approx":false,"source_url":"https://dfjgrowth.com/team/randy-glein/"},
+    {"org":"FeedBurner","title":"Chief Financial Officer","from_year":null,"to_year":2007,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"DFJ Growth","title":"Co-founder and Managing Partner","from_year":null,"to_year":null,"approx":false,"source_url":"https://dfjgrowth.com/team/randy-glein/"},
+    {"org":"SpaceX","title":"Board observer","from_year":2009,"to_year":2026,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"SpaceX","title":"Board director","from_year":2026,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"}
+  ],
+  "antonio-j-gracias": [
+    {"org":"Goldman, Sachs & Co.","title":"Associate, International Equity Division","from_year":null,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"MG Capital","title":"Founder and Managing Member; lead transaction principal","from_year":1995,"to_year":2000,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Valor Management LLC","title":"Chief Executive Officer and Chief Investment Officer","from_year":2001,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Tesla","title":"Board director; Lead Independent Director","from_year":2007,"to_year":2021,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"SpaceX","title":"Board director","from_year":2010,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"SolarCity Corporation","title":"Board director","from_year":2012,"to_year":2016,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"}
+  ],
+  "steve-jurvetson": [
+    {"org":"Hewlett-Packard","title":"Research and Development Engineer","from_year":null,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Apple Inc.","title":"Product Marketing","from_year":null,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"NeXT","title":"Product Marketing","from_year":null,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Draper Fisher Jurvetson","title":"Co-founder and Managing Director","from_year":1995,"to_year":2017,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"SpaceX","title":"Board director","from_year":2009,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Future Ventures","title":"Co-founder","from_year":2019,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"}
+  ],
+  "luke-nosek": [
+    {"org":"SponsorNet New Media","title":"Co-founder","from_year":1995,"to_year":1996,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Luke_Nosek"},
+    {"org":"Netscape","title":"Evangelist","from_year":1997,"to_year":1998,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Luke_Nosek"},
+    {"org":"PayPal","title":"Co-founder; Vice President of Business Development, Marketing and Strategy","from_year":1998,"to_year":2002,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Founders Fund","title":"Co-founder and General Partner","from_year":2006,"to_year":2017,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"SpaceX","title":"Board director","from_year":2008,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"},
+    {"org":"Gigafund","title":"Co-founder and Managing Partner","from_year":2017,"to_year":null,"approx":false,"source_url":"https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"}
+  ],
+  "roelof-botha": [
+    {"org":"McKinsey & Company","title":"Consultant","from_year":1996,"to_year":1998,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Roelof_Botha"},
+    {"org":"PayPal","title":"Director of Corporate Development","from_year":2000,"to_year":2001,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Roelof_Botha"},
+    {"org":"PayPal","title":"Vice President of Finance","from_year":2001,"to_year":2001,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Roelof_Botha"},
+    {"org":"PayPal","title":"Chief Financial Officer","from_year":2001,"to_year":2002,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Roelof_Botha"},
+    {"org":"Sequoia Capital","title":"Partner; later Senior Steward","from_year":2003,"to_year":2026,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Roelof_Botha"},
+    {"org":"SpaceX","title":"Board director","from_year":2026,"to_year":null,"approx":false,"source_url":"https://en.wikipedia.org/wiki/Roelof_Botha"}
+  ]
+}

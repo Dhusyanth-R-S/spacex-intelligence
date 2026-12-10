@@ -28,52 +28,64 @@ window.SPACEX_DATA = {
       "bio_short": "Founder of SpaceX, CEO and CTO. Also founded Neuralink and The Boring Company and co-founded PayPal and Zip2.",
       "career": [
         {
-          "org": "SpaceX",
-          "title": "Founder, CEO, CTO and Chairman",
-          "from": null,
-          "to": null
+          "org": "Zip2 Corporation",
+          "title": "Co-founder",
+          "from": 1995,
+          "to": 1999,
+          "from_year": 1995,
+          "to_year": 1999,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Elon_Musk"
         },
         {
-          "org": "Tesla",
-          "title": "CEO",
-          "from": null,
-          "to": null
-        },
-        {
-          "org": "xAI",
-          "title": "CEO and Director",
-          "from": null,
-          "to": null
-        },
-        {
-          "org": "X",
-          "title": "CTO and Director",
-          "from": null,
-          "to": null
-        },
-        {
-          "org": "Neuralink",
-          "title": "Founder and CEO",
-          "from": null,
-          "to": null
-        },
-        {
-          "org": "The Boring Company",
-          "title": "Founder and CEO",
-          "from": null,
-          "to": null
+          "org": "X.com",
+          "title": "Co-founder and CEO",
+          "from": 1999,
+          "to": 2000,
+          "from_year": 1999,
+          "to_year": 2000,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Elon_Musk"
         },
         {
           "org": "PayPal",
           "title": "Co-founder",
-          "from": null,
-          "to": null
+          "from": 2000,
+          "to": 2002,
+          "from_year": 2000,
+          "to_year": 2002,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Elon_Musk"
         },
         {
-          "org": "Zip2 Corporation",
-          "title": "Co-founder",
-          "from": null,
-          "to": null
+          "org": "SpaceX",
+          "title": "Chief Executive Officer, Chief Technical Officer and Chairman",
+          "from": 2002,
+          "to": null,
+          "from_year": 2002,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "org": "Tesla",
+          "title": "Chief Executive Officer",
+          "from": 2008,
+          "to": null,
+          "from_year": 2008,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "org": "xAI",
+          "title": "Chief Executive Officer; subsequently President, Treasurer and Chief Executive Officer",
+          "from": 2023,
+          "to": 2026,
+          "from_year": 2023,
+          "to_year": 2026,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         }
       ],
       "education": [
@@ -104,28 +116,64 @@ window.SPACEX_DATA = {
       "bio_short": "SpaceX President and COO. Previously served as Vice President of Business Development. Holds engineering and applied mathematics degrees from Northwestern University.",
       "career": [
         {
-          "org": "SpaceX",
-          "title": "President and Chief Operating Officer",
+          "org": "Chrysler Corporation",
+          "title": "Management trainee",
           "from": null,
-          "to": null
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Gwynne_Shotwell"
+        },
+        {
+          "org": "The Aerospace Corporation",
+          "title": "Senior project engineer; space systems engineering and project management",
+          "from": 1988,
+          "to": 1998,
+          "from_year": 1988,
+          "to_year": 1998,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "org": "Microcosm Inc.",
+          "title": "Director, Space Systems Division",
+          "from": 1998,
+          "to": 2002,
+          "from_year": 1998,
+          "to_year": 2002,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Gwynne_Shotwell"
         },
         {
           "org": "SpaceX",
           "title": "Vice President, Business Development",
-          "from": null,
-          "to": null
+          "from": 2002,
+          "to": 2008,
+          "from_year": 2002,
+          "to_year": 2008,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
-          "org": "Microcosm Inc.",
-          "title": "Director",
-          "from": null,
-          "to": null
+          "org": "SpaceX",
+          "title": "President and Chief Operating Officer",
+          "from": 2008,
+          "to": null,
+          "from_year": 2008,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
-          "org": "The Aerospace Corporation",
-          "title": "Senior Project Engineer",
-          "from": null,
-          "to": null
+          "org": "SpaceX",
+          "title": "Board director",
+          "from": 2009,
+          "to": null,
+          "from_year": 2009,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         }
       ],
       "education": [
@@ -156,22 +204,64 @@ window.SPACEX_DATA = {
       "bio_short": "SpaceX CFO since 2011. Previously served as CFO at Mindspeed Technologies and held financial leadership positions at Broadcom.",
       "career": [
         {
-          "org": "SpaceX",
-          "title": "Chief Financial Officer",
+          "org": "Coopers & Lybrand",
+          "title": "Junior finance roles",
           "from": null,
-          "to": null
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Bret_Johnsen"
+        },
+        {
+          "org": "Qualcomm",
+          "title": "Junior finance roles",
+          "from": null,
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Bret_Johnsen"
+        },
+        {
+          "org": "Classified Ventures",
+          "title": "Corporate Controller",
+          "from": null,
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Bret_Johnsen"
+        },
+        {
+          "org": "Broadcom",
+          "title": "Vice President and Corporate Controller; other finance roles",
+          "from": 1999,
+          "to": 2008,
+          "from_year": 1999,
+          "to_year": 2008,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
           "org": "Mindspeed Technologies",
           "title": "Chief Financial Officer",
-          "from": null,
-          "to": null
+          "from": 2008,
+          "to": 2011,
+          "from_year": 2008,
+          "to_year": 2011,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
-          "org": "Broadcom",
-          "title": "Vice President and Corporate Controller",
-          "from": null,
-          "to": null
+          "org": "SpaceX",
+          "title": "Chief Financial Officer",
+          "from": 2011,
+          "to": null,
+          "from_year": 2011,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         }
       ],
       "education": [
@@ -202,22 +292,64 @@ window.SPACEX_DATA = {
       "bio_short": "Founder and managing member of DBL Partners. Previously a partner at Technology Partners. Holds a BA from UCLA and JD and MBA degrees from Stanford University.",
       "career": [
         {
-          "org": "SpaceX",
-          "title": "Director",
-          "from": null,
-          "to": null
-        },
-        {
-          "org": "DBL Partners",
-          "title": "Founder and Managing Member",
-          "from": null,
-          "to": null
+          "org": "Venture capital industry",
+          "title": "Venture capitalist",
+          "from": 1996,
+          "to": null,
+          "from_year": 1996,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
           "org": "Technology Partners",
-          "title": "Partner",
+          "title": "Partner; led Energy Innovation practice",
           "from": null,
-          "to": null
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "org": "DBL Partners",
+          "title": "Founder and Managing Partner",
+          "from": 2015,
+          "to": null,
+          "from_year": 2015,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "org": "Tesla",
+          "title": "Independent Director",
+          "from": null,
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://ir.tesla.com/corporate/ira-ehrenpreis"
+        },
+        {
+          "org": "VCNetwork",
+          "title": "Chairman",
+          "from": null,
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://ir.tesla.com/corporate/ira-ehrenpreis"
+        },
+        {
+          "org": "SpaceX",
+          "title": "Board director",
+          "from": 2026,
+          "to": null,
+          "from_year": 2026,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         }
       ],
       "education": [
@@ -249,40 +381,64 @@ window.SPACEX_DATA = {
       "bio_short": "Co-founder and managing partner of DFJ Growth. Previously served as CFO of FeedBurner and held leadership roles at Tribune Company.",
       "career": [
         {
-          "org": "SpaceX",
-          "title": "Director",
+          "org": "Hughes Space & Communications",
+          "title": "Systems Engineer",
           "from": null,
-          "to": null
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
-          "org": "DFJ Growth",
-          "title": "Co-founder and Managing Partner",
+          "org": "DIRECTV",
+          "title": "Business Development Executive",
           "from": null,
-          "to": null
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://dfjgrowth.com/team/randy-glein/"
         },
         {
           "org": "FeedBurner",
           "title": "Chief Financial Officer",
           "from": null,
-          "to": null
+          "to": 2007,
+          "from_year": null,
+          "to_year": 2007,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
-          "org": "Tribune Company",
-          "title": "Vice President",
+          "org": "DFJ Growth",
+          "title": "Co-founder and Managing Partner",
           "from": null,
-          "to": null
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://dfjgrowth.com/team/randy-glein/"
         },
         {
-          "org": "Hughes Space & Communications",
-          "title": "Systems Engineer",
-          "from": null,
-          "to": null
+          "org": "SpaceX",
+          "title": "Board observer",
+          "from": 2009,
+          "to": 2026,
+          "from_year": 2009,
+          "to_year": 2026,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
-          "org": "DIRECTV",
-          "title": "Business Development",
-          "from": null,
-          "to": null
+          "org": "SpaceX",
+          "title": "Board director",
+          "from": 2026,
+          "to": null,
+          "from_year": 2026,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         }
       ],
       "education": [
@@ -314,28 +470,64 @@ window.SPACEX_DATA = {
       "bio_short": "Founder, CEO and CIO of Valor Management LLC. Has served on the SpaceX board since 2010 and has extensive private equity and investment experience.",
       "career": [
         {
-          "org": "SpaceX",
-          "title": "Director",
+          "org": "Goldman, Sachs & Co.",
+          "title": "Associate, International Equity Division",
           "from": null,
-          "to": null
-        },
-        {
-          "org": "Valor Management LLC",
-          "title": "Founder, CEO and CIO",
-          "from": null,
-          "to": null
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
           "org": "MG Capital",
-          "title": "Founder and Managing Member",
-          "from": null,
-          "to": null
+          "title": "Founder and Managing Member; lead transaction principal",
+          "from": 1995,
+          "to": 2000,
+          "from_year": 1995,
+          "to_year": 2000,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
-          "org": "Goldman Sachs",
-          "title": "Associate, International Equity Division",
-          "from": null,
-          "to": null
+          "org": "Valor Management LLC",
+          "title": "Chief Executive Officer and Chief Investment Officer",
+          "from": 2001,
+          "to": null,
+          "from_year": 2001,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "org": "Tesla",
+          "title": "Board director; Lead Independent Director",
+          "from": 2007,
+          "to": 2021,
+          "from_year": 2007,
+          "to_year": 2021,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "org": "SpaceX",
+          "title": "Board director",
+          "from": 2010,
+          "to": null,
+          "from_year": 2010,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "org": "SolarCity Corporation",
+          "title": "Board director",
+          "from": 2012,
+          "to": 2016,
+          "from_year": 2012,
+          "to_year": 2016,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         }
       ],
       "education": [
@@ -366,46 +558,64 @@ window.SPACEX_DATA = {
       "bio_short": "Co-founder of Future Ventures and Draper Fisher Jurvetson. Previously worked in research and development at Hewlett-Packard and in product marketing at Apple and NeXT.",
       "career": [
         {
-          "org": "SpaceX",
-          "title": "Director",
-          "from": null,
-          "to": null
-        },
-        {
-          "org": "Future Ventures",
-          "title": "Co-founder",
-          "from": null,
-          "to": null
-        },
-        {
-          "org": "Draper Fisher Jurvetson",
-          "title": "Co-founder and Managing Director",
-          "from": null,
-          "to": null
-        },
-        {
           "org": "Hewlett-Packard",
-          "title": "R&D Engineer",
+          "title": "Research and Development Engineer",
           "from": null,
-          "to": null
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
-          "org": "Apple",
+          "org": "Apple Inc.",
           "title": "Product Marketing",
           "from": null,
-          "to": null
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
           "org": "NeXT",
           "title": "Product Marketing",
           "from": null,
-          "to": null
+          "to": null,
+          "from_year": null,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
-          "org": "Bain & Company",
-          "title": "Management Consulting",
-          "from": null,
-          "to": null
+          "org": "Draper Fisher Jurvetson",
+          "title": "Co-founder and Managing Director",
+          "from": 1995,
+          "to": 2017,
+          "from_year": 1995,
+          "to_year": 2017,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "org": "SpaceX",
+          "title": "Board director",
+          "from": 2009,
+          "to": null,
+          "from_year": 2009,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "org": "Future Ventures",
+          "title": "Co-founder",
+          "from": 2019,
+          "to": null,
+          "from_year": 2019,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         }
       ],
       "education": [
@@ -437,28 +647,64 @@ window.SPACEX_DATA = {
       "bio_short": "Co-founder and managing partner of Gigafund. Previously co-founded Founders Fund and PayPal and held business development, marketing and strategy roles.",
       "career": [
         {
-          "org": "SpaceX",
-          "title": "Director",
-          "from": null,
-          "to": null
+          "org": "SponsorNet New Media",
+          "title": "Co-founder",
+          "from": 1995,
+          "to": 1996,
+          "from_year": 1995,
+          "to_year": 1996,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Luke_Nosek"
         },
         {
-          "org": "Gigafund",
-          "title": "Co-founder and Managing Partner",
-          "from": null,
-          "to": null
+          "org": "Netscape",
+          "title": "Evangelist",
+          "from": 1997,
+          "to": 1998,
+          "from_year": 1997,
+          "to_year": 1998,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Luke_Nosek"
+        },
+        {
+          "org": "PayPal",
+          "title": "Co-founder; Vice President of Business Development, Marketing and Strategy",
+          "from": 1998,
+          "to": 2002,
+          "from_year": 1998,
+          "to_year": 2002,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
           "org": "Founders Fund",
           "title": "Co-founder and General Partner",
-          "from": null,
-          "to": null
+          "from": 2006,
+          "to": 2017,
+          "from_year": 2006,
+          "to_year": 2017,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         },
         {
-          "org": "PayPal",
-          "title": "Co-founder; VP Business Development, Marketing and Strategy",
-          "from": null,
-          "to": null
+          "org": "SpaceX",
+          "title": "Board director",
+          "from": 2008,
+          "to": null,
+          "from_year": 2008,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+        },
+        {
+          "org": "Gigafund",
+          "title": "Co-founder and Managing Partner",
+          "from": 2017,
+          "to": null,
+          "from_year": 2017,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
         }
       ],
       "education": [
@@ -486,7 +732,68 @@ window.SPACEX_DATA = {
       "is_board": true,
       "is_executive": false,
       "bio_short": null,
-      "career": [],
+      "career": [
+        {
+          "org": "McKinsey & Company",
+          "title": "Consultant",
+          "from": 1996,
+          "to": 1998,
+          "from_year": 1996,
+          "to_year": 1998,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Roelof_Botha"
+        },
+        {
+          "org": "PayPal",
+          "title": "Director of Corporate Development",
+          "from": 2000,
+          "to": 2001,
+          "from_year": 2000,
+          "to_year": 2001,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Roelof_Botha"
+        },
+        {
+          "org": "PayPal",
+          "title": "Vice President of Finance",
+          "from": 2001,
+          "to": 2001,
+          "from_year": 2001,
+          "to_year": 2001,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Roelof_Botha"
+        },
+        {
+          "org": "PayPal",
+          "title": "Chief Financial Officer",
+          "from": 2001,
+          "to": 2002,
+          "from_year": 2001,
+          "to_year": 2002,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Roelof_Botha"
+        },
+        {
+          "org": "Sequoia Capital",
+          "title": "Partner; later Senior Steward",
+          "from": 2003,
+          "to": 2026,
+          "from_year": 2003,
+          "to_year": 2026,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Roelof_Botha"
+        },
+        {
+          "org": "SpaceX",
+          "title": "Board director",
+          "from": 2026,
+          "to": null,
+          "from_year": 2026,
+          "to_year": null,
+          "approx": false,
+          "source_url": "https://en.wikipedia.org/wiki/Roelof_Botha"
+        }
+      ],
       "education": [],
       "linkedin_profile_url": null,
       "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Roelof%20Botha%20SpaceX",
@@ -512,15 +819,16 @@ window.SPACEX_DATA = {
       "city": "Starbase",
       "region": "Texas",
       "country": "United States",
-      "latitude": 25.9875,
-      "longitude": -97.1864,
-      "precision": "exact",
+      "latitude": 25.985555,
+      "longitude": -97.187222,
+      "precision": "approximate",
       "description": "Home to SpaceX headquarters, Starship development, manufacturing, testing, and launch operations.",
       "needs_review": false,
       "source_url": "https://www.spacex.com/sites",
       "source_type": "official",
       "retrieved_at": "2026-12-10",
-      "confidence": "high"
+      "confidence": "high",
+      "coord_source_url": "https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&Rendition=Web&SearchID=19873446&dID=9392010&searchType=External"
     },
     {
       "id": "hawthorne-spacex-campus",
@@ -529,15 +837,16 @@ window.SPACEX_DATA = {
       "city": "Hawthorne",
       "region": "California",
       "country": "United States",
-      "latitude": 33.9207,
-      "longitude": -118.3278,
-      "precision": "exact",
+      "latitude": 33.921194,
+      "longitude": -118.326083,
+      "precision": "approximate",
       "description": "Manufacturing, engineering, and integration campus for launch vehicles and spacecraft.",
       "needs_review": false,
       "source_url": "https://www.spacex.com/sites",
       "source_type": "official",
       "retrieved_at": "2026-12-10",
-      "confidence": "high"
+      "confidence": "high",
+      "coord_source_url": "https://docs.fcc.gov/public/attachments/DOC-414462A2.pdf"
     },
     {
       "id": "mcgregor-rocket-development-facility",
@@ -546,15 +855,16 @@ window.SPACEX_DATA = {
       "city": "McGregor",
       "region": "Texas",
       "country": "United States",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 31.411175,
+      "longitude": -97.43305,
       "precision": "approximate",
       "description": "Engine test facility validating Raptor, Merlin, and Draco engines.",
       "needs_review": false,
       "source_url": "https://www.spacex.com/sites",
       "source_type": "official",
       "retrieved_at": "2026-12-10",
-      "confidence": "high"
+      "confidence": "high",
+      "coord_source_url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005512000-spaceexplorationtechnologiescorp-spacexrocketdevelopmentfacility-mclennan-tpdes-adminpackage.pdf"
     },
     {
       "id": "bastrop-starlink-manufacturing",
@@ -563,15 +873,16 @@ window.SPACEX_DATA = {
       "city": "Bastrop",
       "region": "Texas",
       "country": "United States",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 30.15699,
+      "longitude": -97.40627,
       "precision": "approximate",
       "description": "Manufacturing facility producing Starlink kits and hardware.",
       "needs_review": false,
       "source_url": "https://www.spacex.com/sites",
       "source_type": "official",
       "retrieved_at": "2026-12-10",
-      "confidence": "high"
+      "confidence": "high",
+      "coord_source_url": "https://mapcarta.com/W1120074883"
     },
     {
       "id": "redmond-starlink-satellite-facility",
@@ -580,15 +891,16 @@ window.SPACEX_DATA = {
       "city": "Redmond",
       "region": "Washington",
       "country": "United States",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 47.66801,
+      "longitude": -122.09538,
       "precision": "approximate",
       "description": "Produces Starlink broadband and mobile satellites.",
       "needs_review": false,
       "source_url": "https://www.spacex.com/sites",
       "source_type": "official",
       "retrieved_at": "2026-12-10",
-      "confidence": "high"
+      "confidence": "high",
+      "coord_source_url": "https://apps.ecology.wa.gov/facilitysite/FacilitySite/FacilitySiteReport/163155"
     },
     {
       "id": "lompoc-vandenberg-slc-4e",
@@ -597,15 +909,16 @@ window.SPACEX_DATA = {
       "city": "Lompoc",
       "region": "California",
       "country": "United States",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 34.632,
+      "longitude": -120.6107,
       "precision": "approximate",
       "description": "West Coast orbital launch complex at Vandenberg Space Force Base.",
       "needs_review": false,
       "source_url": "https://www.spacex.com/sites",
       "source_type": "official",
       "retrieved_at": "2026-12-10",
-      "confidence": "high"
+      "confidence": "high",
+      "coord_source_url": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
     },
     {
       "id": "starbase-la-launch-site",
@@ -614,14 +927,43 @@ window.SPACEX_DATA = {
       "city": "Starbase",
       "region": "Louisiana",
       "country": "United States",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 25.99684,
+      "longitude": -97.15523,
       "precision": "approximate",
       "description": "Starship launch site under development on the Louisiana Gulf Coast.",
       "needs_review": true,
       "source_url": "https://www.spacex.com/sites",
       "source_type": "official",
       "retrieved_at": "2026-12-10",
+      "confidence": "medium",
+      "coord_source_url": "https://netspublic.grc.nasa.gov/main/final%20ea%20_lc-48_5_30_2019.pdf"
+    },
+    {
+      "id": "cape-canaveral-slc-40",
+      "name": "Cape Canaveral Slc 40",
+      "type": "Launch site",
+      "country": "United States",
+      "latitude": 28.5619,
+      "longitude": -80.5772,
+      "precision": "approximate",
+      "description": "Launch site.",
+      "needs_review": true,
+      "source_url": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_40",
+      "source_type": "other",
+      "confidence": "medium"
+    },
+    {
+      "id": "kennedy-lc-39a",
+      "name": "Kennedy Lc 39A",
+      "type": "Launch site",
+      "country": "United States",
+      "latitude": 28.60833,
+      "longitude": -80.60444,
+      "precision": "approximate",
+      "description": "Launch site.",
+      "needs_review": true,
+      "source_url": "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39A",
+      "source_type": "other",
       "confidence": "medium"
     }
   ],
@@ -630,27 +972,40 @@ window.SPACEX_DATA = {
       {
         "id": "spacex",
         "label": "SpaceX",
-        "type": "company"
+        "type": "company",
+        "description": "Space Exploration Technologies Corp. is an aerospace and space transportation company developing launch vehicles, spacecraft and related space infrastructure. Its activities also include satellite connectivity and artificial intelligence businesses.",
+        "year": 2002,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
       },
       {
         "id": "elon-musk",
         "label": "Elon Musk",
-        "type": "person"
+        "type": "person",
+        "description": "Entrepreneur and business executive. He has served as Tesla's CEO since 2008 and as SpaceX's CEO, Chief Technical Officer and Chairman since 2002. He has also held leadership roles at X and xAI.",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116718/tm2626016d2_ars.pdf"
       },
       {
         "id": "spacexsi",
         "label": "SpaceX Super Intelligence LLC (xAI)",
-        "type": "subsidiary"
+        "type": "subsidiary",
+        "description": "Artificial intelligence company currently identified as SpaceX Super Intelligence LLC, doing business as SpaceXSI. Founded as xAI by Elon Musk in 2023, it became part of SpaceX in 2026. Its activities include AI models such as Grok and platforms including X and Cursor.",
+        "year": 2023,
+        "source_url": "https://en.wikipedia.org/wiki/SpaceXAI"
       },
       {
         "id": "x-corp",
         "label": "X Corp.",
-        "type": "subsidiary"
+        "type": "subsidiary",
+        "description": "X Corp. is the Nevada corporation into which Twitter, Inc. merged in March 2023, with X Corp. surviving the merger. It is the corporate entity associated with the X social media platform.",
+        "year": 2023,
+        "source_url": "https://ttabvue.uspto.gov/ttabvue/ttabvue-92090266-CAN-1.pdf"
       },
       {
         "id": "cursor",
         "label": "Cursor",
-        "type": "subsidiary"
+        "type": "subsidiary",
+        "description": "AI-assisted software engineering platform and code editor developed by Anysphere, Inc. SpaceX completed its acquisition of Cursor on August 14, 2026, after which it became a wholly owned subsidiary.",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
       },
       {
         "id": "starlink-satellite-services-corp",
@@ -660,27 +1015,41 @@ window.SPACEX_DATA = {
       {
         "id": "alphabet",
         "label": "Alphabet",
-        "type": "investor"
+        "type": "investor",
+        "description": "Public holding company that became Google's parent company through a holding-company reorganization in October 2015. Its businesses include Google and a portfolio of other technology businesses.",
+        "year": 2015,
+        "source_url": "https://abc.xyz/investor/board-and-governance/certificate-of-incorporation/default.aspx"
       },
       {
         "id": "fidelity",
         "label": "Fidelity",
-        "type": "investor"
+        "type": "investor",
+        "description": "Financial services and investment company serving individual investors, employers, wealth management firms and institutions. Its history traces to Fidelity Management & Research, founded by Edward C. Johnson 2d in 1946.",
+        "year": 1946,
+        "source_url": "https://about.fidelity.com/"
       },
       {
         "id": "gigafund",
         "label": "Gigafund",
-        "type": "investor"
+        "type": "investor",
+        "description": "Venture capital firm that makes concentrated, long-term investments in entrepreneurs and businesses it believes can transform industries. Its investments include SpaceX.",
+        "source_url": "https://www.gigafund.com/"
       },
       {
         "id": "nasa",
         "label": "NASA",
-        "type": "customer"
+        "type": "customer",
+        "description": "United States government agency responsible for the nation's civilian aeronautics and space program, including human and robotic spaceflight, scientific research and space exploration.",
+        "year": 1958,
+        "source_url": "https://www.nasa.gov/history/"
       },
       {
         "id": "echostar",
         "label": "EchoStar",
-        "type": "partner"
+        "type": "partner",
+        "description": "Satellite communications and technology company founded as a C-band satellite distributor. Its business has developed through milestones in satellite broadcasting and communications technology.",
+        "year": 1980,
+        "source_url": "https://www.echostar.com/company/history"
       }
     ],
     "edges": [
@@ -800,10 +1169,12 @@ window.SPACEX_DATA = {
     {
       "name": "X Corp.",
       "jurisdiction": "Nevada",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/exhibit211-sx1.htm",
+      "source_url": "https://ttabvue.uspto.gov/ttabvue/ttabvue-92090266-CAN-1.pdf",
       "source_type": "sec",
       "retrieved_at": "2026-12-10",
-      "confidence": "medium"
+      "confidence": "medium",
+      "description": "X Corp. is the Nevada corporation into which Twitter, Inc. merged in March 2023, with X Corp. surviving the merger. It is the corporate entity associated with the X social media platform.",
+      "year": 2023
     },
     {
       "name": "X.AI LLC",
@@ -816,10 +1187,11 @@ window.SPACEX_DATA = {
     {
       "name": "CTC Property LLC",
       "jurisdiction": "Wyoming",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/exhibit211-sx1.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
       "source_type": "sec",
       "retrieved_at": "2026-12-10",
-      "confidence": "medium"
+      "confidence": "medium",
+      "description": "CTC Property LLC is a SpaceX subsidiary involved in the company's Super Intelligence infrastructure assets and related financing arrangements. SpaceX's filings identify it as a subsidiary and describe its participation in infrastructure sale-leaseback transactions."
     },
     {
       "name": "SpaceX Services Inc.",
@@ -827,7 +1199,8 @@ window.SPACEX_DATA = {
       "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/exhibit211-sx1.htm",
       "source_type": "sec",
       "retrieved_at": "2026-12-10",
-      "confidence": "medium"
+      "confidence": "medium",
+      "description": "SpaceX Services Inc. is a wholly owned, direct subsidiary of SpaceX incorporated in Texas. FCC records identify it as an operator seeking authorization for satellite communications gateway facilities."
     }
   ],
   "filings": [
@@ -2836,5 +3209,126 @@ window.SPACEX_DATA = {
       "top_connected_nodes": "Top Connected Nodes"
     }
   },
-  "insights": []
+  "insights": [
+    {
+      "title": "Surge in SEC Filings During 2026 IPO Window",
+      "insight": "Of the 94 total SEC filings recorded since August 2002, 68 filings (72.3%) occurred in 2026 alone, peaking in June 2026 with 38 filings across 12 form types around the S-1/A, EFFECT, 424B4, and initial Form 3 disclosures.",
+      "evidence": "filings: 94; 2026 monthly counts sum to 68 (2026-03: 1, 2026-04: 1, 2026-05: 7, 2026-06: 38, 2026-08: 9, 2026-09: 4, 2026-10: 4, 2026-11: 3, 2026-12: 2)",
+      "confidence": "high"
+    },
+    {
+      "title": "Two Decades of Private Exemption Filings Preceded Public Registration",
+      "insight": "Between August 2002 and August 2022, SpaceX relied exclusively on private placement exemptions, submitting 26 filings consisting strictly of REGDEX, REGDEX/A, D, and D/A forms before its first confidential DRS filing in March 2026.",
+      "evidence": "REGDEX: 4, REGDEX/A: 1, D: 15, D/A: 6 (sum = 26 filings from 2002-08 to 2022-08); DRS: 1 in 2026-03",
+      "confidence": "high"
+    },
+    {
+      "title": "High Concentration of Board-Only Leadership",
+      "insight": "Out of 9 tracked leaders, 8 hold board seats while 3 hold executive roles, meaning 6 are board-only directors, 1 is an executive-only leader, and 2 hold dual board and executive positions.",
+      "evidence": "leaders: 9; leaders_board_vs_exec: board = 8, executive = 3, both = 2; leaders_by_role: Board = 6, CEO = 1, CFO = 1, President = 1",
+      "confidence": "high"
+    },
+    {
+      "title": "Texas Anchors Physical Facilities and Subsidiary Jurisdictions",
+      "insight": "Texas hosts 3 of SpaceX's 7 tracked sites—more than any other state—and accounts for 1 of its 4 subsidiaries, while Nevada leads subsidiary incorporations with 2 entities.",
+      "evidence": "sites: 7; sites_by_state: Texas = 3, California = 2, Louisiana = 1, Washington = 1; subsidiaries: 4; subsidiaries_by_jurisdiction: Nevada = 2, Texas = 1, Wyoming = 1",
+      "confidence": "high"
+    },
+    {
+      "title": "Manufacturing Dominates Operational Site Footprint",
+      "insight": "Factories make up the largest share of SpaceX's 7 physical locations at 3 sites, followed by 2 launch sites, 1 headquarters, and 1 test site.",
+      "evidence": "sites: 7; sites_by_type: Factory = 3, Launch site = 2, HQ = 1, Test site = 1",
+      "confidence": "high"
+    },
+    {
+      "title": "Hub-and-Spoke Relationship Network Centered on SpaceX",
+      "insight": "SpaceX acts as the central hub with 9 of the 10 network links connected directly to it, driven equally by acquisitions (3) and investor relationships (3).",
+      "evidence": "network_links: 10; top_connected_nodes: SpaceX degree = 9, SpaceX Super Intelligence LLC (xAI) degree = 2; network_links_by_type: acquisition = 3, investor = 3, customer_partner = 1, founder_and_controlling_shareholder = 1, partner = 1, subsidiary = 1",
+      "confidence": "high"
+    },
+    {
+      "title": "SEC Filings Provide the Bulk of High-Confidence Data",
+      "insight": "Across 124 total source records, 106 (85.5%) originate from SEC filings and 110 (88.7%) carry high confidence ratings, with only 1 record flagged as needing review.",
+      "evidence": "source_type: sec = 106, official = 8, other = 8, wikipedia = 2 (sum = 124); confidence: high = 110, medium = 8, low = 6 (sum = 124); needs_review: 1",
+      "confidence": "high"
+    },
+    {
+      "title": "Financials Series Data Is Currently Unpopulated",
+      "insight": "While filing metadata and corporate structure metrics are populated across 94 filings and 124 source records, the time-series financial metrics array contains 0 entries.",
+      "evidence": "financials_series: [] (0 items); filings: 94",
+      "confidence": "high"
+    }
+  ],
+  "entity_info": {
+    "spacex": {
+      "description": "Space Exploration Technologies Corp. is an aerospace and space transportation company developing launch vehicles, spacecraft and related space infrastructure. Its activities also include satellite connectivity and artificial intelligence businesses.",
+      "year": 2002,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
+    },
+    "starlink": {
+      "description": "Starlink is SpaceX's satellite communications system, a constellation of cross-linked satellites designed to provide broadband internet connectivity. Its development was publicly announced in 2015.",
+      "year": 2015,
+      "source_url": "https://en.wikipedia.org/wiki/Starlink"
+    },
+    "x-corp": {
+      "description": "X Corp. is the Nevada corporation into which Twitter, Inc. merged in March 2023, with X Corp. surviving the merger. It is the corporate entity associated with the X social media platform.",
+      "year": 2023,
+      "source_url": "https://ttabvue.uspto.gov/ttabvue/ttabvue-92090266-CAN-1.pdf"
+    },
+    "spacexsi": {
+      "description": "Artificial intelligence company currently identified as SpaceX Super Intelligence LLC, doing business as SpaceXSI. Founded as xAI by Elon Musk in 2023, it became part of SpaceX in 2026. Its activities include AI models such as Grok and platforms including X and Cursor.",
+      "year": 2023,
+      "source_url": "https://en.wikipedia.org/wiki/SpaceXAI"
+    },
+    "starlink-satellite-services-corp": {
+      "description": null,
+      "year": null,
+      "source_url": null
+    },
+    "ctc-property-llc": {
+      "description": "CTC Property LLC is a SpaceX subsidiary involved in the company's Super Intelligence infrastructure assets and related financing arrangements. SpaceX's filings identify it as a subsidiary and describe its participation in infrastructure sale-leaseback transactions.",
+      "year": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+    },
+    "spacex-services-inc": {
+      "description": "SpaceX Services Inc. is a wholly owned, direct subsidiary of SpaceX incorporated in Texas. FCC records identify it as an operator seeking authorization for satellite communications gateway facilities.",
+      "year": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/exhibit211-sx1.htm"
+    },
+    "elon-musk": {
+      "description": "Entrepreneur and business executive. He has served as Tesla's CEO since 2008 and as SpaceX's CEO, Chief Technical Officer and Chairman since 2002. He has also held leadership roles at X and xAI.",
+      "year": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116718/tm2626016d2_ars.pdf"
+    },
+    "cursor": {
+      "description": "AI-assisted software engineering platform and code editor developed by Anysphere, Inc. SpaceX completed its acquisition of Cursor on August 14, 2026, after which it became a wholly owned subsidiary.",
+      "year": null,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+    },
+    "alphabet": {
+      "description": "Public holding company that became Google's parent company through a holding-company reorganization in October 2015. Its businesses include Google and a portfolio of other technology businesses.",
+      "year": 2015,
+      "source_url": "https://abc.xyz/investor/board-and-governance/certificate-of-incorporation/default.aspx"
+    },
+    "fidelity": {
+      "description": "Financial services and investment company serving individual investors, employers, wealth management firms and institutions. Its history traces to Fidelity Management & Research, founded by Edward C. Johnson 2d in 1946.",
+      "year": 1946,
+      "source_url": "https://about.fidelity.com/"
+    },
+    "gigafund": {
+      "description": "Venture capital firm that makes concentrated, long-term investments in entrepreneurs and businesses it believes can transform industries. Its investments include SpaceX.",
+      "year": null,
+      "source_url": "https://www.gigafund.com/"
+    },
+    "nasa": {
+      "description": "United States government agency responsible for the nation's civilian aeronautics and space program, including human and robotic spaceflight, scientific research and space exploration.",
+      "year": 1958,
+      "source_url": "https://www.nasa.gov/history/"
+    },
+    "echostar": {
+      "description": "Satellite communications and technology company founded as a C-band satellite distributor. Its business has developed through milestones in satellite broadcasting and communications technology.",
+      "year": 1980,
+      "source_url": "https://www.echostar.com/company/history"
+    }
+  }
 };

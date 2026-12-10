@@ -1,0 +1,42 @@
+{
+  "elon-musk": {
+    "description": "Entrepreneur and business executive. He has served as Tesla's CEO since 2008 and as SpaceX's CEO, Chief Technical Officer and Chairman since 2002. He has also held leadership roles at X and xAI.",
+    "year": null,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116718/tm2626016d2_ars.pdf"
+  },
+  "spacexsi": {
+    "description": "Artificial intelligence company currently identified as SpaceX Super Intelligence LLC, doing business as SpaceXSI. Founded as xAI by Elon Musk in 2023, it became part of SpaceX in 2026. Its activities include AI models such as Grok and platforms including X and Cursor.",
+    "year": 2023,
+    "source_url": "https://en.wikipedia.org/wiki/SpaceXAI"
+  },
+  "cursor": {
+    "description": "AI-assisted software engineering platform and code editor developed by Anysphere, Inc. SpaceX completed its acquisition of Cursor on August 14, 2026, after which it became a wholly owned subsidiary.",
+    "year": 2022,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+  },
+  "alphabet": {
+    "description": "Public holding company that became Google's parent company through a holding-company reorganization in October 2015. Its businesses include Google and a portfolio of other technology businesses.",
+    "year": 2015,
+    "source_url": "https://abc.xyz/investor/board-and-governance/certificate-of-incorporation/default.aspx"
+  },
+  "fidelity": {
+    "description": "Financial services and investment company serving individual investors, employers, wealth management firms and institutions. Its history traces to Fidelity Management & Research, founded by Edward C. Johnson 2d in 1946.",
+    "year": 1946,
+    "source_url": "https://about.fidelity.com/"
+  },
+  "gigafund": {
+    "description": "Venture capital firm that makes concentrated, long-term investments in entrepreneurs and businesses it believes can transform industries. Its investments include SpaceX.",
+    "year": 2017,
+    "source_url": "https://www.gigafund.com/"
+  },
+  "nasa": {
+    "description": "United States government agency responsible for the nation's civilian aeronautics and space program, including human and robotic spaceflight, scientific research and space exploration.",
+    "year": 1958,
+    "source_url": "https://www.nasa.gov/history/"
+  },
+  "echostar": {
+    "description": "Satellite communications and technology company founded as a C-band satellite distributor. Its business has developed through milestones in satellite broadcasting and communications technology.",
+    "year": 1980,
+    "source_url": "https://www.echostar.com/company/history"
+  }
+}
