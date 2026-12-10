@@ -1643,8 +1643,8 @@
     if (!mapInitialized || !mapInstance) {
       mapEl.innerHTML = "";
       mapInstance = L.map("facility-map", { scrollWheelZoom: false, zoomControl: true }).setView([30, -98], 4);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        attribution: "© OpenStreetMap contributors © CARTO",
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles © Esri, HERE, Garmin, OpenStreetMap contributors",
         subdomains: "abcd",
         maxZoom: 19
       }).addTo(mapInstance);
