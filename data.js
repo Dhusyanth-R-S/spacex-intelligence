@@ -1,5 +1,21 @@
 window.SPACEX_DATA = {
-  "company": null,
+  "company": {
+    "name": "Space Exploration Technologies Corp.",
+    "common_name": "SpaceX",
+    "ticker": "SPCX",
+    "exchange": "Nasdaq",
+    "employees": 22000,
+    "employees_label": "22,000+ full-time employees",
+    "employees_as_of": "2026-03-31",
+    "headquarters": "1 Rocket Road, Starbase, Texas 78521",
+    "fy2025_revenue_usd_millions": 18674,
+    "fy2025_net_loss_usd_millions": 4937,
+    "cik": "0001181412",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+    "source_type": "sec",
+    "retrieved_at": "2026-12-10",
+    "confidence": "medium"
+  },
   "leaders": [
     {
       "id": "elon-musk",

@@ -58,12 +58,14 @@
       </div>
     </section>
 
-    <section class="stat-grid" aria-label="Company intelligence counts">
+    <section class="stat-grid" id="overview-stat-grid" aria-label="Company intelligence counts">
       <article class="stat-card glass count-card"><div class="stat-top"><span>SEC FILINGS</span><span class="stat-index">01</span></div><strong class="count-value" data-count="filings">—</strong><p>Records in source dataset</p><span class="stat-foot">SEC / PUBLIC RECORDS</span></article>
       <article class="stat-card glass count-card"><div class="stat-top"><span>LEADERS</span><span class="stat-index">02</span></div><strong class="count-value" data-count="leaders">—</strong><p>Unique people in leadership data</p><span class="stat-foot">PEOPLE / DIRECTORY</span><span class="info-dot" title="Leader count is the number of unique people represented in the leadership dataset. Multiple roles or overlapping appointments do not increase the count.">i</span></article>
       <article class="stat-card glass count-card"><div class="stat-top"><span>SITES</span><span class="stat-index">03</span></div><strong class="count-value" data-count="sites">—</strong><p>Facilities with location records</p><span class="stat-foot">FACILITIES / LOCATIONS</span></article>
       <article class="stat-card glass count-card"><div class="stat-top"><span>NETWORK LINKS</span><span class="stat-index">04</span></div><strong class="count-value" data-count="links">—</strong><p>Documented entity relationships</p><span class="stat-foot">RELATIONSHIPS / GRAPH</span></article>
     </section>
+
+    <section class="stat-grid" id="company-metrics-grid" aria-label="Company SEC profile metrics" style="margin-top:16px;"></section>
 
     <section class="section overview-grid">
       <div class="section-heading"><div><div class="eyebrow">01 / PROFILE</div><h2>Company <em>overview</em></h2></div><span class="section-note">SOURCE-AWARE SNAPSHOT</span></div>
@@ -72,10 +74,12 @@
         <div class="facts-grid">
           <div class="fact"><label>COMPANY</label><strong id="fact-name">Not available</strong></div>
           <div class="fact"><label>LEGAL NAME</label><strong id="fact-legal">Not available</strong></div>
-          <div class="fact"><label>FOUNDED</label><strong id="fact-founded">Not available</strong></div>
-          <div class="fact"><label>FOUNDER</label><strong id="fact-founder">Not available</strong></div>
+          <div class="fact"><label>TICKER / EXCHANGE</label><strong id="fact-ticker">Not available</strong></div>
           <div class="fact"><label>HEADQUARTERS</label><strong id="fact-hq">Not available</strong></div>
-          <div class="fact"><label>TAGLINE</label><strong id="fact-tagline">Not available</strong></div>
+          <div class="fact"><label>TOTAL EMPLOYEES</label><strong id="fact-employees">Not available</strong></div>
+          <div class="fact"><label>FY2025 REVENUE</label><strong id="fact-fy2025-revenue">Not available</strong></div>
+          <div class="fact"><label>FY2025 NET LOSS</label><strong id="fact-fy2025-net-loss">Not available</strong></div>
+          <div class="fact"><label>CIK</label><strong id="fact-cik">Not available</strong></div>
         </div>
         <div class="mission-row"><div class="mission-symbol">✳</div><div><label>STATED MISSION</label><p id="fact-mission">Not available</p></div></div>
         <div class="source-line" id="profile-source">Values are rendered from data.js. Missing values remain explicitly unavailable.</div>

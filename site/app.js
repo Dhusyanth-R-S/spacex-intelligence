@@ -31,6 +31,16 @@
     return `${num < 0 ? "-" : ""}$${abs.toLocaleString()}`;
   };
 
+  // Formats values stored in USD millions into $X.XB or $X.XM (e.g., 18700 -> "$18.7B")
+  const fmtMillionsUsd = n => {
+    if (n === null || n === undefined || n === "") return null;
+    const num = Number(n);
+    if (!Number.isFinite(num)) return null;
+    const abs = Math.abs(num);
+    if (abs >= 1000) return `$${(abs / 1000).toFixed(1)}B`;
+    return `$${abs.toFixed(1)}M`;
+  };
+
   const prefersReducedMotion = () =>
     Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -182,6 +192,11 @@
     return first(p?.title, p?.role, p?.position, p?.function, "Not available");
   }
 
+  function buildSecSourceLink(sourceUrl) {
+    if (!sourceUrl || typeof sourceUrl !== "string") return "";
+    return ` <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="sec-source-link" style="font:10px var(--mono, monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--silver, #c0c4cc);opacity:.78;text-decoration:underline;text-underline-offset:2px;margin-left:6px;white-space:nowrap;">SEC filing ↗</a>`;
+  }
+
   function renderOverview() {
     const stats = [
       ["filings", first(kpis.filings, filings.length)],
@@ -197,16 +212,146 @@
       }
     });
 
+    const company = (DATA.company && typeof DATA.company === "object") ? DATA.company : profile;
     const finCompany = DATA.financials?.company;
-    setText("#fact-name", first(profile?.name, DATA.name, finCompany ? "SpaceX" : null));
-    setText("#fact-legal", first(profile?.legal_name, DATA.legal_name, finCompany));
+    const sourceUrl = first(company?.source_url, DATA.source_url, DATA.metadata?.source_url, DATA.financials?.source_url, null);
+    const sourceLinkHtml = buildSecSourceLink(sourceUrl);
+
+    // Company & Legal Name
+    const commonName = first(company?.common_name, DATA.common_name, company?.name, DATA.name, finCompany ? "SpaceX" : null);
+    const legalName = first(company?.name, company?.legal_name, DATA.legal_name, finCompany);
+    setText("#fact-name", commonName);
+    setText("#fact-legal", legalName);
     setText("#fact-founded", fieldValue("founded"));
     setText("#fact-founder", fieldValue("founder"));
-    setText("#fact-hq", fieldValue("headquarters"));
     setText("#fact-tagline", fieldValue("tagline"));
     setText("#fact-mission", fieldValue("mission"));
 
-    const segs = arr(first(DATA.business_segments, profile?.business_segments));
+    // Headquarters
+    const hqVal = first(company?.headquarters, DATA.headquarters, null);
+    const hqEl = $("#fact-hq");
+    if (hqEl) {
+      hqEl.innerHTML = hqVal
+        ? `${esc(hqVal)}${sourceLinkHtml}`
+        : `Not available${sourceLinkHtml}`;
+    }
+
+    // Ticker / Exchange
+    const ticker = first(company?.ticker, null);
+    const exchange = first(company?.exchange, null);
+    let tickerDisplay = "Not available";
+    if (ticker && exchange) {
+      tickerDisplay = `${ticker} · ${exchange}`;
+    } else if (ticker) {
+      tickerDisplay = String(ticker);
+    } else if (exchange) {
+      tickerDisplay = String(exchange);
+    }
+
+    // Total Employees (employees_label + "as of" date, fallback to formatted employees number)
+    const empLabelRaw = first(
+      company?.employees_label,
+      Number.isFinite(Number(company?.employees)) ? Number(company.employees).toLocaleString() : null
+    );
+    const empAsOf = first(company?.employees_as_of, null);
+    const employeesMain = empLabelRaw ? String(empLabelRaw) : "Not available";
+    const employeesSub = empLabelRaw
+      ? (empAsOf ? `as of ${empAsOf}` : "Headcount disclosed")
+      : (empAsOf ? `as of ${empAsOf}` : "Headcount not disclosed");
+
+    // FY2025 Revenue ($18.7B) & FY2025 Net Loss ($4.9B net loss)
+    const revFmt = fmtMillionsUsd(company?.fy2025_revenue_usd_millions);
+    const revDisplay = revFmt ? revFmt : "Not available";
+
+    const netLossFmt = fmtMillionsUsd(company?.fy2025_net_loss_usd_millions);
+    const netLossDisplay = netLossFmt ? `${netLossFmt} net loss` : "Not available";
+
+    // Update optional profile fact elements if present in index.html
+    const setFactHtml = (selector, textVal) => {
+      const el = $(selector);
+      if (el) el.innerHTML = `${esc(textVal)}${sourceLinkHtml}`;
+    };
+    setFactHtml("#fact-ticker", tickerDisplay);
+    setFactHtml("#fact-employees", empLabelRaw && empAsOf ? `${employeesMain} (as of ${empAsOf})` : employeesMain);
+    setFactHtml("#fact-fy2025-revenue", revDisplay);
+    setFactHtml("#fact-fy2025-net-loss", netLossDisplay);
+    setFactHtml("#fact-cik", first(company?.cik, "Not available"));
+
+    // Render / Update the Overview glass tiles ("Total employees", "Ticker / Exchange", "Headquarters", "FY2025 Financials")
+    const primaryStatGrid = $("#overview-stat-grid") || $(".stat-grid");
+    let metricsGrid = $("#company-metrics-grid");
+    if (!metricsGrid && primaryStatGrid && primaryStatGrid.parentNode) {
+      metricsGrid = document.createElement("section");
+      metricsGrid.className = "stat-grid";
+      metricsGrid.id = "company-metrics-grid";
+      metricsGrid.setAttribute("aria-label", "Company SEC profile metrics");
+      metricsGrid.style.marginTop = "16px";
+      primaryStatGrid.parentNode.insertBefore(metricsGrid, primaryStatGrid.nextSibling);
+    }
+
+    if (metricsGrid) {
+      const tiles = [
+        {
+          kicker: "TOTAL EMPLOYEES",
+          index: "05",
+          value: employeesMain,
+          sub: employeesSub,
+          foot: "WORKFORCE / SEC"
+        },
+        {
+          kicker: "TICKER / EXCHANGE",
+          index: "06",
+          value: tickerDisplay,
+          sub: company?.cik ? `CIK ${company.cik}` : "Listing & exchange status",
+          foot: "EQUITY / LISTING"
+        },
+        {
+          kicker: "HEADQUARTERS",
+          index: "07",
+          value: hqVal ? String(hqVal) : "Not available",
+          sub: commonName ? String(commonName) : "Principal executive office",
+          foot: "CORPORATE / HQ"
+        },
+        {
+          kicker: "FY2025 REVENUE & NET LOSS",
+          index: "08",
+          value: revDisplay,
+          sub: netLossDisplay,
+          foot: "FY2025 / FINANCIALS"
+        }
+      ];
+
+      metricsGrid.innerHTML = tiles.map(t => `
+        <article class="stat-card glass count-card">
+          <div class="stat-top"><span>${esc(t.kicker)}</span><span class="stat-index">${esc(t.index)}</span></div>
+          <strong class="count-value" style="font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.2;word-break:break-word;">${esc(t.value)}</strong>
+          <p>${esc(t.sub)}</p>
+          <span class="stat-foot" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span>${esc(t.foot)}</span>
+            ${sourceLinkHtml}
+          </span>
+        </article>
+      `).join("");
+    }
+
+    // Ensure facts-grid also displays Ticker/Exchange, Total Employees, FY2025 Revenue, FY2025 Net Loss if using original index.html
+    const factsGrid = $(".facts-grid");
+    if (factsGrid && !$("#fact-ticker", factsGrid)) {
+      const extraFacts = [
+        { id: "fact-ticker", label: "TICKER / EXCHANGE", text: tickerDisplay },
+        { id: "fact-employees", label: "TOTAL EMPLOYEES", text: empLabelRaw && empAsOf ? `${employeesMain} (as of ${empAsOf})` : employeesMain },
+        { id: "fact-fy2025-revenue", label: "FY2025 REVENUE", text: revDisplay },
+        { id: "fact-fy2025-net-loss", label: "FY2025 NET LOSS", text: netLossDisplay }
+      ];
+      extraFacts.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "fact";
+        div.innerHTML = `<label>${esc(item.label)}</label><strong id="${esc(item.id)}">${esc(item.text)}${sourceLinkHtml}</strong>`;
+        factsGrid.appendChild(div);
+      });
+    }
+
+    const segs = arr(first(DATA.business_segments, company?.business_segments, profile?.business_segments));
     const segList = $("#segments-list");
     if (segList) {
       segList.innerHTML = segs.length
@@ -226,11 +371,11 @@
     setText("#data-updated", stamp ? `Dataset date · ${stamp}` : "Dataset date · Not available");
     setText("#footer-source", stamp ? `Data source: data.js · ${stamp}` : "Data source: data.js · Not available");
 
-    const provenance = first(profile?.name?.source_url, DATA.source_url, DATA.metadata?.source_url, DATA.financials?.source_url);
     const provEl = $("#profile-source");
     if (provEl) {
-      provEl.textContent = provenance
-        ? `PROFILE SOURCE · ${provenance}`
+      const confBadge = company?.confidence ? ` · CONFIDENCE: ${String(company.confidence).toUpperCase()}` : "";
+      provEl.innerHTML = sourceUrl
+        ? `PROFILE SOURCE · <a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">SEC filing ↗</a>${esc(confBadge)}`
         : "Values are rendered from data.js. Missing values remain explicitly unavailable.";
     }
     observeCounts();
@@ -294,7 +439,7 @@
   function openPerson(p) {
     const name = nameOf(p);
     const role = personRole(p);
-    const company = first(p?.company, p?.organization, DATA.financials?.company, "SpaceX");
+    const company = first(p?.company, p?.organization, DATA.company?.common_name, DATA.company?.name, DATA.financials?.company, "SpaceX");
     const about = first(p?.bio_short, p?.bio, p?.description, p?.summary, "Not available");
     const roleCat = first(p?.role_category, p?.department, p?.team, p?.category, "Not available");
     const tierText = p?.tier !== undefined && p?.tier !== null ? `Tier ${p.tier}` : null;
