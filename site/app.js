@@ -2,7 +2,12 @@
   "use strict";
 
   // Optional leadership photos map: { "person-id": { "url": "...", "credit": "..." } }
-  const PHOTOS = {};
+  const PHOTOS = {
+  "elon-musk": {"url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Elon_Musk_Royal_Society_crop.jpg", "credit": "Debbie Rowe, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Elon_Musk_Royal_Society_crop.jpg"},
+  "gwynne-shotwell": {"url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Gwynne_Shotwell_at_pre-launch_briefing_for_CRS-2_mission_%28KSC-2013-1704%29.jpg", "credit": "NASA/Kim Shiflett, public domain, https://commons.wikimedia.org/wiki/File:Gwynne_Shotwell_at_pre-launch_briefing_for_CRS-2_mission_(KSC-2013-1704).jpg"},
+  "steve-jurvetson": {"url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Steve_Jurvetson_2025.jpg", "credit": "Steve Jurvetson, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Steve_Jurvetson_2025.jpg"},
+  "roelof-botha": {"url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Roelof_Botha.jpg", "credit": "Dave Getzschman, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Roelof_Botha.jpg"}
+};
 
   const DATA = window.SPACEX_DATA || {};
   const $ = (s, root = document) => root.querySelector(s);
