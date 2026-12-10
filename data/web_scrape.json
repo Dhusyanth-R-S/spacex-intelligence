@@ -1,0 +1,84 @@
+[
+  {
+    "source_url": "https://www.spacex.com/",
+    "source_type": "official",
+    "retrieved_at": "2026-12-10",
+    "confidence": "high",
+    "title": "SpaceX",
+    "meta_description": "SpaceX designs, manufactures and launches advanced rockets and spacecraft. The company was founded in 2002 to revolutionize space technology, with the ultimate goal of enabling people to live on other planets.",
+    "headings": {
+      "h1": [],
+      "h2": []
+    },
+    "social_links": []
+  },
+  {
+    "source_url": "https://www.spacex.com/updates",
+    "source_type": "official",
+    "retrieved_at": "2026-12-10",
+    "confidence": "high",
+    "title": "SpaceX",
+    "meta_description": "SpaceX designs, manufactures and launches advanced rockets and spacecraft. The company was founded in 2002 to revolutionize space technology, with the ultimate goal of enabling people to live on other planets.",
+    "headings": {
+      "h1": [],
+      "h2": []
+    },
+    "social_links": []
+  },
+  {
+    "source_url": "https://www.starlink.com/",
+    "source_type": "official",
+    "retrieved_at": "2026-12-10",
+    "confidence": "high",
+    "title": "Starlink",
+    "meta_description": "Starlink delivers fast, reliable internet at home and on the go. Seamlessly stream, video call, game and more with high-speed connectivity even in the most rural and remote places.",
+    "headings": {
+      "h1": [],
+      "h2": []
+    },
+    "social_links": []
+  },
+  {
+    "source_url": "https://ir.spacex.com/",
+    "source_type": "official",
+    "retrieved_at": "2026-12-10",
+    "confidence": "high",
+    "title": "SpaceX - Investor Relations",
+    "meta_description": null,
+    "headings": {
+      "h1": [
+        "Investor Relations",
+        "Investor relations"
+      ],
+      "h2": [
+        "Sign Up for SpaceX Investor Updates"
+      ]
+    },
+    "social_links": [
+      "https://x.com/SpaceX"
+    ]
+  },
+  {
+    "source_url": "https://ir.spacex.com/leadership/",
+    "source_type": "official",
+    "retrieved_at": "2026-12-10",
+    "confidence": "high",
+    "title": "SpaceX - Leadership",
+    "meta_description": null,
+    "headings": {
+      "h1": [
+        "LEADERSHIP"
+      ],
+      "h2": [
+        "Leadership",
+        "Board of Directors",
+        "Committee Composition",
+        "Governance Documents",
+        "Sign Up for SpaceX Investor Updates"
+      ]
+    },
+    "social_links": [
+      "https://x.com/SpaceX"
+    ]
+  }
+]

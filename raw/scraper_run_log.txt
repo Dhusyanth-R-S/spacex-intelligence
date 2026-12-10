@@ -1,0 +1,6 @@
+Summary: 5 fetched (HTTP 200), 0 failed out of 5 total.
+ - https://www.spacex.com/ -> status=200, bytes=3495
+ - https://www.spacex.com/updates -> status=200, bytes=3495
+ - https://www.starlink.com/ -> status=200, bytes=25992
+ - https://ir.spacex.com/ -> status=200, bytes=128369
+ - https://ir.spacex.com/leadership/ -> status=200, bytes=150036
