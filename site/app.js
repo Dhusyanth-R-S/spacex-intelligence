@@ -1,5 +1,9 @@
 (() => {
   "use strict";
+
+  // Optional leadership photos map: { "person-id": { "url": "...", "credit": "..." } }
+  const PHOTOS = {};
+
   const DATA = window.SPACEX_DATA || {};
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -22,6 +26,9 @@
     return `${num < 0 ? "-" : ""}$${abs.toLocaleString()}`;
   };
 
+  const prefersReducedMotion = () =>
+    Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
   const records = DATA.records || {};
   const analytics = DATA.analytics || {};
   const kpis = analytics.kpis || {};
@@ -33,7 +40,6 @@
     return raw.replace(/_/g, " ");
   };
 
-  // (1) Read leaders and network.edges with exact shapes, tolerating alternatives
   const people = arr(first(
     DATA.leaders,
     DATA.leadership,
@@ -66,8 +72,21 @@
       : ((DATA.profile && typeof DATA.profile === "object") ? DATA.profile : {}));
 
   const charts = {};
-  let mapInstance = null, mapCluster = null, networkSim = null, commandItems = [], selectedCommand = 0;
+  let mapInstance = null, mapCluster = null, mapInitialized = false, locationsVisible = false;
+  let networkSim = null, networkVisible = false, networkInitialized = false;
+  let analyticsVisible = false, analyticsRendered = false;
+  let extraChartsVisible = false, extraChartsRendered = false;
+  let commandItems = [], selectedCommand = 0;
   let filteredFilings = filings.slice(), filteredFacilities = facilities.slice();
+  const activeCountTimers = new Set();
+
+  function debounce(fn, wait = 120) {
+    let t = null;
+    return (...args) => {
+      clearTimeout(t);
+      t = setTimeout(() => fn(...args), wait);
+    };
+  }
 
   function runSection(sectionName, fn) {
     try {
@@ -124,16 +143,41 @@
     return nameOf(p).split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase() || "—";
   }
 
+  function photoEntryFor(p) {
+    if (!p || typeof PHOTOS !== "object") return null;
+    const candidates = [
+      p?.id,
+      p?.person_id,
+      p?.slug,
+      nameOf(p),
+      nameOf(p).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+    ].filter(Boolean);
+    for (const key of candidates) {
+      const entry = PHOTOS[key] || PHOTOS[String(key).toLowerCase()];
+      if (entry && typeof entry === "object" && entry.url) {
+        return { url: String(entry.url), credit: entry.credit ? String(entry.credit) : "" };
+      }
+      if (typeof entry === "string" && entry) {
+        return { url: entry, credit: "" };
+      }
+    }
+    return null;
+  }
+
+  function renderAvatarHtml(p, sizeClass = "avatar", imgClass = "leader-photo-img") {
+    const ini = esc(initials(p));
+    const entry = photoEntryFor(p);
+    if (!entry || !entry.url) {
+      return `<div class="${sizeClass}">${ini}</div>`;
+    }
+    return `<div class="${sizeClass}"><img class="${imgClass}" src="${esc(entry.url)}" alt="${esc(nameOf(p))}" loading="lazy" decoding="async" onerror="this.remove();this.parentElement.textContent='${ini}';"></div>`;
+  }
+
   function personRole(p) {
     return first(p?.title, p?.role, p?.position, p?.function, "Not available");
   }
 
-  function profileUrl(p) {
-    return first(p?.linkedin_profile_url, p?.linkedin_url, p?.linkedin_search_url, p?.linkedin, p?.profile_url, "");
-  }
-
   function renderOverview() {
-    // (2) Prefer analytics.kpis for KPI numbers
     const stats = [
       ["filings", first(kpis.filings, filings.length)],
       ["leaders", first(kpis.leaders, uniqueLeaders.length)],
@@ -189,23 +233,57 @@
 
   function observeCounts() {
     const els = $$("[data-target]");
-    if (!("IntersectionObserver" in window)) {
-      els.forEach(e => e.textContent = (Number(e.dataset.target) || 0).toLocaleString());
+    if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
+      els.forEach(e => {
+        e.textContent = (Number(e.dataset.target) || 0).toLocaleString();
+        e.dataset.done = "1";
+      });
       return;
     }
     const io = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting || entry.target.dataset.done) return;
-      const el = entry.target, target = Number(el.dataset.target) || 0, start = performance.now(), duration = 950;
+      const el = entry.target, target = Number(el.dataset.target) || 0, start = performance.now(), duration = 700;
       el.dataset.done = "1";
-      const tick = now => {
-        const p = Math.min((now - start) / duration, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString();
-        if (p < 1) requestAnimationFrame(tick);
+      const timer = {
+        el,
+        target,
+        start,
+        duration,
+        pausedAt: 0,
+        totalPaused: 0,
+        rafId: 0,
+        step(now) {
+          if (document.hidden) {
+            if (!timer.pausedAt) timer.pausedAt = now;
+            return;
+          }
+          if (timer.pausedAt) {
+            timer.totalPaused += now - timer.pausedAt;
+            timer.pausedAt = 0;
+          }
+          const elapsed = now - timer.start - timer.totalPaused;
+          const p = Math.min(Math.max(elapsed, 0) / timer.duration, 1);
+          timer.el.textContent = Math.round(timer.target * (1 - Math.pow(1 - p, 3))).toLocaleString();
+          if (p < 1) {
+            timer.rafId = requestAnimationFrame(timer.step);
+          } else {
+            activeCountTimers.delete(timer);
+          }
+        }
       };
-      requestAnimationFrame(tick);
+      activeCountTimers.add(timer);
+      timer.rafId = requestAnimationFrame(timer.step);
       io.unobserve(el);
     }), { threshold: .25 });
     els.forEach(e => io.observe(e));
+  }
+
+  function resumeCountTimers() {
+    if (document.hidden || prefersReducedMotion()) return;
+    activeCountTimers.forEach(timer => {
+      cancelAnimationFrame(timer.rafId);
+      timer.rafId = requestAnimationFrame(timer.step);
+    });
   }
 
   function openPerson(p) {
@@ -221,6 +299,12 @@
       tierText
     ].filter(Boolean).join(" · ") || roleCat;
 
+    const photo = photoEntryFor(p);
+    const avatarHtml = renderAvatarHtml(p, "drawer-avatar-wrap", "drawer-avatar-img");
+    const creditHtml = photo?.credit
+      ? `<div class="drawer-photo-credit">PHOTO CREDIT · ${esc(photo.credit)}</div>`
+      : "";
+
     const eduList = arr(p?.education);
     const careerList = arr(first(p?.career, p?.career_history, p?.roles));
     const directUrl = first(p?.linkedin_profile_url, p?.linkedin_url, p?.linkedin, "");
@@ -229,7 +313,8 @@
     const finalHref = directUrl || searchUrl || `https://www.linkedin.com/search/results/people/?keywords=${query}`;
 
     $("#drawer-content").innerHTML = `
-      <div class="drawer-avatar">${esc(initials(p))}</div>
+      ${avatarHtml}
+      ${creditHtml}
       <h3 class="drawer-name">${esc(name)}</h3><div class="drawer-role">${esc(role)}</div>
       <div class="drawer-section"><label>ORGANIZATION</label><p>${esc(company)}</p></div>
       <div class="drawer-section"><label>GOVERNANCE / TIER</label><p>${esc(govBadges)}</p></div>
@@ -264,12 +349,12 @@
           .includes(q)
       );
       dir.innerHTML = list.length
-        ? list.map(p => `<div class="person-row" data-person="${esc(first(p?.id, p?.person_id, nameOf(p)))}"><div class="avatar">${esc(initials(p))}</div><div class="person-meta"><strong>${esc(nameOf(p))}</strong><small>${esc(personRole(p))}</small></div><span class="row-arrow">↗</span></div>`).join("")
+        ? list.map(p => `<div class="person-row" data-person="${esc(first(p?.id, p?.person_id, nameOf(p)))}">${renderAvatarHtml(p, "avatar", "leader-photo-img")}<div class="person-meta"><strong>${esc(nameOf(p))}</strong><small>${esc(personRole(p))}</small></div><span class="row-arrow">↗</span></div>`).join("")
         : '<div class="empty-state">No matching people.</div>';
       $$(".person-row", dir).forEach((row, i) => row.addEventListener("click", () => openPerson(list[i])));
     };
     drawDirectory("");
-    $("#people-filter").addEventListener("input", e => drawDirectory(e.target.value));
+    $("#people-filter").addEventListener("input", debounce(e => drawDirectory(e.target.value), 80));
 
     const container = $("#org-chart");
     if (!uniqueLeaders.length) return;
@@ -283,8 +368,23 @@
       pos.push({ p, x: centerX + Math.cos(a) * Math.min(width * .36, 210), y: centerY + Math.sin(a) * 100 });
     });
     const lines = pos.slice(1).map(n => `<line class="org-link" x1="${centerX}" y1="${centerY}" x2="${n.x}" y2="${n.y}"/>`).join("");
-    const dots = pos.map((n, i) => `<g class="org-node" data-index="${i}" transform="translate(${n.x},${n.y})"><circle r="${i === 0 ? 20 : 14}"/><text y="${i === 0 ? 34 : 27}">${esc(nameOf(n.p).split(" ")[0])}</text></g>`).join("");
-    container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Leadership constellation">${lines}${dots}</svg>`;
+    const defsClip = pos.map((n, i) => {
+      const photo = photoEntryFor(n.p);
+      if (!photo || !photo.url) return "";
+      const r = i === 0 ? 18 : 13;
+      return `<clipPath id="org-clip-${i}"><circle cx="0" cy="0" r="${r}"/></clipPath>`;
+    }).filter(Boolean).join("");
+    const dots = pos.map((n, i) => {
+      const r = i === 0 ? 19 : 14;
+      const photo = photoEntryFor(n.p);
+      const ini = esc(initials(n.p));
+      const inner = photo && photo.url
+        ? `<circle r="${r}" fill="rgba(205,212,224,.13)" stroke="rgba(226,232,242,.8)" stroke-width="1.5"/>
+           <image href="${esc(photo.url)}" x="${-r + 1}" y="${-r + 1}" width="${(r - 1) * 2}" height="${(r - 1) * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#org-clip-${i})" onerror="this.remove()"/>`
+        : `<circle r="${r}"/><text y="3" style="font:9px var(--mono);fill:var(--silver)">${ini}</text>`;
+      return `<g class="org-node" data-index="${i}" transform="translate(${n.x},${n.y})">${inner}<text y="${r + 14}">${esc(nameOf(n.p).split(" ")[0])}</text></g>`;
+    }).join("");
+    container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Leadership constellation">${defsClip ? `<defs>${defsClip}</defs>` : ""}${lines}${dots}</svg>`;
     $$(".org-node", container).forEach((node, i) => node.addEventListener("click", () => openPerson(pos[i].p)));
   }
 
@@ -314,7 +414,6 @@
       .map(x => new Date(x).getTime())
       .filter(Number.isFinite);
 
-    // When career dates are null: render roles as a list with "Dates not available"; draw NO timeline bar
     if (!dates.length) {
       if (axis) {
         axis.innerHTML = '<span>CHRONOLOGICAL ROLE LIST · DATES NOT AVAILABLE</span>';
@@ -392,6 +491,7 @@
     return {
       responsive: true,
       maintainAspectRatio: false,
+      animation: false,
       plugins: {
         legend: {
           labels: {
@@ -448,6 +548,7 @@
     const base = chartBase();
     const opts = {
       ...base,
+      animation: false,
       ...options,
       plugins: { ...base.plugins, ...(options.plugins || {}) }
     };
@@ -482,17 +583,27 @@
     });
   }
 
+  function onFilterChange() {
+    updateFilteredState();
+    if (analyticsVisible || analyticsRendered) {
+      renderAnalyticsCharts();
+    }
+    if (extraChartsVisible || extraChartsRendered) {
+      renderExtraCharts();
+    }
+  }
+
   function setupFilters() {
     const forms = [...new Set(filings.map(f => String(first(f?.form, f?.form_type, f?.type, "Not available"))))].sort();
     forms.forEach(f => $("#form-filter")?.insertAdjacentHTML("beforeend", `<option value="${esc(f)}">${esc(f)}</option>`));
     const types = [...new Set(facilities.map(siteType))].sort();
     types.forEach(t => $("#site-filter")?.insertAdjacentHTML("beforeend", `<option value="${esc(t)}">${esc(t)}</option>`));
-    ["date-filter", "form-filter", "site-filter"].forEach(id => $("#" + id)?.addEventListener("change", () => runSection("analytics", renderAnalytics)));
+    ["date-filter", "form-filter", "site-filter"].forEach(id => $("#" + id)?.addEventListener("change", onFilterChange));
     $("#reset-filters")?.addEventListener("click", () => {
       if ($("#date-filter")) $("#date-filter").value = "all";
       if ($("#form-filter")) $("#form-filter").value = "all";
       if ($("#site-filter")) $("#site-filter").value = "all";
-      runSection("analytics", renderAnalytics);
+      onFilterChange();
     });
   }
 
@@ -545,10 +656,8 @@
       ($("#site-filter")?.value || "all") !== "all";
   }
 
-  function renderAnalytics() {
+  function updateFilteredState() {
     ensureExtraAnalyticsCards();
-
-    const dateMode = $("#date-filter")?.value || "all";
     const formMode = $("#form-filter")?.value || "all";
     const siteMode = $("#site-filter")?.value || "all";
     const filtered = isFiltered();
@@ -556,13 +665,21 @@
     filteredFilings = applyDateFilter(filings).filter(f => formMode === "all" || String(first(f?.form, f?.form_type, f?.type, "Not available")) === formMode);
     filteredFacilities = facilities.filter(f => siteMode === "all" || siteType(f) === siteMode);
 
-    // Prefer analytics.kpis when unfiltered; fall back to filtered counts when filters active
-    $("#kpi-filings").textContent = fmtNum(!filtered && kpis.filings !== undefined ? kpis.filings : filteredFilings.length);
-    $("#kpi-leaders").textContent = fmtNum(first(kpis.leaders, uniqueLeaders.length));
-    $("#kpi-sites").textContent = fmtNum(siteMode === "all" && kpis.sites !== undefined ? kpis.sites : filteredFacilities.length);
-    $("#kpi-links").textContent = fmtNum(first(kpis.network_links, links.length));
+    if ($("#kpi-filings")) $("#kpi-filings").textContent = fmtNum(!filtered && kpis.filings !== undefined ? kpis.filings : filteredFilings.length);
+    if ($("#kpi-leaders")) $("#kpi-leaders").textContent = fmtNum(first(kpis.leaders, uniqueLeaders.length));
+    if ($("#kpi-sites")) $("#kpi-sites").textContent = fmtNum(siteMode === "all" && kpis.sites !== undefined ? kpis.sites : filteredFacilities.length);
+    if ($("#kpi-links")) $("#kpi-links").textContent = fmtNum(first(kpis.network_links, links.length));
+  }
 
-    // 1. SEC Filings / Month (stacked bar) — prefer analytics.filings_by_month_and_form
+  function renderAnalyticsCharts() {
+    analyticsRendered = true;
+    ensureExtraAnalyticsCards();
+
+    const dateMode = $("#date-filter")?.value || "all";
+    const formMode = $("#form-filter")?.value || "all";
+    const siteMode = $("#site-filter")?.value || "all";
+    const filtered = isFiltered();
+
     let monthRows = arr(analytics.filings_by_month_and_form);
     if (monthRows.length && (dateMode !== "all" || formMode !== "all")) {
       const now = new Date();
@@ -621,7 +738,6 @@
       { scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } } }
     );
 
-    // 2. Filing Mix (doughnut) — prefer analytics.filing_mix
     let mixObj = (!filtered && analytics.filing_mix && typeof analytics.filing_mix === "object" && !Array.isArray(analytics.filing_mix))
       ? analytics.filing_mix
       : null;
@@ -654,7 +770,6 @@
       }
     );
 
-    // 3. Financial Performance — prefer analytics.financials_series, fallback to DATA.financials.metrics
     let finSeries = arr(analytics.financials_series);
     if (!finSeries.length && DATA.financials?.metrics) {
       const revList = arr(DATA.financials.metrics.revenue);
@@ -719,7 +834,6 @@
       }
     );
 
-    // 4. Leadership Composition — prefer analytics.leaders_by_role
     let roleObj = (analytics.leaders_by_role && typeof analytics.leaders_by_role === "object" && !Array.isArray(analytics.leaders_by_role))
       ? analytics.leaders_by_role
       : null;
@@ -747,7 +861,6 @@
       { scales: false, cutout: "65%", plugins: { legend: { position: "bottom" } } }
     );
 
-    // 4b. Board vs Executive tile — from analytics.leaders_board_vs_exec
     let bveObj = (analytics.leaders_board_vs_exec && typeof analytics.leaders_board_vs_exec === "object" && !Array.isArray(analytics.leaders_board_vs_exec))
       ? analytics.leaders_board_vs_exec
       : null;
@@ -775,7 +888,6 @@
       { scales: false, cutout: "65%", plugins: { legend: { position: "bottom" } } }
     );
 
-    // 5. Facilities Footprint (by type) — prefer analytics.sites_by_type when unfiltered
     let siteTypeObj = (siteMode === "all" && analytics.sites_by_type && typeof analytics.sites_by_type === "object" && !Array.isArray(analytics.sites_by_type))
       ? analytics.sites_by_type
       : null;
@@ -803,7 +915,6 @@
       { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true }, y: { ticks: { font: { size: 9 } } } } }
     );
 
-    // 5b. Facilities by State tile — prefer analytics.sites_by_state when unfiltered
     let siteStateObj = (siteMode === "all" && analytics.sites_by_state && typeof analytics.sites_by_state === "object" && !Array.isArray(analytics.sites_by_state))
       ? analytics.sites_by_state
       : null;
@@ -831,7 +942,6 @@
       { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true }, y: { ticks: { font: { size: 9 } } } } }
     );
 
-    // 6. Network Links by Type — prefer analytics.network_links_by_type
     let linkTypeObj = (analytics.network_links_by_type && typeof analytics.network_links_by_type === "object" && !Array.isArray(analytics.network_links_by_type))
       ? analytics.network_links_by_type
       : null;
@@ -859,10 +969,58 @@
       { scales: false, cutout: "68%", plugins: { legend: { position: "bottom" } } }
     );
 
+    renderQualityChart();
+  }
+
+  function renderQualityChart() {
+    const dq = analytics.data_quality || {};
+    const conf = dq.confidence || {};
+    let high = Number(conf.high);
+    let medium = Number(conf.medium) || 0;
+    let low = Number(conf.low) || 0;
+    let other = medium + low;
+    let review = Number(dq.needs_review);
+    let total = high + other;
+
+    if (!Number.isFinite(high) || total === 0) {
+      const all = [...filings, ...uniqueLeaders, ...facilities, ...subsidiaries, ...links];
+      high = all.filter(x => confidenceOf(x) === "high").length;
+      other = all.length - high;
+      review = all.filter(needsReview).length;
+      total = all.length;
+    }
+
+    $("#quality-high").textContent = fmtNum(high);
+    $("#quality-other").textContent = fmtNum(other);
+    $("#quality-review").textContent = fmtNum(review);
+    $("#quality-total").textContent = fmtNum(total);
+
+    makeChart(
+      "quality-chart",
+      "#quality-chart",
+      "doughnut",
+      {
+        labels: ["High confidence", "Medium / low"],
+        datasets: [{
+          data: total ? [high, other] : [],
+          backgroundColor: ["#e5e8ed", "#d4af37"],
+          borderWidth: 0
+        }]
+      },
+      { scales: false, cutout: "78%", plugins: { legend: { display: false }, tooltip: { enabled: true } } }
+    );
+  }
+
+  function renderAnalytics() {
+    updateFilteredState();
     renderTopEntities();
-    renderQuality();
     renderInsights();
-    renderExtraCharts();
+    if (analyticsVisible) {
+      renderAnalyticsCharts();
+    }
+    if (extraChartsVisible) {
+      renderExtraCharts();
+    }
   }
 
   function endpointId(value) {
@@ -902,45 +1060,6 @@
       : '<div class="empty-state">No data</div>';
   }
 
-  function renderQuality() {
-    const dq = analytics.data_quality || {};
-    const conf = dq.confidence || {};
-    let high = Number(conf.high);
-    let medium = Number(conf.medium) || 0;
-    let low = Number(conf.low) || 0;
-    let other = medium + low;
-    let review = Number(dq.needs_review);
-    let total = high + other;
-
-    if (!Number.isFinite(high) || total === 0) {
-      const all = [...filings, ...uniqueLeaders, ...facilities, ...subsidiaries, ...links];
-      high = all.filter(x => confidenceOf(x) === "high").length;
-      other = all.length - high;
-      review = all.filter(needsReview).length;
-      total = all.length;
-    }
-
-    $("#quality-high").textContent = fmtNum(high);
-    $("#quality-other").textContent = fmtNum(other);
-    $("#quality-review").textContent = fmtNum(review);
-    $("#quality-total").textContent = fmtNum(total);
-
-    makeChart(
-      "quality-chart",
-      "#quality-chart",
-      "doughnut",
-      {
-        labels: ["High confidence", "Medium / low"],
-        datasets: [{
-          data: total ? [high, other] : [],
-          backgroundColor: ["#e5e8ed", "#d4af37"],
-          borderWidth: 0
-        }]
-      },
-      { scales: false, cutout: "78%", plugins: { legend: { display: false }, tooltip: { enabled: true } } }
-    );
-  }
-
   function renderInsights() {
     const host = $("#insights-panel");
     if (!host) return;
@@ -950,7 +1069,7 @@
   }
 
   function renderExtraCharts() {
-    // Chart 1: Subsidiaries by Jurisdiction (or Program Portfolio if present)
+    extraChartsRendered = true;
     const subJur = analytics.subsidiaries_by_jurisdiction;
     if (subJur && typeof subJur === "object" && !Array.isArray(subJur) && Object.keys(subJur).length) {
       const card = $("#program-chart")?.closest(".chart-card");
@@ -989,7 +1108,6 @@
       );
     }
 
-    // Chart 2: Leaders by Tier (or Career Records per Leader)
     const byTier = analytics.leaders_by_tier;
     if (byTier && typeof byTier === "object" && !Array.isArray(byTier) && Object.keys(byTier).length) {
       const card = $("#career-chart")?.closest(".chart-card");
@@ -1029,11 +1147,28 @@
     }
   }
 
-  function renderNetwork() {
+  function syncNetworkSimulationState() {
+    if (!networkSim) return;
+    if (document.hidden || !networkVisible || prefersReducedMotion()) {
+      networkSim.stop();
+      return;
+    }
+    if (networkSim.alpha() >= 0.05) {
+      networkSim.restart();
+    }
+  }
+
+  function initNetworkGraph() {
+    if (networkInitialized) {
+      syncNetworkSimulationState();
+      return;
+    }
     const host = $("#network-graph");
+    if (!host) return;
     if (!nodes.length || !links.length || !window.d3) {
       host.innerHTML = '<div class="empty-state">No relationship records available.</div>';
       $("#network-count").textContent = `${nodes.length} NODES / ${links.length} LINKS`;
+      networkInitialized = true;
       return;
     }
     const width = host.clientWidth || 800, height = host.clientHeight || 490;
@@ -1043,7 +1178,6 @@
       displayLabel: String(first(n?.label, n?.name, n?.id, "Unknown"))
     }));
     const nodeIds = new Set(nodeData.map(n => n.id));
-    // Never show relationship_type — always show human-readable "label"
     const linkData = links
       .map(l => ({
         source: endpointId(first(l?.source, l?.from, l?.source_id)),
@@ -1080,7 +1214,7 @@
     const node = g.append("g").selectAll("g").data(nodeData).join("g").attr("class", "network-node").call(
       d3.drag()
         .on("start", (e, d) => {
-          if (!e.active) networkSim.alphaTarget(.25).restart();
+          if (!e.active && networkVisible && !document.hidden) networkSim.alphaTarget(.25).restart();
           d.fx = d.x;
           d.fy = d.y;
         })
@@ -1106,24 +1240,41 @@
     node.append("text").attr("x", 12).attr("y", 4).text(d => d.displayLabel.split(" ").slice(0, 3).join(" "));
     node.on("click", (e, d) => openEntity(d, linkData));
 
+    const renderPositions = () => {
+      link
+        .attr("x1", d => d.source.x)
+        .attr("y1", d => d.source.y)
+        .attr("x2", d => d.target.x)
+        .attr("y2", d => d.target.y);
+      edgeLabels
+        .attr("x", d => (d.source.x + d.target.x) / 2)
+        .attr("y", d => (d.source.y + d.target.y) / 2 - 4);
+      node.attr("transform", d => `translate(${d.x},${d.y})`);
+    };
+
     networkSim = d3.forceSimulation(nodeData)
+      .alphaMin(0.05)
       .force("link", d3.forceLink(linkData).id(d => d.id).distance(115).strength(.45))
       .force("charge", d3.forceManyBody().strength(-240))
       .force("center", d3.forceCenter(width / 2, height / 2))
       .force("collide", d3.forceCollide(30))
       .on("tick", () => {
-        link
-          .attr("x1", d => d.source.x)
-          .attr("y1", d => d.source.y)
-          .attr("x2", d => d.target.x)
-          .attr("y2", d => d.target.y);
-        edgeLabels
-          .attr("x", d => (d.source.x + d.target.x) / 2)
-          .attr("y", d => (d.source.y + d.target.y) / 2 - 4);
-        node.attr("transform", d => `translate(${d.x},${d.y})`);
+        if (document.hidden || !networkVisible || prefersReducedMotion()) {
+          networkSim.stop();
+          return;
+        }
+        if (networkSim.alpha() < 0.05) {
+          networkSim.stop();
+          return;
+        }
+        renderPositions();
       });
 
+    networkInitialized = true;
     $("#network-count").textContent = `${nodeData.length} NODES / ${linkData.length} LINKS`;
+    if (!networkVisible || document.hidden || prefersReducedMotion()) {
+      networkSim.stop();
+    }
   }
 
   function openEntity(entity, activeLinks = []) {
@@ -1142,7 +1293,7 @@
       : "";
 
     $("#drawer-content").innerHTML = `
-      <div class="drawer-avatar">◇</div>
+      <div class="drawer-avatar-wrap">◇</div>
       <h3 class="drawer-name">${esc(nameOf(entity))}</h3>
       <div class="drawer-role">${esc(prettyLabel(first(entity?.type, entity?.category, "Entity")))}</div>
       <div class="drawer-section"><label>DESCRIPTION</label><p>${esc(first(entity?.description, entity?.summary, "Not available"))}</p></div>
@@ -1151,6 +1302,29 @@
       <div class="drawer-section"><label>SOURCE</label><p>${esc(first(entity?.source_url, entity?.url, "Not available"))}</p></div>`;
     document.body.classList.add("drawer-open");
     $("#profile-drawer").setAttribute("aria-hidden", "false");
+  }
+
+  function initLeafletMap() {
+    if (mapInitialized) {
+      if (mapInstance) mapInstance.invalidateSize();
+      return;
+    }
+    if (!window.L || !facilities.some(hasCoordinates)) return;
+    mapInitialized = true;
+    $("#facility-map").innerHTML = "";
+    mapInstance = L.map("facility-map", { scrollWheelZoom: false, zoomControl: true }).setView([30, -98], 4);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: "abcd", maxZoom: 19 }).addTo(mapInstance);
+    mapCluster = L.markerClusterGroup({ showCoverageOnHover: false, zoomToBoundsOnClick: true, spiderfyOnMaxZoom: true });
+    facilities.filter(hasCoordinates).forEach(f => {
+      const lat = Number(first(f?.latitude, f?.lat, f?.coordinates?.lat));
+      const lng = Number(first(f?.longitude, f?.lng, f?.lon, f?.coordinates?.lng));
+      const icon = L.divIcon({ className: "", html: `<div class="silver-marker" style="width:14px;height:14px;${needsReview(f) ? "opacity:.65;" : ""}"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] });
+      const marker = L.marker([lat, lng], { icon }).bindPopup(`<strong>${esc(nameOf(f))}</strong><br>${esc(siteType(f))}${needsReview(f) ? "<br>Needs review" : ""}`);
+      marker.on("click", () => openEntity(f));
+      mapCluster.addLayer(marker);
+    });
+    mapInstance.addLayer(mapCluster);
+    setTimeout(() => mapInstance && mapInstance.invalidateSize(), 100);
   }
 
   function renderLocations() {
@@ -1165,29 +1339,20 @@
         : '<div class="empty-state">No matching facility records.</div>';
       $$(".facility-row", host).forEach(row => row.addEventListener("click", () => {
         const f = list[Number(row.dataset.facility)];
-        if (hasCoordinates(f) && mapInstance) {
-          mapInstance.setView([Number(first(f?.latitude, f?.lat, f?.coordinates?.lat)), Number(first(f?.longitude, f?.lng, f?.lon, f?.coordinates?.lng))], 12);
+        if (hasCoordinates(f)) {
+          initLeafletMap();
+          if (mapInstance) {
+            mapInstance.setView([Number(first(f?.latitude, f?.lat, f?.coordinates?.lat)), Number(first(f?.longitude, f?.lng, f?.lon, f?.coordinates?.lng))], 12);
+          }
         }
         openEntity(f);
       }));
     };
     draw("");
-    $("#facility-filter").addEventListener("input", e => draw(e.target.value));
-    if (!window.L || !facilities.some(hasCoordinates)) return;
-    $("#facility-map").innerHTML = "";
-    mapInstance = L.map("facility-map", { scrollWheelZoom: false, zoomControl: true }).setView([30, -98], 4);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: "abcd", maxZoom: 19 }).addTo(mapInstance);
-    mapCluster = L.markerClusterGroup({ showCoverageOnHover: false, zoomToBoundsOnClick: true, spiderfyOnMaxZoom: true });
-    facilities.filter(hasCoordinates).forEach(f => {
-      const lat = Number(first(f?.latitude, f?.lat, f?.coordinates?.lat));
-      const lng = Number(first(f?.longitude, f?.lng, f?.lon, f?.coordinates?.lng));
-      const icon = L.divIcon({ className: "", html: `<div class="silver-marker" style="width:14px;height:14px;${needsReview(f) ? "opacity:.65;" : ""}"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] });
-      const marker = L.marker([lat, lng], { icon }).bindPopup(`<strong>${esc(nameOf(f))}</strong><br>${esc(siteType(f))}${needsReview(f) ? "<br>Needs review" : ""}`);
-      marker.on("click", () => openEntity(f));
-      mapCluster.addLayer(marker);
-    });
-    mapInstance.addLayer(mapCluster);
-    setTimeout(() => mapInstance.invalidateSize(), 150);
+    $("#facility-filter").addEventListener("input", debounce(e => draw(e.target.value), 80));
+    if (locationsVisible) {
+      initLeafletMap();
+    }
   }
 
   function buildCommandIndex() {
@@ -1244,15 +1409,85 @@
     }
   }
 
+  function setupVisibilityAndObservers() {
+    const handleVisibility = () => {
+      document.body.classList.toggle("tab-hidden", document.hidden);
+      syncNetworkSimulationState();
+      resumeCountTimers();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    handleVisibility();
+
+    if (!("IntersectionObserver" in window)) {
+      analyticsVisible = true;
+      extraChartsVisible = true;
+      networkVisible = true;
+      locationsVisible = true;
+      renderAnalyticsCharts();
+      renderExtraCharts();
+      initNetworkGraph();
+      initLeafletMap();
+      return;
+    }
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const el = entry.target;
+        const id = el.id;
+        el.classList.toggle("offscreen", !entry.isIntersecting);
+
+        if (id === "analytics" && entry.isIntersecting) {
+          analyticsVisible = true;
+          if (!analyticsRendered) {
+            runSection("analytics-lazy", renderAnalyticsCharts);
+          }
+        }
+        if (id === "charts" && entry.isIntersecting) {
+          extraChartsVisible = true;
+          if (!extraChartsRendered) {
+            runSection("charts-lazy", renderExtraCharts);
+          }
+        }
+        if (id === "network") {
+          networkVisible = entry.isIntersecting;
+          if (entry.isIntersecting) {
+            runSection("network-lazy", initNetworkGraph);
+          } else {
+            networkSim?.stop();
+          }
+        }
+        if (id === "locations" && entry.isIntersecting) {
+          locationsVisible = true;
+          runSection("locations-lazy", initLeafletMap);
+        }
+      });
+    }, { rootMargin: "120px 0px" });
+
+    $$(".section[id]").forEach(s => sectionObserver.observe(s));
+
+    const updateActiveNav = () => {
+      const scrollY = window.scrollY + 180;
+      let currentId = "overview";
+      $$(".section[id]").forEach(sec => {
+        if (sec.offsetTop <= scrollY) currentId = sec.id;
+      });
+      $$(".nav-link").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + currentId));
+    };
+    window.addEventListener("scroll", debounce(updateActiveNav, 100), { passive: true });
+    updateActiveNav();
+  }
+
   function setupUI() {
     $("#theme-toggle")?.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
       $("#theme-toggle .theme-label").textContent = next === "dark" ? "Pearl" : "Dark";
+      if (analyticsRendered) renderAnalyticsCharts();
+      if (extraChartsRendered) renderExtraCharts();
       showToast(next === "dark" ? "Obsidian theme enabled" : "Pearl theme enabled");
     });
     $("#search-open")?.addEventListener("click", openCommand);
-    $("#command-input")?.addEventListener("input", e => renderCommand(e.target.value));
+    $("#command-input")?.addEventListener("input", debounce(e => renderCommand(e.target.value), 60));
     $("#command-input")?.addEventListener("keydown", commandKey);
     $("#command-overlay")?.addEventListener("click", e => { if (e.target.id === "command-overlay") closeCommand(); });
     $("#drawer-close")?.addEventListener("click", closeDrawer);
@@ -1274,18 +1509,11 @@
       }
     });
     $("#network-reset")?.addEventListener("click", () => {
-      if (networkSim) {
-        networkSim.alpha(1).restart();
+      if (networkSim && !document.hidden && !prefersReducedMotion()) {
+        networkSim.alpha(0.6).restart();
         showToast("Network simulation re-centered");
       }
     });
-    const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        $$(".nav-link").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
-      }
-    }), { rootMargin: "-25% 0px -65% 0px" });
-    $$(".section[id]").forEach(s => sectionObserver.observe(s));
   }
 
   function init() {
@@ -1294,10 +1522,10 @@
     runSection("careers", renderCareers);
     runSection("filters", setupFilters);
     runSection("analytics", renderAnalytics);
-    runSection("network", renderNetwork);
     runSection("locations", renderLocations);
     runSection("commandIndex", buildCommandIndex);
     runSection("ui", setupUI);
+    runSection("observers", setupVisibilityAndObservers);
     if (!window.SPACEX_DATA) showToast("data.js not found — displaying empty data states");
   }
 
