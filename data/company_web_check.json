@@ -1,0 +1,277 @@
+{
+  "company_id": "spacex",
+  "legal_name": "Space Exploration Technologies Corp.",
+  "common_name": "SpaceX",
+  "founded_date": "2002-03-14",
+  "founders": [
+    {
+      "id": "elon-musk",
+      "name": "Elon Musk"
+    }
+  ],
+  "headquarters": {
+    "id": "starbase-starbase-tx-hq",
+    "city": "Starbase",
+    "state": "Texas",
+    "country": "United States"
+  },
+  "website": "https://www.spacex.com/",
+  "subsidiary_websites": [
+    "https://www.starlink.com/",
+    "https://spacexsi.com/"
+  ],
+  "mission_statement": "Making life multiplanetary",
+  "leadership": [
+    {
+      "id": "elon-musk",
+      "name": "Elon Musk",
+      "titles": [
+        "CEO",
+        "Chairman",
+        "CTO"
+      ]
+    },
+    {
+      "id": "gwynne-shotwell",
+      "name": "Gwynne Shotwell",
+      "titles": [
+        "President",
+        "COO"
+      ]
+    },
+    {
+      "id": "bret-johnsen",
+      "name": "Bret Johnsen",
+      "titles": [
+        "CFO"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "falcon-9",
+      "name": "Falcon 9",
+      "category": "Launch Vehicle",
+      "status": "Active",
+      "verified": true,
+      "source_url": "https://www.spacex.com/vehicles/falcon-9",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "falcon-heavy",
+      "name": "Falcon Heavy",
+      "category": "Launch Vehicle",
+      "status": "Active",
+      "verified": true,
+      "source_url": "https://www.spacex.com/vehicles/falcon-heavy",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "starship",
+      "name": "Starship & Super Heavy",
+      "category": "Launch Vehicle / Spacecraft",
+      "status": "Active / Testing",
+      "verified": true,
+      "source_url": "https://www.spacex.com/vehicles/starship",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "dragon",
+      "name": "Dragon",
+      "category": "Spacecraft",
+      "status": "Active",
+      "verified": true,
+      "source_url": "https://www.spacex.com/vehicles/dragon",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "starlink",
+      "name": "Starlink",
+      "category": "Satellite Internet Constellation",
+      "status": "Active",
+      "verified": true,
+      "source_url": "https://starlink.com/residential",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "starshield",
+      "name": "Starshield",
+      "category": "Government / National Security Satellite Network",
+      "status": "Active",
+      "verified": true,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_Starlink_and_Starshield_launches",
+      "source_type": "wikipedia",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "starmind",
+      "name": "Starmind",
+      "category": "Orbital AI Compute",
+      "status": "In Development",
+      "verified": true,
+      "source_url": "https://www.spacex.com/spacexai/starmind",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "spacex-super-intelligence",
+      "name": "SpaceX Super Intelligence (SpaceXSI / Grok)",
+      "category": "Artificial Intelligence",
+      "status": "Active",
+      "verified": true,
+      "source_url": "https://spacexsi.com/",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    }
+  ],
+  "programs": [
+    {
+      "id": "human-spaceflight",
+      "name": "Human Spaceflight",
+      "source_url": "https://www.spacex.com/human-spaceflight",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "smallsat-rideshare-program",
+      "name": "SmallSat Rideshare Program",
+      "source_url": "https://www.spacex.com/vehicles/falcon-9",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "starlink-residential",
+      "name": "Starlink Residential",
+      "source_url": "https://starlink.com/residential",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "starlink-roam",
+      "name": "Starlink Roam",
+      "source_url": "https://starlink.com/roam",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "starlink-business",
+      "name": "Starlink Business",
+      "source_url": "https://starlink.com/business",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "starlink-maritime-merchant-vessels",
+      "name": "Starlink Business | Merchant Vessels",
+      "source_url": "https://starlink.com/business/maritime/merchant-vessels",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    }
+  ],
+  "business_segments": [
+    {
+      "id": "space",
+      "name": "Space",
+      "description": "Launch vehicles, human spaceflight, and spacecraft operations",
+      "source_url": "https://en.wikipedia.org/wiki/SpaceX",
+      "source_type": "wikipedia",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "telecommunications",
+      "name": "Telecommunications",
+      "description": "Low-Earth orbit satellite broadband via Starlink",
+      "source_url": "https://en.wikipedia.org/wiki/SpaceX",
+      "source_type": "wikipedia",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "artificial-intelligence",
+      "name": "Artificial Intelligence",
+      "description": "Orbital AI compute (Starmind) and AI systems (SpaceX Super Intelligence LLC / SpaceXSI)",
+      "source_url": "https://en.wikipedia.org/wiki/SpaceX",
+      "source_type": "wikipedia",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    }
+  ],
+  "starlink_metrics": {
+    "satellites_launched": 13070,
+    "satellites_operational": 10022,
+    "satellites_in_orbit_approx": 11150,
+    "countries_and_territories_covered": 174,
+    "as_of_date": "2026-10-31",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Starlink_and_Starshield_launches",
+    "secondary_source_url": "https://en.wikipedia.org/wiki/Starlink",
+    "source_type": "wikipedia",
+    "retrieved_at": "2026-12-10",
+    "confidence": "high"
+  },
+  "disagreements": [
+    {
+      "field": "headquarters",
+      "official_value": "Starbase, Texas",
+      "independent_value": "SpaceX Starbase, Starbase, Texas, U.S. (founded in El Segundo, California; formerly Hawthorne, California)",
+      "official_source_url": "https://www.spacex.com/vehicles/starship",
+      "independent_source_url": "https://en.wikipedia.org/wiki/SpaceX",
+      "notes": "spacex.com/vehicles/starship explicitly states Starbase is home to SpaceX headquarters, while Wikipedia adds historical headquarters details."
+    },
+    {
+      "field": "founded_date",
+      "official_value": null,
+      "independent_value": "2002-03-14",
+      "official_source_url": "https://www.spacex.com/vehicles/starship",
+      "independent_source_url": "https://en.wikipedia.org/wiki/SpaceX",
+      "notes": "Read spacex.com vehicle and program pages do not state the exact incorporation date; Wikipedia cites March 14, 2002."
+    },
+    {
+      "field": "starlink_country_count",
+      "official_value": "160+ countries, territories, and other markets (Roam Unlimited)",
+      "independent_value": "174 countries",
+      "official_source_url": "https://starlink.com/roam",
+      "independent_source_url": "https://en.wikipedia.org/wiki/SpaceX",
+      "notes": "starlink.com/roam lists international travel coverage in 160+ countries and territories, whereas Wikipedia's SpaceX article cites 174 countries."
+    },
+    {
+      "field": "starlink_satellite_count",
+      "official_value": null,
+      "independent_value": "10,022 operational / 13,070 launched as of 2026-10-31 (~11,150 in orbit as of Oct 2026)",
+      "official_source_url": "https://starlink.com/residential",
+      "independent_source_url": "https://en.wikipedia.org/wiki/List_of_Starlink_and_Starshield_launches",
+      "notes": "Read Starlink service pages do not publish live total satellite counts; Wikipedia launch tables record 10,022 operational and 13,070 launched as of October 31, 2026."
+    },
+    {
+      "field": "ai_branding_and_segments",
+      "official_value": "Starmind orbital AI compute on spacex.com/spacexai/starmind; SpaceX Super Intelligence (SpaceXSI) on spacexsi.com",
+      "independent_value": "Space, Telecommunications, and Artificial Intelligence segments; SpaceX Super Intelligence LLC (formerly xAI / SpaceXAI)",
+      "official_source_url": "https://www.spacex.com/spacexai/starmind",
+      "independent_source_url": "https://en.wikipedia.org/wiki/SpaceXAI",
+      "notes": "Official AI pages present Starmind and SpaceX Super Intelligence across separate domains (spacex.com/spacexai/starmind and spacexsi.com) without the three-segment corporate breakdown listed on Wikipedia."
+    }
+  ],
+  "source_url": "https://en.wikipedia.org/wiki/SpaceX",
+  "source_type": "wikipedia",
+  "retrieved_at": "2026-12-10",
+  "confidence": "high"
+}
