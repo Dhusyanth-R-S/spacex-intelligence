@@ -1,0 +1,493 @@
+{
+  "kpis": {
+    "filings": 94,
+    "leaders": 9,
+    "sites": 7,
+    "network_links": 10,
+    "subsidiaries": 4
+  },
+  "filings_by_month_and_form": [
+    {
+      "month": "2002-08",
+      "form": "REGDEX",
+      "count": 1
+    },
+    {
+      "month": "2002-12",
+      "form": "REGDEX/A",
+      "count": 1
+    },
+    {
+      "month": "2005-03",
+      "form": "REGDEX",
+      "count": 1
+    },
+    {
+      "month": "2007-03",
+      "form": "REGDEX",
+      "count": 1
+    },
+    {
+      "month": "2008-08",
+      "form": "REGDEX",
+      "count": 1
+    },
+    {
+      "month": "2009-03",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2010-11",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2015-01",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2017-08",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2017-11",
+      "form": "D/A",
+      "count": 1
+    },
+    {
+      "month": "2018-04",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2019-01",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2019-04",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2019-05",
+      "form": "D/A",
+      "count": 2
+    },
+    {
+      "month": "2019-07",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2020-03",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2020-05",
+      "form": "D/A",
+      "count": 1
+    },
+    {
+      "month": "2020-08",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2021-02",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2021-04",
+      "form": "D/A",
+      "count": 1
+    },
+    {
+      "month": "2021-11",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2021-12",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2022-06",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2022-06",
+      "form": "D/A",
+      "count": 1
+    },
+    {
+      "month": "2022-08",
+      "form": "D",
+      "count": 1
+    },
+    {
+      "month": "2026-03",
+      "form": "DRS",
+      "count": 1
+    },
+    {
+      "month": "2026-04",
+      "form": "UPLOAD",
+      "count": 1
+    },
+    {
+      "month": "2026-05",
+      "form": "CORRESP",
+      "count": 1
+    },
+    {
+      "month": "2026-05",
+      "form": "DRS/A",
+      "count": 1
+    },
+    {
+      "month": "2026-05",
+      "form": "DRSLTR",
+      "count": 1
+    },
+    {
+      "month": "2026-05",
+      "form": "S-1",
+      "count": 1
+    },
+    {
+      "month": "2026-05",
+      "form": "UPLOAD",
+      "count": 2
+    },
+    {
+      "month": "2026-06",
+      "form": "3",
+      "count": 10
+    },
+    {
+      "month": "2026-06",
+      "form": "4",
+      "count": 1
+    },
+    {
+      "month": "2026-06",
+      "form": "424B4",
+      "count": 1
+    },
+    {
+      "month": "2026-06",
+      "form": "8-A12B",
+      "count": 2
+    },
+    {
+      "month": "2026-06",
+      "form": "8-K",
+      "count": 6
+    },
+    {
+      "month": "2026-06",
+      "form": "CERT",
+      "count": 2
+    },
+    {
+      "month": "2026-06",
+      "form": "CORRESP",
+      "count": 4
+    },
+    {
+      "month": "2026-06",
+      "form": "EFFECT",
+      "count": 1
+    },
+    {
+      "month": "2026-06",
+      "form": "FWP",
+      "count": 7
+    },
+    {
+      "month": "2026-06",
+      "form": "S-1/A",
+      "count": 2
+    },
+    {
+      "month": "2026-06",
+      "form": "S-8",
+      "count": 1
+    },
+    {
+      "month": "2026-06",
+      "form": "UPLOAD",
+      "count": 1
+    },
+    {
+      "month": "2026-08",
+      "form": "10-Q",
+      "count": 1
+    },
+    {
+      "month": "2026-08",
+      "form": "8-K",
+      "count": 2
+    },
+    {
+      "month": "2026-08",
+      "form": "S-8",
+      "count": 2
+    },
+    {
+      "month": "2026-08",
+      "form": "SCHEDULE 13G",
+      "count": 4
+    },
+    {
+      "month": "2026-09",
+      "form": "144",
+      "count": 1
+    },
+    {
+      "month": "2026-09",
+      "form": "4",
+      "count": 2
+    },
+    {
+      "month": "2026-09",
+      "form": "4/A",
+      "count": 1
+    },
+    {
+      "month": "2026-10",
+      "form": "10-Q",
+      "count": 1
+    },
+    {
+      "month": "2026-10",
+      "form": "8-K",
+      "count": 2
+    },
+    {
+      "month": "2026-10",
+      "form": "S-8",
+      "count": 1
+    },
+    {
+      "month": "2026-11",
+      "form": "8-K",
+      "count": 1
+    },
+    {
+      "month": "2026-11",
+      "form": "SCHEDULE 13G/A",
+      "count": 2
+    },
+    {
+      "month": "2026-12",
+      "form": "8-K",
+      "count": 2
+    }
+  ],
+  "filing_mix": {
+    "10-Q": 2,
+    "144": 1,
+    "3": 10,
+    "4": 3,
+    "4/A": 1,
+    "424B4": 1,
+    "8-A12B": 2,
+    "8-K": 13,
+    "CERT": 2,
+    "CORRESP": 5,
+    "D": 15,
+    "D/A": 6,
+    "DRS": 1,
+    "DRS/A": 1,
+    "DRSLTR": 1,
+    "EFFECT": 1,
+    "FWP": 7,
+    "REGDEX": 4,
+    "REGDEX/A": 1,
+    "S-1": 1,
+    "S-1/A": 2,
+    "S-8": 4,
+    "SCHEDULE 13G": 4,
+    "SCHEDULE 13G/A": 2,
+    "UPLOAD": 4
+  },
+  "leaders_by_role": {
+    "Board": 6,
+    "CEO": 1,
+    "CFO": 1,
+    "President": 1
+  },
+  "leaders_by_tier": {
+    "1": 3,
+    "2": 6
+  },
+  "leaders_board_vs_exec": {
+    "board": 8,
+    "executive": 3,
+    "both": 2
+  },
+  "sites_by_type": {
+    "Factory": 3,
+    "HQ": 1,
+    "Launch site": 2,
+    "Test site": 1
+  },
+  "sites_by_state": {
+    "California": 2,
+    "Louisiana": 1,
+    "Texas": 3,
+    "Washington": 1
+  },
+  "network_links_by_type": {
+    "acquisition": 3,
+    "customer_partner": 1,
+    "founder_and_controlling_shareholder": 1,
+    "investor": 3,
+    "partner": 1,
+    "subsidiary": 1
+  },
+  "top_connected_nodes": [
+    {
+      "id": "spacex",
+      "name": "SpaceX",
+      "degree": 9
+    },
+    {
+      "id": "spacexsi",
+      "name": "SpaceX Super Intelligence LLC (xAI)",
+      "degree": 2
+    },
+    {
+      "id": "alphabet",
+      "name": "Alphabet",
+      "degree": 1
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "degree": 1
+    },
+    {
+      "id": "echostar",
+      "name": "EchoStar",
+      "degree": 1
+    },
+    {
+      "id": "elon-musk",
+      "name": "Elon Musk",
+      "degree": 1
+    },
+    {
+      "id": "fidelity",
+      "name": "Fidelity",
+      "degree": 1
+    },
+    {
+      "id": "gigafund",
+      "name": "Gigafund",
+      "degree": 1
+    }
+  ],
+  "subsidiaries_by_jurisdiction": {
+    "Nevada": 2,
+    "Texas": 1,
+    "Wyoming": 1
+  },
+  "financials_series": [],
+  "data_quality": {
+    "confidence": {
+      "high": 110,
+      "low": 6,
+      "medium": 8
+    },
+    "source_type": {
+      "official": 8,
+      "other": 8,
+      "sec": 106,
+      "wikipedia": 2
+    },
+    "needs_review": 1
+  },
+  "labels": {
+    "1": "1",
+    "10-Q": "10 Q",
+    "144": "144",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "4/A": "4/A",
+    "424B4": "424B4",
+    "8-A12B": "8 A12B",
+    "8-K": "8 K",
+    "Board": "Board",
+    "CEO": "Ceo",
+    "CERT": "Cert",
+    "CFO": "Cfo",
+    "CORRESP": "Corresp",
+    "California": "California",
+    "D": "D",
+    "D/A": "D/A",
+    "DRS": "Drs",
+    "DRS/A": "Drs/A",
+    "DRSLTR": "Drsltr",
+    "EFFECT": "Effect",
+    "FWP": "Fwp",
+    "Factory": "Factory",
+    "HQ": "Hq",
+    "Launch site": "Launch Site",
+    "Louisiana": "Louisiana",
+    "Nevada": "Nevada",
+    "President": "President",
+    "REGDEX": "Regdex",
+    "REGDEX/A": "Regdex/A",
+    "S-1": "S 1",
+    "S-1/A": "S 1/A",
+    "S-8": "S 8",
+    "SCHEDULE 13G": "Schedule 13G",
+    "SCHEDULE 13G/A": "Schedule 13G/A",
+    "Test site": "Test Site",
+    "Texas": "Texas",
+    "UPLOAD": "Upload",
+    "Washington": "Washington",
+    "Wyoming": "Wyoming",
+    "acquisition": "Acquisition",
+    "board": "Board",
+    "both": "Both",
+    "confidence": "Confidence",
+    "customer_partner": "Customer Partner",
+    "data_quality": "Data Quality",
+    "executive": "Executive",
+    "filing_mix": "Filing Mix",
+    "filings": "Filings",
+    "filings_by_month_and_form": "Filings By Month And Form",
+    "financials_series": "Financials Series",
+    "founder_and_controlling_shareholder": "Founder And Controlling Shareholder",
+    "investor": "Investor",
+    "kpis": "Kpis",
+    "leaders": "Leaders",
+    "leaders_board_vs_exec": "Leaders Board Vs Exec",
+    "leaders_by_role": "Leaders By Role",
+    "leaders_by_tier": "Leaders By Tier",
+    "needs_review": "Needs Review",
+    "network_links": "Network Links",
+    "network_links_by_type": "Network Links By Type",
+    "partner": "Partner",
+    "sites": "Sites",
+    "sites_by_state": "Sites By State",
+    "sites_by_type": "Sites By Type",
+    "source_type": "Source Type",
+    "subsidiaries": "Subsidiaries",
+    "subsidiaries_by_jurisdiction": "Subsidiaries By Jurisdiction",
+    "subsidiary": "Subsidiary",
+    "top_connected_nodes": "Top Connected Nodes"
+  }
+}

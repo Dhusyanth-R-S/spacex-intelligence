@@ -1,0 +1,8 @@
+SpaceX analytics build complete
+  Filings:      94
+  Leaders:      9
+  Sites:        7
+  Network links:    10
+  Subsidiaries: 4
+  Wrote: data\analytics.json
+  Wrote: data.js
