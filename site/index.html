@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07080a">
+  <meta name="description" content="SpaceX Intelligence — a source-aware company intelligence dashboard.">
+  <title>SpaceX Intelligence — Mission Glass</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar glass">
+    <a class="brand" href="#overview" aria-label="SpaceX Intelligence home">
+      <span class="brand-mark">SX</span>
+      <span class="brand-copy"><strong>SPACEX</strong><small>INTELLIGENCE / MISSION GLASS</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#overview" class="nav-link active">Overview</a>
+      <a href="#leadership" class="nav-link">Leadership</a>
+      <a href="#careers" class="nav-link">Careers</a>
+      <a href="#analytics" class="nav-link">Analytics</a>
+      <a href="#charts" class="nav-link">Charts</a>
+      <a href="#network" class="nav-link">Network</a>
+      <a href="#locations" class="nav-link">Locations</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="search-open" aria-label="Search (/)"><span class="search-glyph">⌕</span></button>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark and pearl theme"><span class="theme-icon">◐</span><span class="theme-label">Pearl</span></button>
+      <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero section" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> COMPANY INTELLIGENCE <span class="eyebrow-line"></span> PUBLIC-SOURCE VIEW</div>
+        <h1>Beyond the<br><em>known horizon.</em></h1>
+        <p class="hero-lede">A structured view of the people, programs, filings and places connected to SpaceX.</p>
+        <div class="hero-meta">
+          <span class="meta-chip">MISSION GLASS / 01</span>
+          <span class="meta-muted" id="data-updated">Dataset date · Not available</span>
+        </div>
+      </div>
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="orbit-core"><span>SX</span></div>
+        <div class="orbit-label orbit-label-top">PUBLIC DATA</div>
+        <div class="orbit-label orbit-label-bottom">SIGNAL / STRUCTURE / CONTEXT</div>
+      </div>
+    </section>
+
+    <section class="stat-grid" aria-label="Company intelligence counts">
+      <article class="stat-card glass count-card"><div class="stat-top"><span>SEC FILINGS</span><span class="stat-index">01</span></div><strong class="count-value" data-count="filings">—</strong><p>Records in source dataset</p><span class="stat-foot">SEC / PUBLIC RECORDS</span></article>
+      <article class="stat-card glass count-card"><div class="stat-top"><span>LEADERS</span><span class="stat-index">02</span></div><strong class="count-value" data-count="leaders">—</strong><p>Unique people in leadership data</p><span class="stat-foot">PEOPLE / DIRECTORY</span><span class="info-dot" title="Leader count is the number of unique people represented in the leadership dataset. Multiple roles or overlapping appointments do not increase the count.">i</span></article>
+      <article class="stat-card glass count-card"><div class="stat-top"><span>SITES</span><span class="stat-index">03</span></div><strong class="count-value" data-count="sites">—</strong><p>Facilities with location records</p><span class="stat-foot">FACILITIES / LOCATIONS</span></article>
+      <article class="stat-card glass count-card"><div class="stat-top"><span>NETWORK LINKS</span><span class="stat-index">04</span></div><strong class="count-value" data-count="links">—</strong><p>Documented entity relationships</p><span class="stat-foot">RELATIONSHIPS / GRAPH</span></article>
+    </section>
+
+    <section class="section overview-grid">
+      <div class="section-heading"><div><div class="eyebrow">01 / PROFILE</div><h2>Company <em>overview</em></h2></div><span class="section-note">SOURCE-AWARE SNAPSHOT</span></div>
+      <article class="glass facts-panel">
+        <div class="panel-head"><span class="panel-kicker">ENTITY PROFILE</span><span class="status-pill"><i></i> DATA LINKED</span></div>
+        <div class="facts-grid">
+          <div class="fact"><label>COMPANY</label><strong id="fact-name">Not available</strong></div>
+          <div class="fact"><label>LEGAL NAME</label><strong id="fact-legal">Not available</strong></div>
+          <div class="fact"><label>FOUNDED</label><strong id="fact-founded">Not available</strong></div>
+          <div class="fact"><label>FOUNDER</label><strong id="fact-founder">Not available</strong></div>
+          <div class="fact"><label>HEADQUARTERS</label><strong id="fact-hq">Not available</strong></div>
+          <div class="fact"><label>TAGLINE</label><strong id="fact-tagline">Not available</strong></div>
+        </div>
+        <div class="mission-row"><div class="mission-symbol">✳</div><div><label>STATED MISSION</label><p id="fact-mission">Not available</p></div></div>
+        <div class="source-line" id="profile-source">Values are rendered from data.js. Missing values remain explicitly unavailable.</div>
+      </article>
+      <article class="glass segment-panel">
+        <div class="panel-head"><span class="panel-kicker">BUSINESS SEGMENTS</span><span class="panel-index">A / B</span></div>
+        <div id="segments-list" class="segment-list"><div class="empty-state">No segment records in data.js.</div></div>
+      </article>
+    </section>
+
+    <section class="section" id="leadership">
+      <div class="section-heading"><div><div class="eyebrow">02 / PEOPLE</div><h2>Leadership <em>constellation</em></h2></div><span class="section-note">SELECT A NODE TO INSPECT</span></div>
+      <div class="leadership-layout">
+        <article class="glass constellation-panel">
+          <div class="panel-head"><span class="panel-kicker">ORG CONSTELLATION</span><span class="panel-index">INTERACTIVE / 2D</span></div>
+          <div id="org-chart" class="org-chart"><div class="empty-state">Leadership records will appear here when supplied in data.js.</div></div>
+          <div class="graph-legend"><span><i class="legend-dot silver"></i> Person</span><span><i class="legend-line"></i> Reported relationship</span></div>
+        </article>
+        <article class="glass directory-panel">
+          <div class="panel-head"><span class="panel-kicker">PEOPLE DIRECTORY</span><span id="leader-count-label" class="panel-index">0 RECORDS</span></div>
+          <div class="directory-tools"><input id="people-filter" type="search" placeholder="Filter people…" aria-label="Filter people"><span class="search-icon">⌕</span></div>
+          <div id="people-directory" class="people-directory"><div class="empty-state">No leadership records available.</div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="careers">
+      <div class="section-heading"><div><div class="eyebrow">03 / CAREERS</div><h2>Career <em>trajectories</em></h2></div><span class="section-note">ONE SHARED TIME SCALE</span></div>
+      <article class="glass careers-panel">
+        <div class="panel-head"><span class="panel-kicker">ROLE HISTORY / PERSON</span><span class="panel-index">CHRONOLOGY</span></div>
+        <div class="timeline-axis" id="career-axis"><span>Timeline scale will be derived from career dates.</span></div>
+        <div id="career-timelines" class="career-timelines"><div class="empty-state">No career timeline records in data.js.</div></div>
+      </article>
+    </section>
+
+    <section class="section analytics-section" id="analytics">
+      <div class="section-heading"><div><div class="eyebrow">04 / INTELLIGENCE CENTER</div><h2>Signal <em>analytics</em></h2><p class="section-subtitle">A consolidated readout of public filings, financial disclosures, people, facilities and relationships.</p></div><span class="section-note">LIVE FROM SPACEX_DATA.ANALYTICS</span></div>
+      <div class="filter-bar glass">
+        <div class="filter-title"><span class="filter-icon">⌁</span> GLOBAL FILTERS <small>APPLY TO ALL ANALYTICS</small></div>
+        <label class="filter-control">DATE RANGE<select id="date-filter"><option value="all">All available dates</option><option value="12m">Last 12 months</option><option value="36m">Last 36 months</option><option value="ytd">Year to date</option></select></label>
+        <label class="filter-control">FILING FORM<select id="form-filter"><option value="all">All forms</option></select></label>
+        <label class="filter-control">SITE TYPE<select id="site-filter"><option value="all">All site types</option></select></label>
+        <button id="reset-filters" class="text-button">RESET ↺</button>
+      </div>
+      <div class="analytics-kpis" id="analytics-kpis">
+        <article class="glass mini-kpi"><label>FILINGS IN VIEW</label><strong id="kpi-filings">—</strong><small>Filtered records</small></article>
+        <article class="glass mini-kpi"><label>LEADERSHIP</label><strong id="kpi-leaders">—</strong><small>Unique people</small></article>
+        <article class="glass mini-kpi"><label>FACILITIES</label><strong id="kpi-sites">—</strong><small>Filtered sites</small></article>
+        <article class="glass mini-kpi"><label>NETWORK LINKS</label><strong id="kpi-links">—</strong><small>Relationship records</small></article>
+      </div>
+      <div class="analytics-grid">
+        <article class="glass chart-card span-2"><div class="panel-head"><div><span class="panel-kicker">SEC FILINGS / MONTH</span><p class="chart-caption">Monthly volume, stacked by filing form</p></div><span class="chart-unit">COUNT</span></div><div class="chart-wrap"><canvas id="filings-chart" aria-label="Stacked SEC filings by month"></canvas><div class="chart-empty" id="filings-empty">Not yet extracted</div></div></article>
+        <article class="glass chart-card"><div class="panel-head"><div><span class="panel-kicker">FILING MIX</span><p class="chart-caption">Share by form type</p></div><span class="chart-unit">MIX</span></div><div class="chart-wrap donut-wrap"><canvas id="filing-mix-chart"></canvas><div class="chart-empty" id="mix-empty">Not yet extracted</div></div></article>
+        <article class="glass chart-card span-2"><div class="panel-head"><div><span class="panel-kicker">FINANCIAL PERFORMANCE</span><p class="chart-caption">Revenue and net loss, where disclosed</p></div><span class="chart-unit">USD</span></div><div class="chart-wrap"><canvas id="financial-chart"></canvas><div class="chart-empty" id="financial-empty">Not yet extracted</div></div></article>
+        <article class="glass chart-card"><div class="panel-head"><div><span class="panel-kicker">LEADERSHIP COMPOSITION</span><p class="chart-caption">Role / category distribution</p></div><span class="chart-unit">PEOPLE</span></div><div class="chart-wrap"><canvas id="leadership-chart"></canvas><div class="chart-empty" id="leadership-empty">Not yet extracted</div></div></article>
+        <article class="glass chart-card span-2"><div class="panel-head"><div><span class="panel-kicker">FACILITIES FOOTPRINT</span><p class="chart-caption">Sites grouped by type and state</p></div><span class="chart-unit">SITES</span></div><div class="chart-wrap"><canvas id="facilities-chart"></canvas><div class="chart-empty" id="facilities-empty">Not yet extracted</div></div></article>
+        <article class="glass chart-card"><div class="panel-head"><div><span class="panel-kicker">NETWORK LINKS</span><p class="chart-caption">Relationships by type</p></div><span class="chart-unit">LINKS</span></div><div class="chart-wrap"><canvas id="network-type-chart"></canvas><div class="chart-empty" id="network-type-empty">Not yet extracted</div></div></article>
+        <article class="glass chart-card"><div class="panel-head"><div><span class="panel-kicker">TOP CONNECTED</span><p class="chart-caption">Entities with most documented links</p></div><span class="chart-unit">DEGREE</span></div><div id="top-entities" class="rank-list"><div class="empty-state">Not yet extracted</div></div></article>
+        <article class="glass chart-card"><div class="panel-head"><div><span class="panel-kicker">DATA QUALITY</span><p class="chart-caption">Confidence and review coverage</p></div><span class="chart-unit">QA</span></div><div class="quality-layout"><div class="quality-donut"><canvas id="quality-chart"></canvas><div id="quality-total" class="quality-total">—</div></div><div class="quality-stats"><div><span>HIGH CONFIDENCE</span><strong id="quality-high">—</strong></div><div><span>MEDIUM / LOW</span><strong id="quality-other">—</strong></div><div><span>NEEDS REVIEW</span><strong id="quality-review">—</strong></div></div></div></article>
+        <article class="glass insight-card span-2"><div class="panel-head"><div><span class="panel-kicker">AI INSIGHTS</span><p class="chart-caption">Observations supplied by the intelligence dataset</p></div><span class="insight-mark">✳</span></div><div id="insights-panel" class="insights-panel"><div class="empty-state">No AI insights supplied in data.js.</div></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="charts">
+      <div class="section-heading"><div><div class="eyebrow">05 / EXPLORATION</div><h2>Additional <em>charts</em></h2></div><span class="section-note">SOURCE-DERIVED ONLY</span></div>
+      <div class="extra-charts">
+        <article class="glass chart-card"><div class="panel-head"><div><span class="panel-kicker">PROGRAM PORTFOLIO</span><p class="chart-caption">Products and programs by category</p></div></div><div class="chart-wrap"><canvas id="program-chart"></canvas><div class="chart-empty" id="program-empty">Not yet extracted</div></div></article>
+        <article class="glass chart-card"><div class="panel-head"><div><span class="panel-kicker">CAREER RECORDS</span><p class="chart-caption">Career entries by person</p></div></div><div class="chart-wrap"><canvas id="career-chart"></canvas><div class="chart-empty" id="career-empty">Not yet extracted</div></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="network">
+      <div class="section-heading"><div><div class="eyebrow">06 / RELATIONSHIPS</div><h2>Relationship <em>network</em></h2><p class="section-subtitle">A force-directed view of documented entities and connections. Select a node for its record.</p></div><span class="section-note">D3 / FORCE SIMULATION</span></div>
+      <article class="glass network-panel">
+        <div class="panel-head"><span class="panel-kicker">ENTITY GRAPH</span><div class="network-controls"><span class="graph-status"><i></i> SIMULATION</span><button class="small-glass-button" id="network-reset">RE-CENTER</button></div></div>
+        <div id="network-graph" class="network-graph"><div class="empty-state">No relationship records available.</div></div>
+        <div class="graph-footer"><span>DRAG TO REPOSITION</span><span>CLICK NODE FOR DETAILS</span><span id="network-count">0 NODES / 0 LINKS</span></div>
+      </article>
+    </section>
+
+    <section class="section" id="locations">
+      <div class="section-heading"><div><div class="eyebrow">07 / FOOTPRINT</div><h2>Global <em>locations</em></h2></div><span class="section-note">FACILITY RECORDS / MAP VIEW</span></div>
+      <div class="locations-layout">
+        <article class="glass map-panel"><div class="panel-head"><span class="panel-kicker">FACILITY MAP</span><span class="panel-index">CLUSTERED / INTERACTIVE</span></div><div id="facility-map" class="facility-map"><div class="map-fallback">Map loads when location records and map libraries are available.</div></div><div class="map-legend"><span><i class="map-dot"></i> Facility</span><span><i class="map-dot review"></i> Needs review</span></div></article>
+        <article class="glass facility-panel"><div class="panel-head"><span class="panel-kicker">FACILITY DIRECTORY</span><span id="facility-count" class="panel-index">0 SITES</span></div><div class="directory-tools"><input id="facility-filter" type="search" placeholder="Filter facilities…" aria-label="Filter facilities"></div><div id="facility-list" class="facility-list"><div class="empty-state">No facility records available.</div></div></article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-brand"><span class="brand-mark">SX</span><span>SPACEX INTELLIGENCE</span></div>
+      <span>MISSION GLASS / PUBLIC-DATA INTERFACE</span>
+      <span id="footer-source">Data source: data.js · Not available</span>
+    </footer>
+  </main>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="profile-drawer glass" id="profile-drawer" aria-hidden="true">
+    <button class="drawer-close icon-button" id="drawer-close" aria-label="Close profile">×</button>
+    <div id="drawer-content"></div>
+  </aside>
+
+  <div class="command-overlay" id="command-overlay" aria-hidden="true">
+    <div class="command-box glass">
+      <div class="command-input-row"><span>⌕</span><input id="command-input" type="search" placeholder="Search people, sections, facilities…" autocomplete="off"><kbd>ESC</kbd></div>
+      <div class="command-results" id="command-results"><div class="command-hint">Type to search the intelligence workspace.</div></div>
+      <div class="command-foot"><span>↑ ↓ TO NAVIGATE</span><span>ENTER TO OPEN</span><span>/ TO SEARCH</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- data.js is the sole data source. Define window.SPACEX_DATA in that file. -->
+  <script src="data.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.7/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
