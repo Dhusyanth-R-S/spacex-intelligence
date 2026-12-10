@@ -1,0 +1,34 @@
+[
+  {
+    "name": "X Corp.",
+    "jurisdiction": "Nevada",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/exhibit211-sx1.htm",
+    "source_type": "sec",
+    "retrieved_at": "2026-12-10",
+    "confidence": "medium"
+  },
+  {
+    "name": "X.AI LLC",
+    "jurisdiction": "Nevada",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/exhibit211-sx1.htm",
+    "source_type": "sec",
+    "retrieved_at": "2026-12-10",
+    "confidence": "medium"
+  },
+  {
+    "name": "CTC Property LLC",
+    "jurisdiction": "Wyoming",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/exhibit211-sx1.htm",
+    "source_type": "sec",
+    "retrieved_at": "2026-12-10",
+    "confidence": "medium"
+  },
+  {
+    "name": "SpaceX Services Inc.",
+    "jurisdiction": "Texas",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/exhibit211-sx1.htm",
+    "source_type": "sec",
+    "retrieved_at": "2026-12-10",
+    "confidence": "medium"
+  }
+]

@@ -1,0 +1,91 @@
+=== SpaceX SEC data fetch ===
+CIK: 0001181412
+Retrieved at: 2026-12-10
+[WROTE] raw\sec\submissions.json
+[WROTE] data\sec_filings.json
+[INFO] Filing records collected: 94
+[INFO] S-1: 1; S-1/A: 2; 424B4: 1; 8-K: 13
+[WROTE] raw\sec\S-1_0001628280-26-036936_exfilingfees.htm
+[WROTE] raw\sec\S-1_A_0001628280-26-040364_spaceexplorationtechnologib.htm
+[WROTE] raw\sec\S-1_A_0001628280-26-039276_spaceexplorationtechnologi.htm
+[WROTE] raw\sec\424B4_0001628280-26-042639_spaceexplorationtechnologi.htm
+[WROTE] raw\sec\8K_0001628280-26-077534_spcx-20261207.htm
+C:\Users\admin\Desktop\SpaceX project\scripts\fetch_sec.py:221: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+
+Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
+
+If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+
+  return BeautifulSoup(html, "lxml")
+[WROTE] raw\sec\8K_0001628280-26-077444_spcx-20261201.htm
+[WROTE] raw\sec\8K_0001628280-26-071689_spcx-20261104.htm
+[WROTE] raw\sec\8K_0001104659-26-118614_tm2628247d1_8k.htm
+[WROTE] raw\sec\8K_0001628280-26-066482_spcx-20261020.htm
+[WROTE] raw\sec\8K_0001628280-26-056945_spcx-20260814.htm
+[WROTE] raw\sec\8K_0001628280-26-052515_spcx-20260804.htm
+[WROTE] raw\sec\8K_0001628280-26-045763_spcx-closing8xkjune2026.htm
+[WROTE] raw\sec\8K_0001628280-26-044955_spcx-pricing8xk.htm
+[WROTE] raw\sec\8K_0001628280-26-044489_spcx8-kxlaunchseniornotes.htm
+[WROTE] raw\sec\8K_0001628280-26-043865_spaceexplorationtechnologi.htm
+[WROTE] raw\sec\8K_0001628280-26-043411_spaceexplorationtechnologi.htm
+[WROTE] raw\sec\8K_0001628280-26-043288_spaceexplorationtechnologi.htm
+[NULL] IPO closing statement found, but no explicit closing date parsed
+[NULL] IPO closing filing did not yield an explicit ticker symbol
+[WROTE] data\ipo_status.json
+[WROTE] raw\sec\exhibit21_0001628280-26-036936_exhibit211-sx1.htm
+[OK] Parsed 4 subsidiary rows from https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/exhibit211-sx1.htm
+[WROTE] data\subsidiaries.json
+[WROTE] raw\sec\companyfacts.json
+[NULL] Companyfacts did not contain a usable employee_count observation
+[WROTE] data\financials.json
+[INFO] S-1 Management section not found; writing an empty people draft.
+[NULL] S-1 Management section not found
+[WROTE] data\sec_people_draft.json
+[INFO] No people records were parsed. data/sec_people_draft.json contains [].
+
+================ FINAL REPORT ================
+Filing records collected: 94
+Files written: 25
+  - raw\sec\submissions.json
+  - data\sec_filings.json
+  - raw\sec\S-1_0001628280-26-036936_exfilingfees.htm
+  - raw\sec\S-1_A_0001628280-26-040364_spaceexplorationtechnologib.htm
+  - raw\sec\S-1_A_0001628280-26-039276_spaceexplorationtechnologi.htm
+  - raw\sec\424B4_0001628280-26-042639_spaceexplorationtechnologi.htm
+  - raw\sec\8K_0001628280-26-077534_spcx-20261207.htm
+  - raw\sec\8K_0001628280-26-077444_spcx-20261201.htm
+  - raw\sec\8K_0001628280-26-071689_spcx-20261104.htm
+  - raw\sec\8K_0001104659-26-118614_tm2628247d1_8k.htm
+  - raw\sec\8K_0001628280-26-066482_spcx-20261020.htm
+  - raw\sec\8K_0001628280-26-056945_spcx-20260814.htm
+  - raw\sec\8K_0001628280-26-052515_spcx-20260804.htm
+  - raw\sec\8K_0001628280-26-045763_spcx-closing8xkjune2026.htm
+  - raw\sec\8K_0001628280-26-044955_spcx-pricing8xk.htm
+  - raw\sec\8K_0001628280-26-044489_spcx8-kxlaunchseniornotes.htm
+  - raw\sec\8K_0001628280-26-043865_spaceexplorationtechnologi.htm
+  - raw\sec\8K_0001628280-26-043411_spaceexplorationtechnologi.htm
+  - raw\sec\8K_0001628280-26-043288_spaceexplorationtechnologi.htm
+  - data\ipo_status.json
+  - raw\sec\exhibit21_0001628280-26-036936_exhibit211-sx1.htm
+  - data\subsidiaries.json
+  - raw\sec\companyfacts.json
+  - data\financials.json
+  - data\sec_people_draft.json
+SEC requests attempted: 25
+
+Failures: 0
+  None
+
+Null / unavailable results: 4
+  - IPO closing statement found, but no explicit closing date parsed
+  - IPO closing filing did not yield an explicit ticker symbol
+  - Companyfacts did not contain a usable employee_count observation
+  - S-1 Management section not found
+
+Completed. Review the JSON files and compare extracted values
+with their source_url documents before using them in production.
