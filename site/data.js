@@ -2706,8 +2706,8 @@ window.SPACEX_DATA = {
   },
   "ipo_status": {
     "ipo_closed": true,
-    "closing_date": null,
-    "ticker": null,
+    "closing_date": "2026-06-15",
+    "ticker": "SPCX",
     "exchange": "Nasdaq",
     "evidence_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026043288/spaceexplorationtechnologi.htm",
     "accession_number": "0001628280-26-043288",
