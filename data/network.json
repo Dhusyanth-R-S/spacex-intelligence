@@ -1,0 +1,171 @@
+{
+  "nodes": [
+    {
+      "id": "spacex",
+      "label": "SpaceX",
+      "type": "company"
+    },
+    {
+      "id": "elon-musk",
+      "label": "Elon Musk",
+      "type": "person"
+    },
+    {
+      "id": "spacexsi",
+      "label": "SpaceX Super Intelligence LLC (xAI)",
+      "type": "subsidiary"
+    },
+    {
+      "id": "x-corp",
+      "label": "X Corp.",
+      "type": "subsidiary"
+    },
+    {
+      "id": "cursor",
+      "label": "Cursor",
+      "type": "subsidiary"
+    },
+    {
+      "id": "starlink-satellite-services-corp",
+      "label": "Starlink Satellite Services Corp.",
+      "type": "subsidiary"
+    },
+    {
+      "id": "alphabet",
+      "label": "Alphabet",
+      "type": "investor"
+    },
+    {
+      "id": "fidelity",
+      "label": "Fidelity",
+      "type": "investor"
+    },
+    {
+      "id": "gigafund",
+      "label": "Gigafund",
+      "type": "investor"
+    },
+    {
+      "id": "nasa",
+      "label": "NASA",
+      "type": "customer"
+    },
+    {
+      "id": "echostar",
+      "label": "EchoStar",
+      "type": "partner"
+    }
+  ],
+  "edges": [
+    {
+      "source": "elon-musk",
+      "target": "spacex",
+      "relationship_type": "founder_and_controlling_shareholder",
+      "label": "Founded and holds controlling voting stake",
+      "start_date": "2002-03-14",
+      "source_url": "https://money.howstuffworks.com/who-owns-starlink.htm",
+      "source_type": "other",
+      "retrieved_at": "2026-12-10",
+      "confidence": "medium"
+    },
+    {
+      "source": "spacex",
+      "target": "spacexsi",
+      "relationship_type": "acquisition",
+      "label": "Acquired subsidiary",
+      "start_date": "2026-02-02",
+      "source_url": "https://en.wikipedia.org/wiki/SpaceXAI",
+      "source_type": "wikipedia",
+      "retrieved_at": "2026-12-10",
+      "confidence": "medium"
+    },
+    {
+      "source": "spacexsi",
+      "target": "x-corp",
+      "relationship_type": "acquisition",
+      "label": "Acquired X Corp. prior to merger with SpaceX",
+      "start_date": "2025-03-28",
+      "source_url": "https://en.wikipedia.org/wiki/SpaceXAI",
+      "source_type": "wikipedia",
+      "retrieved_at": "2026-12-10",
+      "confidence": "medium"
+    },
+    {
+      "source": "spacex",
+      "target": "cursor",
+      "relationship_type": "acquisition",
+      "label": "Acquired wholly owned subsidiary",
+      "start_date": "2026-08-14",
+      "source_url": "https://penchan.co/en/market/ai/spacex/investors-and-partners/",
+      "source_type": "other",
+      "retrieved_at": "2026-12-10",
+      "confidence": "low"
+    },
+    {
+      "source": "spacex",
+      "target": "starlink-satellite-services-corp",
+      "relationship_type": "subsidiary",
+      "label": "Operates subsidiary",
+      "start_date": null,
+      "source_url": "https://keeptrack.space/deep-dive/who-owns-starlink",
+      "source_type": "other",
+      "retrieved_at": "2026-12-10",
+      "confidence": "low"
+    },
+    {
+      "source": "alphabet",
+      "target": "spacex",
+      "relationship_type": "investor",
+      "label": "Holds equity stake",
+      "start_date": "2015-01-01",
+      "source_url": "https://keeptrack.space/deep-dive/who-owns-starlink",
+      "source_type": "other",
+      "retrieved_at": "2026-12-10",
+      "confidence": "low"
+    },
+    {
+      "source": "fidelity",
+      "target": "spacex",
+      "relationship_type": "investor",
+      "label": "Holds equity stake",
+      "start_date": null,
+      "source_url": "https://money.howstuffworks.com/who-owns-starlink.htm",
+      "source_type": "other",
+      "retrieved_at": "2026-12-10",
+      "confidence": "low"
+    },
+    {
+      "source": "gigafund",
+      "target": "spacex",
+      "relationship_type": "investor",
+      "label": "Holds equity stake",
+      "start_date": null,
+      "source_url": "https://money.howstuffworks.com/who-owns-starlink.htm",
+      "source_type": "other",
+      "retrieved_at": "2026-12-10",
+      "confidence": "low"
+    },
+    {
+      "source": "spacex",
+      "target": "nasa",
+      "relationship_type": "customer_partner",
+      "label": "Commercial Crew and spaceflight partner/contractor",
+      "start_date": null,
+      "source_url": "https://www.nasa.gov/wp-content/uploads/2021/07/spacex_spacecraft_and_vehicle_guide.pdf",
+      "source_type": "other",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "source": "spacex",
+      "target": "echostar",
+      "relationship_type": "partner",
+      "label": "Spectrum transaction partner",
+      "start_date": null,
+      "source_url": "https://keeptrack.space/deep-dive/who-owns-starlink",
+      "source_type": "other",
+      "retrieved_at": "2026-12-10",
+      "confidence": "low"
+    }
+  ]
+}

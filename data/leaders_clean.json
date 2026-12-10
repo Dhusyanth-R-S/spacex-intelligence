@@ -1,0 +1,295 @@
+
+{
+  "retrieved_at": "2026-12-10",
+  "company": "Space Exploration Technologies Corp.",
+  "people": [
+    {
+      "id": "elon-musk",
+      "full_name": "Elon Musk",
+      "title": "Founder, Chief Executive Officer, Chief Technical Officer and Chairman of the Board",
+      "role_category": "CEO",
+      "tier": 1,
+      "is_board": true,
+      "is_executive": true,
+      "bio_short": "Founder of SpaceX, CEO and CTO. Also founded Neuralink and The Boring Company and co-founded PayPal and Zip2.",
+      "career": [
+        {"org": "SpaceX", "title": "Founder, CEO, CTO and Chairman", "from": null, "to": null},
+        {"org": "Tesla", "title": "CEO", "from": null, "to": null},
+        {"org": "xAI", "title": "CEO and Director", "from": null, "to": null},
+        {"org": "X", "title": "CTO and Director", "from": null, "to": null},
+        {"org": "Neuralink", "title": "Founder and CEO", "from": null, "to": null},
+        {"org": "The Boring Company", "title": "Founder and CEO", "from": null, "to": null},
+        {"org": "PayPal", "title": "Co-founder", "from": null, "to": null},
+        {"org": "Zip2 Corporation", "title": "Co-founder", "from": null, "to": null}
+      ],
+      "education": [
+        "B.A. in Physics, University of Pennsylvania",
+        "B.S. in Business, Wharton School, University of Pennsylvania"
+      ],
+      "linkedin_profile_url": null,
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Elon%20Musk%20SpaceX",
+      "official_bio_url": null,
+      "missing_fields": ["exact career dates", "linkedin_profile_url", "official_bio_url"],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+      "source_type": "sec",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "gwynne-shotwell",
+      "full_name": "Gwynne Shotwell",
+      "title": "President, Chief Operating Officer and Director",
+      "role_category": "President",
+      "tier": 1,
+      "is_board": true,
+      "is_executive": true,
+      "bio_short": "SpaceX President and COO. Previously served as Vice President of Business Development. Holds engineering and applied mathematics degrees from Northwestern University.",
+      "career": [
+        {"org": "SpaceX", "title": "President and Chief Operating Officer", "from": null, "to": null},
+        {"org": "SpaceX", "title": "Vice President, Business Development", "from": null, "to": null},
+        {"org": "Microcosm Inc.", "title": "Director", "from": null, "to": null},
+        {"org": "The Aerospace Corporation", "title": "Senior Project Engineer", "from": null, "to": null}
+      ],
+      "education": [
+        "B.S. in Mechanical Engineering, Northwestern University",
+        "M.S. in Applied Mathematics, Northwestern University"
+      ],
+      "linkedin_profile_url": null,
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Gwynne%20Shotwell%20SpaceX",
+      "official_bio_url": null,
+      "missing_fields": ["exact career dates", "linkedin_profile_url", "official_bio_url"],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+      "source_type": "sec",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "bret-johnsen",
+      "full_name": "Bret Johnsen",
+      "title": "Chief Financial Officer",
+      "role_category": "CFO",
+      "tier": 1,
+      "is_board": false,
+      "is_executive": true,
+      "bio_short": "SpaceX CFO since 2011. Previously served as CFO at Mindspeed Technologies and held financial leadership positions at Broadcom.",
+      "career": [
+        {"org": "SpaceX", "title": "Chief Financial Officer", "from": null, "to": null},
+        {"org": "Mindspeed Technologies", "title": "Chief Financial Officer", "from": null, "to": null},
+        {"org": "Broadcom", "title": "Vice President and Corporate Controller", "from": null, "to": null}
+      ],
+      "education": [
+        "B.S. in Accounting, University of Southern California",
+        "M.S. in Finance, San Diego State University"
+      ],
+      "linkedin_profile_url": null,
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Bret%20Johnsen%20SpaceX",
+      "official_bio_url": null,
+      "missing_fields": ["exact career dates", "linkedin_profile_url", "official_bio_url"],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+      "source_type": "sec",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "ira-ehrenpreis",
+      "full_name": "Ira Ehrenpreis",
+      "title": "Director",
+      "role_category": "Board",
+      "tier": 2,
+      "is_board": true,
+      "is_executive": false,
+      "bio_short": "Founder and managing member of DBL Partners. Previously a partner at Technology Partners. Holds a BA from UCLA and JD and MBA degrees from Stanford University.",
+      "career": [
+        {"org": "SpaceX", "title": "Director", "from": null, "to": null},
+        {"org": "DBL Partners", "title": "Founder and Managing Member", "from": null, "to": null},
+        {"org": "Technology Partners", "title": "Partner", "from": null, "to": null}
+      ],
+      "education": [
+        "B.A., University of California, Los Angeles",
+        "J.D., Stanford University",
+        "M.B.A., Stanford University"
+      ],
+      "linkedin_profile_url": null,
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Ira%20Ehrenpreis%20SpaceX",
+      "official_bio_url": null,
+      "missing_fields": ["exact career dates", "linkedin_profile_url", "official_bio_url"],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+      "source_type": "sec",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "randy-glein",
+      "full_name": "Randy Glein",
+      "title": "Director",
+      "role_category": "Board",
+      "tier": 2,
+      "is_board": true,
+      "is_executive": false,
+      "bio_short": "Co-founder and managing partner of DFJ Growth. Previously served as CFO of FeedBurner and held leadership roles at Tribune Company.",
+      "career": [
+        {"org": "SpaceX", "title": "Director", "from": null, "to": null},
+        {"org": "DFJ Growth", "title": "Co-founder and Managing Partner", "from": null, "to": null},
+        {"org": "FeedBurner", "title": "Chief Financial Officer", "from": null, "to": null},
+        {"org": "Tribune Company", "title": "Vice President", "from": null, "to": null},
+        {"org": "Hughes Space & Communications", "title": "Systems Engineer", "from": null, "to": null},
+        {"org": "DIRECTV", "title": "Business Development", "from": null, "to": null}
+      ],
+      "education": [
+        "B.S.E.E. in Electrical Engineering, University of Florida",
+        "M.S.E.E. in Electrical Engineering, University of Southern California",
+        "M.B.A., UCLA Anderson School of Management"
+      ],
+      "linkedin_profile_url": null,
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Randy%20Glein%20SpaceX",
+      "official_bio_url": null,
+      "missing_fields": ["exact career dates", "linkedin_profile_url", "official_bio_url"],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+      "source_type": "sec",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "antonio-j-gracias",
+      "full_name": "Antonio J. Gracias",
+      "title": "Director",
+      "role_category": "Board",
+      "tier": 2,
+      "is_board": true,
+      "is_executive": false,
+      "bio_short": "Founder, CEO and CIO of Valor Management LLC. Has served on the SpaceX board since 2010 and has extensive private equity and investment experience.",
+      "career": [
+        {"org": "SpaceX", "title": "Director", "from": null, "to": null},
+        {"org": "Valor Management LLC", "title": "Founder, CEO and CIO", "from": null, "to": null},
+        {"org": "MG Capital", "title": "Founder and Managing Member", "from": null, "to": null},
+        {"org": "Goldman Sachs", "title": "Associate, International Equity Division", "from": null, "to": null}
+      ],
+      "education": [
+        "B.S. and M.S.F.S. in International Finance and Economics, Georgetown University School of Foreign Service",
+        "J.D., University of Chicago Law School"
+      ],
+      "linkedin_profile_url": null,
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Antonio%20J.%20Gracias%20SpaceX",
+      "official_bio_url": null,
+      "missing_fields": ["exact career dates", "linkedin_profile_url", "official_bio_url"],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+      "source_type": "sec",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "steve-jurvetson",
+      "full_name": "Steve Jurvetson",
+      "title": "Director",
+      "role_category": "Board",
+      "tier": 2,
+      "is_board": true,
+      "is_executive": false,
+      "bio_short": "Co-founder of Future Ventures and Draper Fisher Jurvetson. Previously worked in research and development at Hewlett-Packard and in product marketing at Apple and NeXT.",
+      "career": [
+        {"org": "SpaceX", "title": "Director", "from": null, "to": null},
+        {"org": "Future Ventures", "title": "Co-founder", "from": null, "to": null},
+        {"org": "Draper Fisher Jurvetson", "title": "Co-founder and Managing Director", "from": null, "to": null},
+        {"org": "Hewlett-Packard", "title": "R&D Engineer", "from": null, "to": null},
+        {"org": "Apple", "title": "Product Marketing", "from": null, "to": null},
+        {"org": "NeXT", "title": "Product Marketing", "from": null, "to": null},
+        {"org": "Bain & Company", "title": "Management Consulting", "from": null, "to": null}
+      ],
+      "education": [
+        "B.S. in Electrical Engineering, Stanford University",
+        "M.S. in Electrical Engineering, Stanford University",
+        "M.B.A., Stanford Graduate School of Business"
+      ],
+      "linkedin_profile_url": null,
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Steve%20Jurvetson%20SpaceX",
+      "official_bio_url": null,
+      "missing_fields": ["exact career dates", "linkedin_profile_url", "official_bio_url"],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+      "source_type": "sec",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "luke-nosek",
+      "full_name": "Luke Nosek",
+      "title": "Director",
+      "role_category": "Board",
+      "tier": 2,
+      "is_board": true,
+      "is_executive": false,
+      "bio_short": "Co-founder and managing partner of Gigafund. Previously co-founded Founders Fund and PayPal and held business development, marketing and strategy roles.",
+      "career": [
+        {"org": "SpaceX", "title": "Director", "from": null, "to": null},
+        {"org": "Gigafund", "title": "Co-founder and Managing Partner", "from": null, "to": null},
+        {"org": "Founders Fund", "title": "Co-founder and General Partner", "from": null, "to": null},
+        {"org": "PayPal", "title": "Co-founder; VP Business Development, Marketing and Strategy", "from": null, "to": null}
+      ],
+      "education": [
+        "B.S. in Computer Engineering, University of Illinois Urbana-Champaign"
+      ],
+      "linkedin_profile_url": null,
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Luke%20Nosek%20SpaceX",
+      "official_bio_url": null,
+      "missing_fields": ["exact career dates", "linkedin_profile_url", "official_bio_url"],
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+      "source_type": "sec",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    },
+    {
+      "id": "roelof-botha",
+      "full_name": "Roelof Botha",
+      "title": "Director",
+      "role_category": "Board",
+      "tier": 2,
+      "is_board": true,
+      "is_executive": false,
+      "bio_short": null,
+      "career": [],
+      "education": [],
+      "linkedin_profile_url": null,
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Roelof%20Botha%20SpaceX",
+      "official_bio_url": null,
+      "missing_fields": ["bio_short", "career", "education", "linkedin_profile_url", "official_bio_url"],
+      "source_url": "https://ir.spacex.com/leadership/",
+      "source_type": "official",
+      "retrieved_at": "2026-12-10",
+      "confidence": "high"
+    }
+  ],
+  "duplicates_report": {
+    "input_sources": [
+      "SEC S-1 Management section",
+      "SpaceX Investor Relations Leadership and Board page"
+    ],
+    "records_after_deduplication": 9,
+    "duplicates_merged": [
+      "Elon Musk",
+      "Gwynne Shotwell",
+      "Ira Ehrenpreis",
+      "Randy Glein",
+      "Antonio J. Gracias",
+      "Steve Jurvetson",
+      "Luke Nosek"
+    ],
+    "historical_exclusions": [
+      {
+        "id": "donald-harrison",
+        "reason": "Listed in the May 2026 S-1, but SpaceX announced that he stepped down from its board effective 2026-11-04.",
+        "source_url": "https://ir.spacex.com/updates/releases-details/2026/SpaceX-Thanks-Don-Harrison-for-His-Service-on-the-Board--2026-Si4CNaX_y_/default.aspx"
+      }
+    ],
+    "additions_from_current_official_page": [
+      "Roelof Botha"
+    ],
+    "conflicts": [
+      "The May 2026 SEC S-1 is a historical snapshot, not a definitive current roster.",
+      "The current official board listing includes Roelof Botha, absent from the S-1 Management list."
+    ]
+  },
+  "retrieved_urls": [
+    "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+    "https://ir.spacex.com/leadership/",
+    "https://ir.spacex.com/updates/releases-details/2026/SpaceX-Thanks-Don-Harrison-for-His-Service-on-the-Board--2026-Si4CNaX_y_/default.aspx"
+  ]
+}
